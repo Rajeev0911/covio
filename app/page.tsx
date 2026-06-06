@@ -48,7 +48,7 @@ export default function HomePage() {
               <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000')] bg-cover bg-center grayscale opacity-80 hover:grayscale-0 transition-luxury duration-1000" />
             </div>
             <div className="aspect-[3/4] bg-[#faf9f6] rounded-sm mt-12 overflow-hidden border border-stone-100">
-              <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1616486341353-c5833cdb1fa2?q=80&w=2000')] bg-cover bg-center grayscale opacity-80 hover:grayscale-0 transition-luxury duration-1000" />
+              <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2000')] bg-cover bg-center grayscale opacity-80 hover:grayscale-0 transition-luxury duration-1000" />
             </div>
           </div>
         </div>
