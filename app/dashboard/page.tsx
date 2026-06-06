@@ -7,50 +7,58 @@ export default async function DashboardPage() {
   const portfolio = await getPortfolio();
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="font-display text-3xl font-medium text-stone-900 mb-1">
-        Welcome back, {(session as any)?.name?.split(" ")[0] ?? "Designer"}
-      </h1>
-      <p className="text-stone-400 text-sm mb-8">Here&apos;s your portfolio overview</p>
+    <div className="max-w-5xl">
+      <header className="mb-24">
+        <span className="text-[11px] uppercase tracking-[0.5em] text-stone-400 mb-6 block font-bold">Studio Dashboard</span>
+        <h1 className="font-display text-8xl font-bold text-black mb-6 tracking-tighter leading-[0.85]">
+          Welcome back,<br />
+          <span className="italic font-light">{(session as any)?.name?.split(" ")[0] ?? "Designer"}</span>
+        </h1>
+        <div className="h-1 w-24 bg-black"></div>
+      </header>
 
       {!portfolio ? (
-        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8 text-center">
-          <p className="font-display text-xl text-stone-600 mb-2">Set up your portfolio</p>
-          <p className="text-sm text-stone-400 mb-6">Create your profile to get your public portfolio link</p>
+        <div className="bg-white border-4 border-black p-20 text-center">
+          <p className="font-display text-4xl text-black mb-6 font-bold tracking-tight">Your digital studio is empty.</p>
+          <p className="text-lg text-stone-500 mb-12 font-light max-w-md mx-auto">Build your professional presence and start curating your finest architectural works today.</p>
           <Link
             href="/dashboard/profile"
-            className="inline-flex bg-stone-900 text-white text-sm px-6 py-2.5 rounded-xl hover:bg-stone-700 transition-all"
+            className="inline-flex bg-black text-white text-[11px] uppercase tracking-[0.4em] px-16 py-6 hover:bg-stone-800 transition-all font-bold"
           >
-            Create Profile
+            Initialize Studio
           </Link>
         </div>
       ) : (
-        <div className="grid gap-4">
-          <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
-            <p className="text-xs text-stone-400 uppercase tracking-wider mb-1">Your Portfolio</p>
-            <p className="font-display text-2xl font-medium text-stone-900 mb-3">{portfolio.studioName}</p>
-            <a
-              href={`/p/${portfolio.slug}`}
-              target="_blank"
-              className="text-sm text-stone-500 hover:text-stone-900 underline underline-offset-4 transition-colors"
-            >
-              covio.app/p/{portfolio.slug}
-            </a>
+        <div className="grid grid-cols-12 gap-10">
+          <div className="col-span-8 bg-black p-16 text-white group cursor-default">
+            <p className="text-[10px] uppercase tracking-[0.4em] text-stone-500 mb-8 font-bold">Live Portfolio</p>
+            <h2 className="font-display text-6xl font-bold mb-10 tracking-tighter leading-none transition-all duration-700">{portfolio.studioName}</h2>
+            <div className="flex items-center gap-10">
+              <a
+                href={`/p/${portfolio.slug}`}
+                target="_blank"
+                className="text-[11px] uppercase tracking-[0.3em] text-white border-b-2 border-white pb-2 hover:text-stone-300 hover:border-stone-300 transition-all"
+              >
+                Launch public gallery
+              </a>
+              <span className="text-[10px] text-stone-500 uppercase tracking-widest">Slug: {portfolio.slug}</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6">
-              <p className="text-xs text-stone-400 uppercase tracking-wider mb-1">Projects</p>
-              <p className="font-display text-3xl font-medium text-stone-900">
-                {portfolio.projects?.length ?? 0}
-                <span className="text-stone-300 text-xl"> / 3</span>
-              </p>
+          <div className="col-span-4 flex flex-col gap-10">
+            <div className="bg-white border-2 border-black p-10 flex-1">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-6 font-bold">Exhibition Count</p>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-7xl font-bold text-black">{portfolio.projects?.length ?? 0}</span>
+                <span className="text-stone-300 font-display text-3xl font-light">/ 03</span>
+              </div>
             </div>
             <Link
               href="/dashboard/projects"
-              className="bg-stone-900 rounded-2xl p-6 flex items-end hover:bg-stone-700 transition-colors group"
+              className="bg-white border-2 border-black p-10 flex items-center justify-between hover:bg-stone-50 transition-all group"
             >
-              <span className="text-white text-sm font-medium">Add Project →</span>
+              <span className="text-[11px] uppercase tracking-[0.3em] text-black font-bold">Manage Gallery</span>
+              <span className="text-2xl text-black group-hover:translate-x-2 transition-all">→</span>
             </Link>
           </div>
         </div>

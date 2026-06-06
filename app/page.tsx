@@ -2,49 +2,88 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#faf9f7]">
-      <nav className="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto">
-        <span className="font-display text-2xl font-semibold tracking-tight">Covio</span>
-        <div className="flex items-center gap-4">
-          <Link href="/login" className="text-sm text-stone-500 hover:text-stone-900 transition-colors">Sign in</Link>
-          <Link href="/login" className="bg-stone-900 text-white text-sm px-5 py-2.5 rounded-xl hover:bg-stone-700 transition-all">Get Started</Link>
+    <div className="min-h-screen bg-[#faf9f6]">
+      {/* Sophisticated Header */}
+      <nav className="flex items-center justify-between px-10 py-8 max-w-[1400px] mx-auto border-b border-stone-100/50">
+        <span className="font-display text-3xl font-medium tracking-tighter text-[#1a1817]">Covio</span>
+        <div className="flex items-center gap-10">
+          <Link href="/login" className="text-xs uppercase tracking-[0.2em] text-stone-400 hover:text-stone-900 transition-luxury">Sign in</Link>
+          <Link href="/login" className="bg-[#1a1817] text-white text-[11px] uppercase tracking-[0.2em] px-8 py-3.5 rounded-none hover:bg-stone-800 transition-luxury">
+            Reserve your slug
+          </Link>
         </div>
       </nav>
 
-      <section className="max-w-4xl mx-auto px-8 pt-28 pb-32 text-center">
-        <p className="text-xs tracking-[0.25em] uppercase text-stone-400 mb-6">Portfolio Platform for Designers</p>
-        <h1 className="font-display text-6xl md:text-7xl font-light leading-[1.05] text-stone-900 mb-8">
-          Create your interior design<br /><em>portfolio in minutes</em>
+      {/* Hero Section */}
+      <section className="max-w-5xl mx-auto px-10 pt-40 pb-48 text-center">
+        <div className="inline-block px-4 py-1.5 border border-stone-200 rounded-full text-[10px] uppercase tracking-[0.3em] text-stone-400 mb-10 animate-fade-in">
+          Established in 2026 — Portfolio Excellence
+        </div>
+        <h1 className="font-display text-7xl md:text-8xl font-light leading-[0.95] text-[#1a1817] mb-12 tracking-tight">
+          Curating the <span className="italic">extraordinary</span><br />in every project.
         </h1>
-        <p className="text-lg text-stone-500 max-w-xl mx-auto leading-relaxed mb-12">
-          Showcase projects beautifully and win more clients. No code, no complexity — just elegant design presentation.
+        <p className="text-base text-stone-500 max-w-lg mx-auto leading-relaxed mb-16 font-light tracking-wide">
+          An exclusive platform for interior designers and architects to showcase high-concept transformations through elegant before & after narratives.
         </p>
-        <Link href="/login" className="inline-flex items-center gap-2 bg-stone-900 text-white px-8 py-4 rounded-xl text-sm font-medium hover:bg-stone-700 transition-all">
-          Get Started — It&apos;s Free
-        </Link>
-        <p className="text-xs text-stone-400 mt-4">No credit card required</p>
+        <div className="flex flex-col items-center gap-4">
+          <Link href="/login" className="inline-flex items-center bg-[#1a1817] text-white px-12 py-5 text-[11px] uppercase tracking-[0.25em] hover:bg-stone-800 transition-luxury shadow-xl shadow-stone-200">
+            Begin your journey
+          </Link>
+          <span className="text-[10px] text-stone-400 uppercase tracking-widest mt-2">Free membership for early adopters</span>
+        </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-8 pb-28">
-        <div className="grid md:grid-cols-3 gap-6">
+      {/* Philosophy Section */}
+      <section className="bg-white py-40 border-y border-stone-100/50">
+        <div className="max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-24 items-center">
+          <div>
+            <span className="text-[10px] uppercase tracking-[0.4em] text-[#c5a358] mb-6 block font-medium">Philosophy</span>
+            <h2 className="font-display text-5xl font-light leading-tight mb-8">Beyond presentation.<br />A tribute to your craft.</h2>
+            <p className="text-stone-500 leading-relaxed font-light text-lg">
+              We believe every space tells a story. Covio provides the silent, sophisticated canvas your work deserves—focusing on clarity, contrast, and high-impact visual storytelling.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="aspect-[3/4] bg-[#faf9f6] rounded-sm overflow-hidden border border-stone-100">
+              <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000')] bg-cover bg-center grayscale opacity-80 hover:grayscale-0 transition-luxury duration-1000" />
+            </div>
+            <div className="aspect-[3/4] bg-[#faf9f6] rounded-sm mt-12 overflow-hidden border border-stone-100">
+              <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1616486341353-c5833cdb1fa2?q=80&w=2000')] bg-cover bg-center grayscale opacity-80 hover:grayscale-0 transition-luxury duration-1000" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="max-w-[1400px] mx-auto px-10 py-40">
+        <div className="grid md:grid-cols-3 gap-20">
           {[
-            { num: "01", title: "Showcase Projects", desc: "Upload before & after images, write about your process, and let your work speak for itself." },
-            { num: "02", title: "Professional Portfolio", desc: "Get a beautiful public portfolio page with a custom URL. Share it with clients instantly." },
-            { num: "03", title: "Client Inquiries", desc: "Receive leads directly through your portfolio with a built-in contact form." },
+            { num: "I", title: "Visual Narrative", desc: "Our 'Before & After' engine is designed to highlight the transformative power of your design vision." },
+            { num: "II", title: "Signature Domain", desc: "Claim your bespoke portfolio URL and present a unified brand identity to discerning clients." },
+            { num: "III", title: "Lead Curation", desc: "Not just a portfolio, but a bridge to your next major commission with integrated inquiry management." },
           ].map((f) => (
-            <div key={f.num} className="bg-white rounded-2xl border border-stone-100 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <span className="font-display text-4xl text-stone-200 font-light">{f.num}</span>
-              <h3 className="font-display text-xl font-medium text-stone-900 mt-4 mb-2">{f.title}</h3>
-              <p className="text-sm text-stone-500 leading-relaxed">{f.desc}</p>
+            <div key={f.num} className="group cursor-default">
+              <span className="font-display text-xs text-[#c5a358] font-medium tracking-[0.3em] mb-6 block">{f.num}</span>
+              <h3 className="font-display text-2xl font-light text-[#1a1817] mb-6 tracking-wide transition-luxury">{f.title}</h3>
+              <p className="text-sm text-stone-500 leading-relaxed font-light tracking-wide">{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <footer className="border-t border-stone-100 py-8 px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <span className="font-display text-xl text-stone-400">Covio</span>
-          <p className="text-xs text-stone-400">© {new Date().getFullYear()} Covio. All rights reserved.</p>
+      {/* Footer */}
+      <footer className="bg-[#1a1817] text-white py-24 px-10">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="text-center md:text-left">
+            <span className="font-display text-4xl tracking-tighter mb-4 block">Covio</span>
+            <p className="text-xs text-stone-500 uppercase tracking-[0.3em] font-light">The Designer&apos;s Sanctuary</p>
+          </div>
+          <div className="flex gap-16 text-[10px] uppercase tracking-[0.2em] text-stone-400">
+            <Link href="/login" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/login" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="mailto:contact@covio.app" className="hover:text-white transition-colors">Contact</Link>
+          </div>
+          <p className="text-[10px] text-stone-600 uppercase tracking-widest">© {new Date().getFullYear()} Covio Studio.</p>
         </div>
       </footer>
     </div>

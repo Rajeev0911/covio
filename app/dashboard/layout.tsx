@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth-jwt";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "@/components/ui/sign-out-button";
+import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 
 export default async function DashboardLayout({
   children,
@@ -11,36 +12,31 @@ export default async function DashboardLayout({
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const navLinks = [
-    { href: "/dashboard", label: "Dashboard" },
-    { href: "/dashboard/profile", label: "Profile" },
-    { href: "/dashboard/projects", label: "Projects" },
-    { href: "/dashboard/settings", label: "Settings" },
-  ];
-
   return (
-    <div className="flex min-h-screen bg-[#faf9f7]">
-      <aside className="w-56 shrink-0 border-r border-stone-100 bg-white flex flex-col py-8 px-4">
-        <Link href="/" className="font-display text-xl font-semibold px-3 mb-10 block">
-          Covio
-        </Link>
-        <nav className="flex flex-col gap-1 flex-1">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-stone-600 hover:text-stone-900 hover:bg-stone-50 px-3 py-2 rounded-lg transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="border-t border-stone-100 pt-4 mt-4">
-          <p className="text-xs text-stone-400 px-3 mb-2 truncate">{(session as any).email}</p>
+    <div className="flex h-screen bg-[#fdfdfc] overflow-hidden">
+      <aside className="w-72 shrink-0 border-r border-stone-100 bg-white flex flex-col h-full">
+        <div className="py-12 px-10">
+          <Link href="/" className="font-display text-4xl font-bold tracking-tighter block text-black">
+            Covio
+          </Link>
+          <p className="text-[9px] uppercase tracking-[0.4em] text-stone-400 mt-2 font-bold">Studio Manager</p>
+        </div>
+
+        <SidebarNav />
+
+        <div className="border-t border-stone-100 p-10 bg-white">
+          <div className="mb-6">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-stone-500 mb-1 font-bold">Signed in as</p>
+            <p className="text-[11px] text-black font-bold truncate">{(session as any).email}</p>
+          </div>
           <SignOutButton />
         </div>
       </aside>
-      <main className="flex-1 p-8 overflow-auto">{children}</main>
+      <main className="flex-1 overflow-y-auto h-full p-16">
+        <div className="max-w-5xl mx-auto">
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

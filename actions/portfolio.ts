@@ -58,6 +58,10 @@ export async function upsertPortfolio(data: {
 
 export async function createProject(data: {
   title: string;
+  location?: string;
+  area?: string;
+  year?: string;
+  services?: string;
   overview?: string;
   goals?: string;
   challenges?: string;
@@ -83,6 +87,10 @@ export async function updateProject(
   id: string,
   data: {
     title?: string;
+    location?: string;
+    area?: string;
+    year?: string;
+    services?: string;
     overview?: string;
     goals?: string;
     challenges?: string;

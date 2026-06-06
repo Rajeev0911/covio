@@ -33,53 +33,53 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8 flex flex-col gap-5">
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-stone-700">Studio Name *</label>
+    <form onSubmit={handleSubmit} className="bg-white border border-stone-200 shadow-soft p-12 flex flex-col gap-10">
+      <div className="flex flex-col gap-2">
+        <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">Studio Name *</label>
         <input
           name="studioName"
           defaultValue={portfolio?.studioName ?? ""}
           required
-          placeholder="Modern Space Studio"
-          className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all"
+          placeholder="e.g. Atelier Noir"
+          className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury font-light bg-transparent"
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-stone-700">Bio</label>
+      <div className="flex flex-col gap-2">
+        <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">Design Philosophy</label>
         <textarea
           name="bio"
           defaultValue={portfolio?.bio ?? ""}
-          rows={4}
-          placeholder="A brief description of your studio and design philosophy..."
-          className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all resize-none"
+          rows={5}
+          placeholder="Describe your creative vision and aesthetic signature..."
+          className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury resize-none font-light bg-transparent"
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
         {[
-          { name: "instagram", placeholder: "instagram.com/yourstudio", label: "Instagram" },
-          { name: "linkedin", placeholder: "linkedin.com/in/yourname", label: "LinkedIn" },
-          { name: "whatsapp", placeholder: "+91 98765 43210", label: "WhatsApp" },
+          { name: "instagram", placeholder: "instagram.com/studio", label: "Instagram" },
+          { name: "linkedin", placeholder: "linkedin.com/in/designer", label: "LinkedIn" },
+          { name: "whatsapp", placeholder: "+91 00000 00000", label: "WhatsApp" },
         ].map((f) => (
-          <div key={f.name} className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-stone-700">{f.label}</label>
+          <div key={f.name} className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">{f.label}</label>
             <input
               name={f.name}
               defaultValue={(portfolio as unknown as Record<string, string | null | undefined>)?.[f.name] ?? ""}
               placeholder={f.placeholder}
-              className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all"
+              className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury font-light bg-transparent"
             />
           </div>
         ))}
       </div>
 
-      {error && <p className="text-xs text-red-500">{error}</p>}
+      {error && <p className="text-[10px] uppercase tracking-widest text-red-500">{error}</p>}
 
       <button
         type="submit"
         disabled={saving}
-        className="self-start bg-stone-900 text-white text-sm px-6 py-2.5 rounded-xl hover:bg-stone-700 transition-all disabled:opacity-50"
+        className="self-start bg-[#1a1817] text-white text-[10px] uppercase tracking-[0.3em] px-12 py-4 hover:bg-stone-800 transition-luxury disabled:opacity-50 shadow-xl shadow-stone-100"
       >
         {saving ? "Saving..." : saved ? "Saved ✓" : "Save Profile"}
       </button>

@@ -1,10 +1,11 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import { NextRequest, NextResponse } from "next/server";
 
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "fallback-secret-use-env-variable"
-);
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET environment variable is not set");
+}
+const secret = new TextEncoder().encode(JWT_SECRET);
 
 export async function signToken(payload: any) {
   return await new SignJWT(payload)
@@ -39,9 +40,4 @@ export async function setSessionCookie(token: string) {
     path: "/",
     maxAge: 60 * 60 * 24, // 1 day
   });
-}
-
-export async function logout() {
-  const cookieStore = await cookies();
-  cookieStore.delete("auth-token");
 }

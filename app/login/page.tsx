@@ -61,86 +61,96 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#faf9f6] flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <Link href="/" className="font-display text-2xl font-semibold block text-center mb-12">
+        <Link href="/" className="font-display text-4xl font-medium tracking-tighter block text-center mb-16 text-[#1a1817]">
           Covio
         </Link>
 
-        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8">
-          <h2 className="font-display text-2xl font-medium text-stone-900 mb-1">
-            {showOtpInput ? "Enter Code" : "Welcome back"}
+        <div className="bg-white rounded-none border border-stone-100 shadow-soft p-10">
+          <h2 className="font-display text-3xl font-light text-[#1a1817] mb-2 tracking-wide">
+            {showOtpInput ? "Verification" : "Welcome"}
           </h2>
-          <p className="text-sm text-stone-400 mb-6">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400 mb-10 font-light">
             {showOtpInput 
-              ? `We've sent a code to ${email}` 
-              : "Sign in or create an account with your email"}
+              ? `Code sent to ${email}` 
+              : "Authentication for discerning designers"}
           </p>
 
-          <form onSubmit={showOtpInput ? handleVerifyOtp : handleSendOtp} className="flex flex-col gap-3">
+          <form onSubmit={showOtpInput ? handleVerifyOtp : handleSendOtp} className="flex flex-col gap-6">
             {!showOtpInput ? (
               <>
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-3 mb-2 group">
                   <input 
                     type="checkbox" 
                     id="isNewUser" 
                     checked={isNewUser} 
                     onChange={(e) => setIsNewUser(e.target.checked)}
-                    className="rounded border-stone-200"
+                    className="w-4 h-4 rounded-none border-stone-200 accent-stone-900"
                   />
-                  <label htmlFor="isNewUser" className="text-xs text-stone-500">I'm new here (Register)</label>
+                  <label htmlFor="isNewUser" className="text-[10px] uppercase tracking-[0.2em] text-stone-500 group-hover:text-stone-900 transition-colors cursor-pointer">Registering for membership</label>
                 </div>
                 {isNewUser && (
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Full Name</label>
+                    <input
+                      placeholder="e.g. Julianne Moore"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
+                      required
+                    />
+                  </div>
+                )}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Professional Email</label>
                   <input
-                    placeholder="Full name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all"
+                    type="email"
+                    placeholder="email@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
                     required
                   />
-                )}
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all"
-                  required
-                />
+                </div>
               </>
             ) : (
-              <input
-                placeholder="6-digit code"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                className="w-full rounded-xl border border-stone-200 px-4 py-2.5 text-sm outline-none focus:border-stone-400 focus:ring-2 focus:ring-stone-100 transition-all text-center tracking-widest text-lg font-medium"
-                required
-                maxLength={6}
-              />
+              <div className="flex flex-col gap-4 items-center">
+                <label className="text-[10px] uppercase tracking-[0.3em] text-stone-400 font-medium">Security Code</label>
+                <input
+                  placeholder="000000"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="w-full text-center tracking-[1em] text-2xl font-light border-b border-stone-200 py-4 outline-none focus:border-stone-900 transition-luxury bg-transparent"
+                  required
+                  maxLength={6}
+                />
+              </div>
             )}
             
-            {error && <p className="text-xs text-red-500 mb-2">{error}</p>}
-            {successMessage && <p className="text-xs text-green-600 mb-2 font-medium">✓ {successMessage}</p>}
+            {error && <p className="text-[10px] uppercase tracking-widest text-red-500 mb-2">{error}</p>}
+            {successMessage && <p className="text-[10px] uppercase tracking-widest text-stone-600 mb-2 font-medium">✓ {successMessage}</p>}
             
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-stone-900 text-white rounded-xl py-2.5 text-sm font-medium hover:bg-stone-700 transition-all disabled:opacity-50 mt-1"
+              className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 mt-4 shadow-lg shadow-stone-100"
             >
-              {loading ? "..." : showOtpInput ? "Verify & Continue" : "Send Code"}
+              {loading ? "Processing..." : showOtpInput ? "Verify Identity" : "Generate Code"}
             </button>
 
             {showOtpInput && (
               <button
                 type="button"
                 onClick={() => setShowOtpInput(false)}
-                className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
+                className="text-[10px] uppercase tracking-[0.2em] text-stone-400 hover:text-stone-900 transition-luxury text-center mt-2"
               >
-                ← Back to email
+                ← Return to entry
               </button>
             )}
           </form>
         </div>
+        <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">Covio Private Access</p>
       </div>
     </div>
   );
