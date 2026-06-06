@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/forms/lead-form";
+import type { Project } from "@/types";
 
 export default async function PortfolioPage({
   params,
@@ -64,7 +65,7 @@ export default async function PortfolioPage({
       {portfolio.projects.length > 0 && (
         <section className="px-10 max-w-[1400px] mx-auto pb-60">
           <div className="flex flex-col gap-60">
-            {portfolio.projects.map((project: any, idx: number) => (
+            {portfolio.projects.map((project: Project, idx: number) => (
               <div key={project.id} className="grid grid-cols-12 gap-10 group">
                 {/* Immersive Image Display */}
                 <div className="col-span-12 md:col-span-8 overflow-hidden bg-black relative">

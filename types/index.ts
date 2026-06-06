@@ -15,6 +15,10 @@ export interface Project {
   id: string;
   portfolioId: string;
   title: string;
+  location: string | null;
+  area: string | null;
+  services: string | null;
+  year: string | null;
   overview: string | null;
   goals: string | null;
   challenges: string | null;
@@ -38,6 +42,10 @@ export interface Lead {
 
 export interface ProjectFormData {
   title: string;
+  location?: string;
+  area?: string;
+  services?: string;
+  year?: string;
   overview?: string;
   goals?: string;
   challenges?: string;
