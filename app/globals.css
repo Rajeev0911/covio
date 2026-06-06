@@ -4,70 +4,76 @@
 :root {
   --font-display: 'Cormorant Garamond', serif;
   --font-sans: 'DM Sans', sans-serif;
-  --bg-primary: #fdfdfc;
-  --bg-sidebar: #ffffff;
-  --text-main: #000000;
-  --text-muted: #555555;
-  --accent: #111111;
-  --border-subtle: #eeeeee;
+  
+  /* Subtle & Muted Palette */
+  --bg-primary: #fcfcfb;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --accent-primary: #94a3b8; /* Soft Slate */
+  --accent-secondary: #cbd5e1; /* Lighter Slate */
+  --text-main: #334155; /* Muted Slate */
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(226, 232, 240, 0.4);
+  
+  --radius-smooth: 2.5rem;
+  --shadow-smooth: 0 4px 30px rgba(0, 0, 0, 0.02);
 }
 
 body {
   font-family: var(--font-sans);
   background: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(203, 213, 225, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(241, 245, 249, 0.2) 0px, transparent 50%);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.01em;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-smooth);
+  box-shadow: var(--shadow-smooth);
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Strong Architectural Grid */
-.border-strong {
-  border: 1.5px solid var(--text-main);
+/* Smooth Buttons - Muted & Soft */
+.smooth-button {
+  background: #334155;
+  color: #f8fafc;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.8rem 2rem;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
 }
 
-.border-subtle {
-  border: 1px solid var(--border-subtle);
+.smooth-button:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
 }
 
-/* Luxury Interactive States */
-.nav-link-active {
-  color: var(--text-main) !important;
-  font-weight: 700;
-  background: #f8f8f8;
-  border-left: 3px solid var(--text-main);
+/* Smooth Inputs */
+.smooth-input {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 1rem;
+  padding: 0.75rem 1.25rem;
+  transition: all 0.3s ease;
+  color: var(--text-main);
 }
 
-.luxury-button {
-  background: var(--text-main);
-  color: white;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 10px;
-  padding: 1.25rem 2.5rem;
-  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+.smooth-input:focus {
+  border-color: var(--accent-primary);
+  background: white;
+  outline: none;
 }
 
-.luxury-button:hover {
-  background: #333333;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-}
-
-/* Image Presentation */
-.image-frame {
-  overflow: hidden;
-  position: relative;
-  background: #f0f0f0;
-}
-
-.image-frame img {
-  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.image-frame:hover img {
-  transform: scale(1.05);
+.text-gradient {
+  color: var(--text-main);
 }

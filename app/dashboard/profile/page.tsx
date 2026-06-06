@@ -6,12 +6,12 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-4xl">
-      <header className="mb-16">
-        <span className="text-[10px] uppercase tracking-[0.4em] text-stone-400 mb-4 block font-medium">Identity</span>
-        <h1 className="font-display text-5xl font-light text-[#1a1817] mb-2 tracking-tight italic">
-          Profile Settings
+      <header className="mb-12">
+        <span className="text-[11px] uppercase tracking-[0.5em] text-slate-400 mb-6 block font-bold">Settings</span>
+        <h1 className="font-display text-8xl font-bold text-slate-800 mb-6 tracking-tighter leading-none">
+          My Profile
         </h1>
-        <p className="text-stone-400 text-sm font-light tracking-wide">Refine your public persona and studio details.</p>
+        <p className="text-slate-500 text-lg font-medium tracking-wide">Personalize how you appear on your website.</p>
       </header>
       <ProfileForm portfolio={portfolio} />
     </div>

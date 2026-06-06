@@ -33,42 +33,42 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-stone-200 shadow-soft p-12 flex flex-col gap-10">
+    <form onSubmit={handleSubmit} className="bg-white rounded-[2.5rem] border border-slate-100 p-12 flex flex-col gap-10 shadow-sm">
       <div className="flex flex-col gap-2">
-        <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">Studio Name *</label>
+        <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Studio Name *</label>
         <input
           name="studioName"
           defaultValue={portfolio?.studioName ?? ""}
           required
-          placeholder="e.g. Atelier Noir"
-          className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury font-light bg-transparent"
+          placeholder="e.g. My Design Studio"
+          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
         />
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">Design Philosophy</label>
+        <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">About My Style (Design Philosophy)</label>
         <textarea
           name="bio"
           defaultValue={portfolio?.bio ?? ""}
           rows={5}
-          placeholder="Describe your creative vision and aesthetic signature..."
-          className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury resize-none font-light bg-transparent"
+          placeholder="Tell people about your vision and style..."
+          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
         {[
-          { name: "instagram", placeholder: "instagram.com/studio", label: "Instagram" },
-          { name: "linkedin", placeholder: "linkedin.com/in/designer", label: "LinkedIn" },
-          { name: "whatsapp", placeholder: "+91 00000 00000", label: "WhatsApp" },
+          { name: "instagram", placeholder: "link to instagram", label: "Instagram" },
+          { name: "linkedin", placeholder: "link to linkedin", label: "LinkedIn" },
+          { name: "whatsapp", placeholder: "whatsapp number", label: "WhatsApp" },
         ].map((f) => (
           <div key={f.name} className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">{f.label}</label>
+            <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{f.label}</label>
             <input
               name={f.name}
               defaultValue={(portfolio as unknown as Record<string, string | null | undefined>)?.[f.name] ?? ""}
               placeholder={f.placeholder}
-              className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury font-light bg-transparent"
+              className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
             />
           </div>
         ))}
@@ -79,9 +79,9 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
       <button
         type="submit"
         disabled={saving}
-        className="self-start bg-[#1a1817] text-white text-[10px] uppercase tracking-[0.3em] px-12 py-4 hover:bg-stone-800 transition-luxury disabled:opacity-50 shadow-xl shadow-stone-100"
+        className="self-start bg-slate-800 text-white text-[10px] uppercase tracking-[0.2em] px-12 py-4 rounded-xl hover:bg-slate-900 transition-all disabled:opacity-50 font-bold"
       >
-        {saving ? "Saving..." : saved ? "Saved ✓" : "Save Profile"}
+        {saving ? "Saving..." : saved ? "Saved ✓" : "Save Changes"}
       </button>
     </form>
   );

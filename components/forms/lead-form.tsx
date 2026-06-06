@@ -37,42 +37,42 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
 
   if (submitted) {
     return (
-      <div className="bg-white border border-stone-100 shadow-soft p-16 text-center animate-fade-in">
-        <p className="font-display text-4xl text-[#1a1817] mb-6 italic font-light">Message Received</p>
-        <p className="text-[11px] uppercase tracking-[0.3em] text-stone-400 font-light">We will review your inquiry with the utmost care.</p>
+      <div className="bg-white rounded-[2.5rem] border border-slate-100 p-16 text-center animate-fade-in shadow-sm">
+        <p className="font-display text-4xl text-slate-800 mb-6 font-bold">Message Sent!</p>
+        <p className="text-sm text-slate-400 font-medium">Thank you. I will get back to you as soon as possible.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-stone-200 shadow-soft p-12 flex flex-col gap-10">
+    <form onSubmit={handleSubmit} className="bg-white rounded-[2.5rem] border border-slate-100 p-12 flex flex-col gap-10 shadow-sm">
       <div className="grid grid-cols-2 gap-x-12 gap-y-10">
         {[
-          { name: "name", label: "Identity *", placeholder: "Your full name", required: true },
-          { name: "email", label: "Correspondence *", placeholder: "email@example.com", type: "email", required: true },
-          { name: "budget", label: "Investment", placeholder: "e.g. ₹50L+" },
-          { name: "timeline", label: "Anticipated Start", placeholder: "e.g. Autumn 2026" },
+          { name: "name", label: "Full Name *", placeholder: "Enter your name", required: true },
+          { name: "email", label: "Email Address *", placeholder: "email@example.com", type: "email", required: true },
+          { name: "budget", label: "Estimated Budget", placeholder: "e.g. ₹50L" },
+          { name: "timeline", label: "When to Start?", placeholder: "e.g. In 3 months" },
         ].map((f) => (
           <div key={f.name} className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">{f.label}</label>
+            <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{f.label}</label>
             <input
               name={f.name}
               type={f.type ?? "text"}
               required={f.required}
               placeholder={f.placeholder}
-              className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury font-light bg-transparent"
+              className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
             />
           </div>
         ))}
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium">Narrative</label>
+        <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Message</label>
         <textarea
           name="message"
           rows={5}
-          placeholder="Share your vision for the space..."
-          className="w-full border-b border-stone-200 py-3 text-sm outline-none focus:border-stone-900 transition-luxury resize-none font-light bg-transparent"
+          placeholder="Tell me about your project..."
+          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
         />
       </div>
 
@@ -81,9 +81,9 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#1a1817] text-white py-5 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 shadow-xl shadow-stone-100"
+        className="w-full bg-slate-800 text-white py-5 rounded-2xl text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-slate-900 transition-all disabled:opacity-50"
       >
-        {loading ? "Sending..." : "Submit Inquiry"}
+        {loading ? "Sending..." : "Send Message"}
       </button>
     </form>
   );

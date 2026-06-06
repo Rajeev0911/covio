@@ -17,18 +17,20 @@ export default async function ProjectsPage() {
 
   return (
     <div className="max-w-4xl">
-      <header className="mb-16">
-        <span className="text-[10px] uppercase tracking-[0.4em] text-stone-400 mb-4 block font-medium">Exhibitions</span>
+      <header className="mb-12">
+        <span className="text-[11px] uppercase tracking-[0.5em] text-slate-400 mb-6 block font-bold">Gallery</span>
         <div className="flex items-end justify-between">
           <div>
-            <h1 className="font-display text-5xl font-light text-[#1a1817] mb-2 tracking-tight italic">
-              Project Gallery
+            <h1 className="font-display text-8xl font-bold text-slate-800 mb-6 tracking-tighter leading-none">
+              My Projects
             </h1>
-            <p className="text-stone-400 text-sm font-light tracking-wide">A curated selection of your finest work.</p>
+            <p className="text-slate-500 text-lg font-medium tracking-wide">Manage the projects shown on your website.</p>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold mb-2">
-            Volume: {portfolio.projects?.length ?? 0} <span className="text-stone-200 mx-2">|</span> Limit: 03
-          </p>
+          <div className="text-right pb-2">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-slate-400 font-bold">
+              {portfolio.projects?.length ?? 0} / 3 Used
+            </p>
+          </div>
         </div>
       </header>
       <ProjectsClient portfolioId={portfolio.id} projects={portfolio.projects ?? []} />

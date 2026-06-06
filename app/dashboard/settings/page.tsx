@@ -7,41 +7,46 @@ export default async function SettingsPage() {
 
   return (
     <div className="max-w-xl">
-      <h1 className="font-display text-3xl font-medium text-stone-900 mb-1">Settings</h1>
-      <p className="text-stone-400 text-sm mb-8">Manage your account settings</p>
+      <header className="mb-12">
+        <span className="text-[11px] uppercase tracking-[0.5em] text-slate-400 mb-6 block font-bold">Account</span>
+        <h1 className="font-display text-8xl font-bold text-slate-800 mb-6 tracking-tighter leading-none">
+          Settings
+        </h1>
+        <p className="text-slate-500 text-lg font-medium tracking-wide">Manage your account and preferences.</p>
+      </header>
 
-      <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-8 flex flex-col gap-6">
+      <div className="bg-white rounded-[2.5rem] border border-slate-100 p-10 flex flex-col gap-10 shadow-sm">
         <div>
-          <p className="text-xs text-stone-400 uppercase tracking-wider mb-3">Account</p>
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-stone-600">Email</span>
-              <span className="text-sm text-stone-900">{(session as any)?.email}</span>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-slate-300 font-bold mb-6">Profile Details</p>
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
+              <span className="text-sm text-slate-400 font-bold">Email Address</span>
+              <span className="text-sm text-slate-900 font-bold">{(session as any)?.email}</span>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-stone-600">Name</span>
-              <span className="text-sm text-stone-900">{(session as any)?.name ?? "—"}</span>
+            <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
+              <span className="text-sm text-slate-400 font-bold">Display Name</span>
+              <span className="text-sm text-slate-900 font-bold">{(session as any)?.name ?? "—"}</span>
             </div>
           </div>
         </div>
 
         {portfolio && (
           <div>
-            <p className="text-xs text-stone-400 uppercase tracking-wider mb-3">Portfolio</p>
-            <div className="flex flex-col gap-2">
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-stone-600">Public URL</span>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-slate-300 font-bold mb-6">Website Link</p>
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
+                <span className="text-sm text-slate-400 font-bold">Public URL</span>
                 <a
                   href={`/p/${portfolio.slug}`}
                   target="_blank"
-                  className="text-sm text-stone-500 hover:text-stone-900 underline underline-offset-2"
+                  className="text-sm text-slate-900 font-bold hover:text-slate-600 transition-all"
                 >
                   /p/{portfolio.slug}
                 </a>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-stone-600">Plan</span>
-                <span className="text-xs bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full">Free</span>
+              <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
+                <span className="text-sm text-slate-400 font-bold">Current Plan</span>
+                <span className="text-[10px] bg-slate-200 text-slate-600 px-3 py-1 rounded-lg font-bold uppercase tracking-wider">Free</span>
               </div>
             </div>
           </div>

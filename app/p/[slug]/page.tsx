@@ -18,28 +18,28 @@ export default async function PortfolioPage({
   if (!portfolio) notFound();
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* High-Impact Header */}
+    <div className="min-h-screen bg-[#fcfcfb]">
+      {/* Friendly Header */}
       <header className="pt-40 pb-32 px-10 max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row items-end justify-between gap-12">
+        <div className="flex flex-col gap-8">
           <div className="max-w-4xl">
-            <span className="text-[11px] uppercase tracking-[0.6em] text-stone-400 mb-8 block font-bold">Designer Anthology</span>
-            <h1 className="font-display text-[10vw] md:text-[8vw] font-bold text-black mb-8 tracking-tighter leading-[0.8] animate-fade-in">
-              {portfolio.studioName}<span className="text-stone-200">.</span>
+            <span className="text-[11px] uppercase tracking-[0.6em] text-slate-400 mb-8 block font-bold">About Me</span>
+            <h1 className="font-display text-[10vw] md:text-[8vw] font-bold text-slate-800 mb-4 tracking-tighter leading-[0.8] animate-fade-in">
+              {portfolio.studioName}<span className="text-slate-200">.</span>
             </h1>
-          </div>
-          <div className="md:w-72 border-l-4 border-black pl-8 mb-4">
-            <p className="text-sm text-black leading-relaxed font-medium tracking-wide">{portfolio.bio}</p>
+            <div className="max-w-2xl mt-8">
+              <p className="text-lg text-slate-500 leading-relaxed font-medium tracking-wide italic">{portfolio.bio}</p>
+            </div>
           </div>
         </div>
         
-        {/* Architectural Navigation */}
-        <div className="flex items-center gap-12 mt-20 border-t-2 border-black pt-10">
+        {/* Social Links */}
+        <div className="flex items-center gap-12 mt-20 border-t border-slate-100 pt-10">
           {portfolio.instagram && (
             <a 
               href={portfolio.instagram.startsWith('http') ? portfolio.instagram : `https://${portfolio.instagram}`} 
               target="_blank" 
-              className="text-[11px] text-black hover:italic tracking-[0.4em] uppercase font-bold transition-all"
+              className="text-[11px] text-slate-400 hover:text-slate-900 tracking-[0.4em] uppercase font-bold transition-all"
             >
               Instagram
             </a>
@@ -48,84 +48,72 @@ export default async function PortfolioPage({
             <a 
               href={portfolio.linkedin.startsWith('http') ? portfolio.linkedin : `https://${portfolio.linkedin}`} 
               target="_blank" 
-              className="text-[11px] text-black hover:italic tracking-[0.4em] uppercase font-bold transition-all"
+              className="text-[11px] text-slate-400 hover:text-slate-900 tracking-[0.4em] uppercase font-bold transition-all"
             >
               LinkedIn
             </a>
           )}
           {portfolio.whatsapp && (
-            <a href={`https://wa.me/${portfolio.whatsapp.replace(/\D/g, "")}`} target="_blank" className="text-[11px] text-black hover:italic tracking-[0.4em] uppercase font-bold transition-all">
-              Consultation
+            <a href={`https://wa.me/${portfolio.whatsapp.replace(/\D/g, "")}`} target="_blank" className="text-[11px] text-slate-400 hover:text-slate-900 tracking-[0.4em] uppercase font-bold transition-all">
+              Chat on WhatsApp
             </a>
           )}
         </div>
       </header>
 
-      {/* Gallery Exhibition */}
+      {/* Projects Section */}
       {portfolio.projects.length > 0 && (
-        <section className="px-10 max-w-[1400px] mx-auto pb-60">
-          <div className="flex flex-col gap-60">
+        <section className="px-10 max-w-[1400px] mx-auto pb-40">
+          <div className="flex flex-col gap-32">
             {portfolio.projects.map((project: Project, idx: number) => (
-              <div key={project.id} className="grid grid-cols-12 gap-10 group">
-                {/* Immersive Image Display */}
-                <div className="col-span-12 md:col-span-8 overflow-hidden bg-black relative">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[2px] bg-black">
+              <div key={project.id} className="flex flex-col gap-12 group">
+                {/* Image on Top */}
+                <div className="w-full overflow-hidden rounded-[2.5rem] bg-white shadow-sm border border-slate-100">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-slate-50">
                     {project.beforeImage && (
-                      <div className="aspect-[3/4] relative overflow-hidden bg-white">
+                      <div className="aspect-video relative overflow-hidden bg-white">
                         <img
                           src={project.beforeImage}
                           alt="Before"
-                          className="w-full h-full object-cover grayscale transition-all duration-[2s] group-hover:grayscale-0 group-hover:scale-110"
+                          className="w-full h-full object-cover transition-all duration-[2s] group-hover:scale-105"
                         />
-                        <div className="absolute top-6 left-6 bg-black text-white px-4 py-2 text-[9px] uppercase tracking-[0.4em] font-bold">Archives / 01</div>
+                        <div className="absolute top-6 left-6 bg-white/80 backdrop-blur-md text-slate-800 px-4 py-2 rounded-lg text-[9px] uppercase tracking-[0.4em] font-bold">Before</div>
                       </div>
                     )}
                     {project.afterImage && (
-                      <div className="aspect-[3/4] relative overflow-hidden bg-white">
+                      <div className="aspect-video relative overflow-hidden bg-white">
                         <img
                           src={project.afterImage}
                           alt="After"
-                          className="w-full h-full object-cover transition-all duration-[2s] group-hover:scale-110"
+                          className="w-full h-full object-cover transition-all duration-[2s] group-hover:scale-105"
                         />
-                        <div className="absolute top-6 right-6 bg-black text-white px-4 py-2 text-[9px] uppercase tracking-[0.4em] font-bold">Vision / 02</div>
+                        <div className="absolute top-6 right-6 bg-white/80 backdrop-blur-md text-slate-800 px-4 py-2 rounded-lg text-[9px] uppercase tracking-[0.4em] font-bold">After</div>
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* Project Narrative */}
-                <div className="col-span-12 md:col-span-4 flex flex-col justify-center">
-                  <span className="text-[11px] uppercase tracking-[0.5em] text-stone-300 mb-8 block font-bold">Exhibition No. {idx + 1}</span>
-                  <h3 className="font-display text-6xl font-bold text-black mb-10 tracking-tighter leading-none transition-all duration-700">{project.title}</h3>
+                {/* Details Below Image */}
+                <div className="max-w-4xl px-4">
+                  <span className="text-[11px] uppercase tracking-[0.5em] text-slate-300 mb-4 block font-bold">Project {idx + 1}</span>
+                  <h3 className="font-display text-6xl font-bold text-slate-800 mb-8 tracking-tighter leading-none">{project.title}</h3>
                   
                   {project.overview && (
-                    <p className="text-black leading-loose font-medium tracking-wide text-base mb-12 border-l-4 border-black pl-8 italic">{project.overview}</p>
+                    <p className="text-slate-500 leading-loose font-medium tracking-wide text-lg mb-10 border-l-2 border-slate-200 pl-8 italic">{project.overview}</p>
                   )}
 
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t-2 border-black pt-10">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-x-12 gap-y-10 border-t border-slate-100 pt-10">
                     {[
                       { label: "Location", val: project.location },
-                      { label: "Scale", val: project.area },
-                      { label: "Completed", val: project.year },
-                      { label: "Investment", val: project.budgetRange },
+                      { label: "Size", val: project.area },
+                      { label: "Year", val: project.year },
+                      { label: "Budget", val: project.budgetRange },
                     ].filter(s => s.val).map(spec => (
                       <div key={spec.label}>
-                        <p className="text-[10px] uppercase tracking-[0.4em] text-stone-400 font-bold mb-2">{spec.label}</p>
-                        <p className="text-xs text-black font-bold tracking-widest uppercase">{spec.val}</p>
+                        <p className="text-[10px] uppercase tracking-[0.4em] text-slate-300 font-bold mb-2">{spec.label}</p>
+                        <p className="text-xs text-slate-600 font-bold tracking-widest uppercase">{spec.val}</p>
                       </div>
                     ))}
-                    {project.services && (
-                      <div className="col-span-2">
-                        <p className="text-[10px] uppercase tracking-[0.4em] text-stone-400 font-bold mb-2">Services</p>
-                        <p className="text-xs text-black font-bold tracking-widest uppercase">{project.services}</p>
-                      </div>
-                    )}
-                    {project.concept && (
-                      <div className="col-span-2 mt-4">
-                        <p className="text-[10px] uppercase tracking-[0.4em] text-stone-400 font-bold mb-2">Intent</p>
-                        <p className="text-xs text-black font-bold tracking-widest uppercase leading-relaxed">{project.concept}</p>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -134,22 +122,22 @@ export default async function PortfolioPage({
         </section>
       )}
 
-      {/* Strong Inquiry Section */}
-      <section className="bg-[#111111] py-60">
+      {/* Simple Contact Section */}
+      <section className="bg-slate-50 pt-24 pb-40 rounded-t-[5rem]">
         <div className="max-w-xl mx-auto px-10">
-          <div className="text-center mb-24">
-            <span className="text-[11px] uppercase tracking-[0.6em] text-stone-400 mb-10 block font-bold">Collaboration</span>
-            <h2 className="font-display text-7xl font-bold text-white italic tracking-tighter">
-              Initiate a Commission
+          <div className="text-center mb-16">
+            <span className="text-[11px] uppercase tracking-[0.6em] text-slate-400 mb-10 block font-bold">Contact</span>
+            <h2 className="font-display text-7xl font-bold text-slate-800 tracking-tighter">
+              Let's work together
             </h2>
           </div>
           <LeadForm portfolioId={portfolio.id} />
         </div>
       </section>
 
-      <footer className="py-20 px-10 text-center bg-white border-t border-stone-100">
-        <p className="text-[10px] uppercase tracking-[0.6em] text-black font-bold">
-          © {new Date().getFullYear()} Covio Studio — Pure Design Architecture
+      <footer className="py-20 px-10 text-center bg-white border-t border-slate-50">
+        <p className="text-[10px] uppercase tracking-[0.6em] text-slate-400 font-bold">
+          © {new Date().getFullYear()} {portfolio.studioName}
         </p>
       </footer>
     </div>
