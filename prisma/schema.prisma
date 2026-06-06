@@ -47,7 +47,7 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Verification {
@@ -70,8 +70,55 @@ model Portfolio {
   whatsapp   String?
   projects   Project[]
   leads      Lead[]
+  sections   Section[]
+  faqs       Faq[]
+  testimonials Testimonial[]
+  footerLinks FooterLink[]
   createdAt  DateTime  @default(now())
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Section {
+  id          String    @id @default(cuid())
+  portfolioId String
+  title       String
+  content     String?
+  image       String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Faq {
+  id          String    @id @default(cuid())
+  portfolioId String
+  question    String
+  answer      String
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Testimonial {
+  id          String    @id @default(cuid())
+  portfolioId String
+  clientName  String
+  clientRole  String?
+  content     String
+  image       String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model FooterLink {
+  id          String    @id @default(cuid())
+  portfolioId String
+  label       String
+  url         String
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
 }
 
 model Project {

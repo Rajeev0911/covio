@@ -29,6 +29,16 @@ body {
   min-height: 100vh;
 }
 
+button, 
+a, 
+label,
+select,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  cursor: pointer;
+}
+
 .glass-card {
   background: var(--bg-card);
   backdrop-filter: blur(8px);

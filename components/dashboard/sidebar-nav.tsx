@@ -10,6 +10,7 @@ export function SidebarNav() {
     { href: "/dashboard", label: "Home" },
     { href: "/dashboard/profile", label: "My Profile" },
     { href: "/dashboard/projects", label: "My Projects" },
+    { href: "/dashboard/sections", label: "Site Sections" },
     { href: "/dashboard/settings", label: "Settings" },
   ];
 

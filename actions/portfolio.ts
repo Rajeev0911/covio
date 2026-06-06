@@ -14,8 +14,122 @@ export async function getPortfolio() {
   const session = await getSession();
   return prisma.portfolio.findUnique({
     where: { userId: session.userId },
-    include: { projects: { orderBy: { createdAt: "desc" } } },
+    include: { 
+      projects: { orderBy: { createdAt: "desc" } },
+      sections: { orderBy: { order: "asc" } },
+      faqs: { orderBy: { order: "asc" } },
+      testimonials: { orderBy: { order: "asc" } },
+      footerLinks: { orderBy: { order: "asc" } },
+    },
   });
+}
+
+// --- Section Actions ---
+export async function createSection(data: { title: string; content?: string; image?: string }) {
+  const session = await getSession();
+  const portfolio = await prisma.portfolio.findUnique({ where: { userId: session.userId } });
+  if (!portfolio) throw new Error("Create a profile first");
+  await prisma.section.create({ data: { portfolioId: portfolio.id, ...data } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function updateSection(id: string, data: { title?: string; content?: string; image?: string }) {
+  const session = await getSession();
+  await prisma.section.updateMany({ 
+    where: { id, portfolio: { userId: session.userId } },
+    data 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function deleteSection(id: string) {
+  const session = await getSession();
+  await prisma.section.deleteMany({ where: { id, portfolio: { userId: session.userId } } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+// --- FAQ Actions ---
+export async function createFAQ(data: { question: string; answer: string }) {
+  const session = await getSession();
+  const portfolio = await prisma.portfolio.findUnique({ where: { userId: session.userId } });
+  if (!portfolio) throw new Error("Create a profile first");
+  await prisma.faq.create({ data: { portfolioId: portfolio.id, ...data } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function updateFAQ(id: string, data: { question?: string; answer?: string }) {
+  const session = await getSession();
+  await prisma.faq.updateMany({ 
+    where: { id, portfolio: { userId: session.userId } },
+    data 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function deleteFAQ(id: string) {
+  const session = await getSession();
+  await prisma.faq.deleteMany({ where: { id, portfolio: { userId: session.userId } } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+// --- Testimonial Actions ---
+export async function createTestimonial(data: { clientName: string; clientRole?: string; content: string; image?: string }) {
+  const session = await getSession();
+  const portfolio = await prisma.portfolio.findUnique({ where: { userId: session.userId } });
+  if (!portfolio) throw new Error("Create a profile first");
+  await prisma.testimonial.create({ data: { portfolioId: portfolio.id, ...data } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function updateTestimonial(id: string, data: { clientName?: string; clientRole?: string; content?: string; image?: string }) {
+  const session = await getSession();
+  await prisma.testimonial.updateMany({ 
+    where: { id, portfolio: { userId: session.userId } },
+    data 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function deleteTestimonial(id: string) {
+  const session = await getSession();
+  await prisma.testimonial.deleteMany({ where: { id, portfolio: { userId: session.userId } } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+// --- Footer Link Actions ---
+export async function createFooterLink(data: { label: string; url: string }) {
+  const session = await getSession();
+  const portfolio = await prisma.portfolio.findUnique({ where: { userId: session.userId } });
+  if (!portfolio) throw new Error("Create a profile first");
+  await prisma.footerLink.create({ data: { portfolioId: portfolio.id, ...data } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function updateFooterLink(id: string, data: { label?: string; url?: string }) {
+  const session = await getSession();
+  await prisma.footerLink.updateMany({ 
+    where: { id, portfolio: { userId: session.userId } },
+    data 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function deleteFooterLink(id: string) {
+  const session = await getSession();
+  await prisma.footerLink.deleteMany({ where: { id, portfolio: { userId: session.userId } } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
 }
 
 export async function upsertPortfolio(data: {

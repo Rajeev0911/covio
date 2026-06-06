@@ -9,6 +9,45 @@ export interface Portfolio {
   whatsapp: string | null;
   createdAt: Date;
   projects?: Project[];
+  sections?: Section[];
+  faqs?: Faq[];
+  testimonials?: Testimonial[];
+  footerLinks?: FooterLink[];
+}
+
+export interface Section {
+  id: string;
+  portfolioId: string;
+  title: string;
+  content: string | null;
+  image: string | null;
+  order: number;
+}
+
+export interface Faq {
+  id: string;
+  portfolioId: string;
+  question: string;
+  answer: string;
+  order: number;
+}
+
+export interface Testimonial {
+  id: string;
+  portfolioId: string;
+  clientName: string;
+  clientRole: string | null;
+  content: string;
+  image: string | null;
+  order: number;
+}
+
+export interface FooterLink {
+  id: string;
+  portfolioId: string;
+  label: string;
+  url: string;
+  order: number;
 }
 
 export interface Project {
@@ -29,17 +68,6 @@ export interface Project {
   createdAt: Date;
 }
 
-export interface Lead {
-  id: string;
-  portfolioId: string;
-  name: string;
-  email: string;
-  budget: string | null;
-  timeline: string | null;
-  message: string | null;
-  createdAt: Date;
-}
-
 export interface ProjectFormData {
   title: string;
   location?: string;
@@ -53,6 +81,17 @@ export interface ProjectFormData {
   budgetRange?: string;
   beforeImage?: string;
   afterImage?: string;
+}
+
+export interface Lead {
+  id: string;
+  portfolioId: string;
+  name: string;
+  email: string;
+  budget: string | null;
+  timeline: string | null;
+  message: string | null;
+  createdAt: Date;
 }
 
 export interface LeadFormData {
