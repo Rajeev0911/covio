@@ -7,7 +7,7 @@ import {
   createTestimonial, updateTestimonial, deleteTestimonial,
   createFooterLink, updateFooterLink, deleteFooterLink
 } from "@/actions/portfolio";
-import type { Portfolio, Section, FAQ, Testimonial, FooterLink } from "@/types";
+import type { Portfolio, Section, Faq, Testimonial, FooterLink } from "@/types";
 
 type Tab = "sections" | "faqs" | "testimonials" | "links";
 
@@ -186,7 +186,7 @@ function SectionManager({ sections }: { sections: Section[] }) {
   );
 }
 
-function FAQManager({ faqs }: { faqs: FAQ[] }) {
+function FAQManager({ faqs }: { faqs: Faq[] }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   
@@ -211,7 +211,7 @@ function FAQManager({ faqs }: { faqs: FAQ[] }) {
     setEditingId(null);
   };
 
-  const startEdit = (f: FAQ) => {
+  const startEdit = (f: Faq) => {
     setEditingId(f.id);
     setShowForm(true);
   };
