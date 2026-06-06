@@ -131,3 +131,62 @@ export async function getLeads() {
   });
   return portfolio?.leads ?? [];
 }
+
+export async function checkSlugAvailability(slug: string) {
+  const session = await getSession();
+  
+  // Clean slug
+  const cleanSlug = slug
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+    
+  if (!cleanSlug) return { available: false, cleanSlug: "" };
+
+  const existing = await prisma.portfolio.findUnique({
+    where: { slug: cleanSlug },
+    select: { userId: true }
+  });
+
+  return {
+    available: !existing || existing.userId === session.userId,
+    cleanSlug
+  };
+}
+
+export async function updateUserSettings(data: { name: string; slug: string }) {
+  const session = await getSession();
+  
+  const cleanSlug = data.slug
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+  if (!cleanSlug) throw new Error("Slug cannot be empty");
+
+  // Check availability one last time
+  const existing = await prisma.portfolio.findUnique({
+    where: { slug: cleanSlug },
+    select: { userId: true }
+  });
+
+  if (existing && existing.userId !== session.userId) {
+    throw new Error("This public URL is already taken");
+  }
+
+  // Update user name
+  await prisma.user.update({
+    where: { id: session.userId },
+    data: { name: data.name }
+  });
+
+  // Update portfolio slug
+  await prisma.portfolio.update({
+    where: { userId: session.userId },
+    data: { slug: cleanSlug }
+  });
+
+  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard");
+  return { success: true };
+}
