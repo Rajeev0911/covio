@@ -64,6 +64,8 @@ model Portfolio {
   userId     String    @unique
   studioName String
   slug       String    @unique
+  category   String    @default("Interior Design") // "Interior Design", "PG", "Luxury Flat"
+  featuredImage String?
   bio        String?
   instagram  String?
   linkedin   String?

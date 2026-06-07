@@ -10,6 +10,21 @@ async function getSession() {
   return session as { userId: string; email: string; name: string };
 }
 
+export async function getAllPortfolios(category?: string) {
+  return prisma.portfolio.findMany({
+    where: category ? { category } : undefined,
+    select: {
+      id: true,
+      studioName: true,
+      slug: true,
+      category: true,
+      featuredImage: true,
+      locationAddress: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+}
+
 export async function getPortfolio() {
   const session = await getSession();
   return prisma.portfolio.findUnique({

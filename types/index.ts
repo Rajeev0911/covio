@@ -3,6 +3,8 @@ export interface Portfolio {
   userId: string;
   studioName: string;
   slug: string;
+  category: string;
+  featuredImage: string | null;
   bio: string | null;
   instagram: string | null;
   linkedin: string | null;
