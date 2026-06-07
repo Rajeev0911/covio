@@ -41,7 +41,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           defaultValue={portfolio?.studioName ?? ""}
           required
           placeholder="e.g. My Design Studio"
-          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+          className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
         />
       </div>
 
@@ -52,7 +52,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           defaultValue={portfolio?.bio ?? ""}
           rows={5}
           placeholder="Tell people about your vision and style..."
-          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
+          className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
         />
       </div>
 
@@ -68,7 +68,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
               name={f.name}
               defaultValue={(portfolio as unknown as Record<string, string | null | undefined>)?.[f.name] ?? ""}
               placeholder={f.placeholder}
-              className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+              className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
             />
           </div>
         ))}

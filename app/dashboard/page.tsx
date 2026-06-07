@@ -35,7 +35,7 @@ export default async function DashboardPage() {
             <h2 className="font-display text-7xl font-bold mb-10 tracking-tighter leading-none">{portfolio.studioName}</h2>
             <div className="flex items-center gap-10">
               <a
-                href={`/p/${portfolio.slug}`}
+                href={`/portfolio/${portfolio.slug}`}
                 target="_blank"
                 className="text-[11px] uppercase tracking-[0.3em] text-white bg-white/10 backdrop-blur-md px-8 py-3 rounded-xl hover:bg-white/20 transition-all font-bold"
               >

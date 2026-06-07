@@ -60,7 +60,7 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
               type={f.type ?? "text"}
               required={f.required}
               placeholder={f.placeholder}
-              className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+              className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
             />
           </div>
         ))}
@@ -72,7 +72,7 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
           name="message"
           rows={5}
           placeholder="Tell me about your project..."
-          className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
+          className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
         />
       </div>
 

@@ -103,12 +103,6 @@ export default async function PortfolioPage({
             </div>
           </div>
         </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 right-8 flex flex-col items-center gap-3 opacity-30">
-          <span className="text-[8px] uppercase tracking-[0.5em] rotate-90 origin-center">Scroll</span>
-          <div className="h-16 w-[1px] bg-current animate-pulse" />
-        </div>
       </header>
 
       {/* ── Marquee Divider ── */}
