@@ -5,17 +5,19 @@ import {
   createSection, updateSection, deleteSection,
   createFAQ, updateFAQ, deleteFAQ,
   createTestimonial, updateTestimonial, deleteTestimonial,
-  createFooterLink, updateFooterLink, deleteFooterLink
+  createFooterLink, updateFooterLink, deleteFooterLink,
+  createProcessStep, updateProcessStep, deleteProcessStep
 } from "@/actions/portfolio";
-import type { Portfolio, Section, Faq, Testimonial, FooterLink } from "@/types";
+import type { Portfolio, Section, Faq, Testimonial, FooterLink, ProcessStep } from "@/types";
 
-type Tab = "sections" | "faqs" | "testimonials" | "links";
+type Tab = "sections" | "process" | "faqs" | "testimonials" | "links";
 
 export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
   const [activeTab, setActiveTab] = useState<Tab>("sections");
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "sections", label: "Custom Sections" },
+    { id: "process", label: "Design Process" },
     { id: "faqs", label: "FAQs" },
     { id: "testimonials", label: "Testimonials" },
     { id: "links", label: "Footer Links" },
@@ -41,6 +43,7 @@ export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
 
       <div className="min-h-[400px]">
         {activeTab === "sections" && <SectionManager sections={portfolio.sections || []} />}
+        {activeTab === "process" && <ProcessManager steps={portfolio.processSteps || []} />}
         {activeTab === "faqs" && <FAQManager faqs={portfolio.faqs || []} />}
         {activeTab === "testimonials" && <TestimonialManager testimonials={portfolio.testimonials || []} />}
         {activeTab === "links" && <LinkManager links={portfolio.footerLinks || []} />}
@@ -50,6 +53,76 @@ export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
 }
 
 // --- Managers ---
+
+function ProcessManager({ steps }: { steps: ProcessStep[] }) {
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [showForm, setShowForm] = useState(false);
+  
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      title: formData.get("title") as string,
+      description: formData.get("description") as string,
+    };
+
+    if (editingId) {
+      await updateProcessStep(editingId, data);
+    } else {
+      await createProcessStep(data);
+    }
+    reset();
+  }
+
+  const reset = () => {
+    setShowForm(false);
+    setEditingId(null);
+  };
+
+  const startEdit = (s: ProcessStep) => {
+    setEditingId(s.id);
+    setShowForm(true);
+  };
+
+  return (
+    <div className="flex flex-col gap-8">
+      {!showForm && (
+        <button onClick={() => setShowForm(true)} className="smooth-button self-start">+ Add Process Step</button>
+      )}
+      {showForm && (
+        <form onSubmit={handleSubmit} className="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col gap-6">
+          <h3 className="font-bold text-xl">{editingId ? "Edit Step" : "New Process Step"}</h3>
+          <p className="text-xs text-slate-400">Explain a stage in your design workflow (e.g., Discovery, Concept, Execution).</p>
+          <input name="title" placeholder="Step Title (e.g. 01. Initial Consultation)" required defaultValue={editingId ? steps.find(s => s.id === editingId)?.title : ""} className="smooth-input" />
+          <textarea name="description" placeholder="What happens during this stage?" rows={3} defaultValue={editingId ? steps.find(s => s.id === editingId)?.description || "" : ""} className="smooth-input" />
+          <div className="flex gap-4">
+            <button type="submit" className="smooth-button">{editingId ? "Update Step" : "Save Step"}</button>
+            <button type="button" onClick={reset} className="text-slate-400 font-bold px-6">Cancel</button>
+          </div>
+        </form>
+      )}
+      <div className="grid gap-6">
+        {steps.map((s, idx) => (
+          <div key={s.id} className="bg-white p-8 rounded-[2rem] border border-slate-50 shadow-sm flex justify-between items-center">
+            <div className="flex gap-6 items-center">
+              <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm">
+                {idx + 1}
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-800">{s.title}</h4>
+                <p className="text-sm text-slate-400">{s.description?.substring(0, 100)}</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <button onClick={() => startEdit(s)} className="text-slate-400 font-bold text-xs uppercase tracking-widest hover:text-slate-600">Edit</button>
+              <button onClick={() => deleteProcessStep(s.id)} className="text-rose-500 font-bold text-xs uppercase tracking-widest">Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function SectionManager({ sections }: { sections: Section[] }) {
   const [editingId, setEditingId] = useState<string | null>(null);

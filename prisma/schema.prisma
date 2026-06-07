@@ -74,8 +74,19 @@ model Portfolio {
   faqs       Faq[]
   testimonials Testimonial[]
   footerLinks FooterLink[]
+  processSteps ProcessStep[]
   createdAt  DateTime  @default(now())
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProcessStep {
+  id          String    @id @default(cuid())
+  portfolioId String
+  title       String
+  description String?
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
 }
 
 model Section {

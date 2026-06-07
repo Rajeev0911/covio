@@ -19,6 +19,7 @@ export default async function PortfolioPage({
       testimonials: { orderBy: { order: "asc" } },
       faqs: { orderBy: { order: "asc" } },
       footerLinks: { orderBy: { order: "asc" } },
+      processSteps: { orderBy: { order: "asc" } },
     },
   });
 
@@ -161,6 +162,42 @@ export default async function PortfolioPage({
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* ── Design Process ── */}
+      {portfolio.processSteps.length > 0 && (
+        <section className="py-40 px-6 md:px-16 bg-white overflow-hidden">
+          <div className="max-w-[1400px] mx-auto">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-8">
+              <div className="max-w-2xl">
+                <span className="text-[10px] uppercase tracking-[0.7em] text-[#A79277] mb-6 block font-bold">The Journey</span>
+                <h2 className="font-display text-7xl md:text-8xl font-bold tracking-tighter leading-[0.85]">
+                  How We<br />Create<span className="text-[#A79277]">.</span>
+                </h2>
+              </div>
+              <p className="max-w-xs text-sm text-stone-400 leading-relaxed font-medium uppercase tracking-widest">
+                A methodical approach to turning your vision into a living masterpiece.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+              {portfolio.processSteps.map((step, idx) => (
+                <div key={step.id} className="relative group p-10 bg-[#F9F8F6] border border-stone-100 hover:border-[#A79277]/30 transition-all duration-500">
+                  <div className="absolute -top-6 -left-4 font-display text-8xl font-bold text-black/[0.03] select-none pointer-events-none group-hover:text-[#A79277]/10 transition-colors">
+                    {String(idx + 1).padStart(2, '0')}
+                  </div>
+                  <div className="relative z-10">
+                    <span className="text-[9px] uppercase tracking-[0.4em] text-[#A79277] font-bold mb-6 block">Phase {idx + 1}</span>
+                    <h3 className="font-display text-2xl font-bold mb-6 tracking-tight text-[#2C2C2C]">{step.title}</h3>
+                    <p className="text-stone-500 text-sm leading-relaxed font-medium">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}

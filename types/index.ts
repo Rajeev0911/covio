@@ -13,6 +13,15 @@ export interface Portfolio {
   faqs?: Faq[];
   testimonials?: Testimonial[];
   footerLinks?: FooterLink[];
+  processSteps?: ProcessStep[];
+}
+
+export interface ProcessStep {
+  id: string;
+  portfolioId: string;
+  title: string;
+  description: string | null;
+  order: number;
 }
 
 export interface Section {

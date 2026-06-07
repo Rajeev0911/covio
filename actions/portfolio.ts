@@ -20,8 +20,49 @@ export async function getPortfolio() {
       faqs: { orderBy: { order: "asc" } },
       testimonials: { orderBy: { order: "asc" } },
       footerLinks: { orderBy: { order: "asc" } },
+      processSteps: { orderBy: { order: "asc" } },
     },
   });
+}
+
+// --- Process Step Actions ---
+export async function createProcessStep(data: { title: string; description?: string }) {
+  const session = await getSession();
+  const portfolio = await prisma.portfolio.findUnique({ where: { userId: session.userId } });
+  if (!portfolio) throw new Error("Create a profile first");
+  
+  // Get current max order
+  const lastStep = await prisma.processStep.findFirst({
+    where: { portfolioId: portfolio.id },
+    orderBy: { order: "desc" },
+  });
+  
+  await prisma.processStep.create({ 
+    data: { 
+      portfolioId: portfolio.id, 
+      ...data,
+      order: lastStep ? lastStep.order + 1 : 0 
+    } 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function updateProcessStep(id: string, data: { title?: string; description?: string }) {
+  const session = await getSession();
+  await prisma.processStep.updateMany({ 
+    where: { id, portfolio: { userId: session.userId } },
+    data 
+  });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
+}
+
+export async function deleteProcessStep(id: string) {
+  const session = await getSession();
+  await prisma.processStep.deleteMany({ where: { id, portfolio: { userId: session.userId } } });
+  revalidatePath("/dashboard/sections");
+  return { success: true };
 }
 
 // --- Section Actions ---
