@@ -7,6 +7,7 @@ export interface Portfolio {
   instagram: string | null;
   linkedin: string | null;
   whatsapp: string | null;
+  locationAddress: string | null;
   createdAt: Date;
   projects?: Project[];
   sections?: Section[];

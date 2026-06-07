@@ -384,6 +384,48 @@ export default async function PortfolioPage({
         </section>
       )}
 
+      {/* ── Map / Location Section ── */}
+      {portfolio.locationAddress && (
+        <section className="bg-[#F9F8F6] py-40 px-6 md:px-16 border-t border-stone-100">
+          <div className="max-w-[1400px] mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-20 items-center">
+              <div className="md:col-span-4">
+                <span className="text-[10px] uppercase tracking-[0.7em] text-[#A79277] mb-6 block font-bold">Location</span>
+                <h2 className="font-display text-5xl md:text-6xl font-bold tracking-tighter leading-none mb-10">Visit Our<br />Studio.</h2>
+                <div className="h-[1px] w-16 bg-[#A79277] mb-10" />
+                <p className="text-[#2C2C2C] text-lg font-bold mb-4 uppercase tracking-widest">{portfolio.studioName}</p>
+                <p className="text-stone-500 text-sm leading-relaxed max-w-xs mb-10 font-medium">
+                  {portfolio.locationAddress}
+                </p>
+                <a 
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(portfolio.locationAddress)}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-4 text-[10px] uppercase tracking-[0.4em] font-bold text-[#A79277] hover:text-[#2C2C2C] transition-colors"
+                >
+                  Get Directions
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                  </svg>
+                </a>
+              </div>
+              <div className="md:col-span-8">
+                <div className="h-[500px] w-full bg-stone-200 grayscale contrast-125 border border-stone-100 shadow-2xl relative group overflow-hidden">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(portfolio.locationAddress)}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+                    className="opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Contact / Lead Form ── */}
       <section id="contact" className="bg-[#1C1C1C] text-[#F9F8F6] py-40 px-6 md:px-16">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-start">

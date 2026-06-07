@@ -20,6 +20,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
       instagram: (form.elements.namedItem("instagram") as HTMLInputElement).value,
       linkedin: (form.elements.namedItem("linkedin") as HTMLInputElement).value,
       whatsapp: (form.elements.namedItem("whatsapp") as HTMLInputElement).value,
+      locationAddress: (form.elements.namedItem("locationAddress") as HTMLInputElement).value,
     };
     try {
       await upsertPortfolio(data);
@@ -61,6 +62,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           { name: "instagram", placeholder: "link to instagram", label: "Instagram" },
           { name: "linkedin", placeholder: "link to linkedin", label: "LinkedIn" },
           { name: "whatsapp", placeholder: "whatsapp number", label: "WhatsApp" },
+          { name: "locationAddress", placeholder: "e.g. 123 Design St, Mumbai", label: "Studio Address" },
         ].map((f) => (
           <div key={f.name} className="flex flex-col gap-2">
             <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{f.label}</label>

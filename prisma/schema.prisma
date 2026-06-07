@@ -68,6 +68,7 @@ model Portfolio {
   instagram  String?
   linkedin   String?
   whatsapp   String?
+  locationAddress String?
   projects   Project[]
   leads      Lead[]
   sections   Section[]

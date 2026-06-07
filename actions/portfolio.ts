@@ -179,6 +179,7 @@ export async function upsertPortfolio(data: {
   instagram?: string;
   linkedin?: string;
   whatsapp?: string;
+  locationAddress?: string;
 }) {
   const session = await getSession();
   const slug = data.studioName
