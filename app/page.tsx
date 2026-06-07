@@ -105,10 +105,6 @@ export default function HomePage() {
               ) : null}
               Create My Portfolio
             </Link>
-            <a href="/portfolio/demo-studio" target="_blank" className="text-[11px] uppercase tracking-[0.3em] font-bold text-stone-400 hover:text-[#2C2C2C] transition-colors flex items-center gap-3">
-              View Demo Studio
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
           </div>
         </div>
       </section>
