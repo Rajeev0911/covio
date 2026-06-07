@@ -88,7 +88,7 @@ export default function LoginPage() {
                     onChange={(e) => setIsNewUser(e.target.checked)}
                     className="w-4 h-4 rounded-none border-stone-200 accent-stone-900"
                   />
-                  <label htmlFor="isNewUser" className="text-[10px] uppercase tracking-[0.2em] text-stone-500 group-hover:text-stone-900 transition-colors cursor-pointer">Registering for membership</label>
+                  <label htmlFor="isNewUser" className="text-[10px] uppercase tracking-[0.2em] text-stone-500 group-hover:text-stone-900 transition-colors cursor-pointer">Signup</label>
                 </div>
                 {isNewUser && (
                   <div className="flex flex-col gap-1.5">
@@ -103,7 +103,7 @@ export default function LoginPage() {
                   </div>
                 )}
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Professional Email</label>
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Email</label>
                   <input
                     type="email"
                     placeholder="email@example.com"
@@ -136,7 +136,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 mt-4 shadow-lg shadow-stone-100"
             >
-              {loading ? "Processing..." : showOtpInput ? "Verify Identity" : "Generate Code"}
+              {loading ? "Processing..." : showOtpInput ? "Verify Identity" : "Generate OTP"}
             </button>
 
             {showOtpInput && (
@@ -150,7 +150,7 @@ export default function LoginPage() {
             )}
           </form>
         </div>
-        <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">Studyo Private Access</p>
+        <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">Studyo Access</p>
       </div>
     </div>
   );
