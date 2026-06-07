@@ -16,6 +16,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
     const form = e.currentTarget;
     const data = {
       studioName: (form.elements.namedItem("studioName") as HTMLInputElement).value,
+      category: (form.elements.namedItem("category") as HTMLSelectElement).value,
       bio: (form.elements.namedItem("bio") as HTMLTextAreaElement).value,
       instagram: (form.elements.namedItem("instagram") as HTMLInputElement).value,
       linkedin: (form.elements.namedItem("linkedin") as HTMLInputElement).value,
@@ -44,6 +45,20 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           placeholder="e.g. My Design Studio"
           className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
         />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Space Type *</label>
+        <select
+          name="category"
+          defaultValue={portfolio?.category ?? "Interior Design"}
+          required
+          className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent appearance-none"
+        >
+          <option value="Interior Design">Interior Design</option>
+          <option value="PG">PG</option>
+          <option value="Flat">Flat</option>
+        </select>
       </div>
 
       <div className="flex flex-col gap-2">

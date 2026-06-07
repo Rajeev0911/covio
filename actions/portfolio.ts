@@ -190,6 +190,7 @@ export async function deleteFooterLink(id: string) {
 
 export async function upsertPortfolio(data: {
   studioName: string;
+  category?: string;
   bio?: string;
   instagram?: string;
   linkedin?: string;
