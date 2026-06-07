@@ -16,8 +16,8 @@ export default async function DashboardLayout({
     <div className="flex h-screen bg-[#f8fafc] overflow-hidden p-6 gap-6">
       <aside className="w-72 shrink-0 glass-card flex flex-col h-full overflow-hidden">
         <div className="py-12 px-10">
-          <Link href="/" className="font-display text-4xl font-bold tracking-tighter block text-gradient">
-            Covio
+          <Link href="/" className="font-display text-4xl font-bold tracking-tighter block text-gradient italic">
+            Studyo
           </Link>
           <p className="text-[9px] uppercase tracking-[0.4em] text-slate-400 mt-2 font-bold">Dashboard</p>
         </div>

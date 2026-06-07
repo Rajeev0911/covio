@@ -1,6 +1,6 @@
-# Covio
+# Studyo
 
-Covio is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage project details, and collect leads through a clean, professional interface.
+Studyo is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage project details, and collect leads through a clean, professional interface.
 
 ## 🚀 Tech Stack
 
@@ -34,7 +34,7 @@ Covio is a modern, minimalist portfolio platform designed specifically for inter
 1. **Clone the repository**:
    ```bash
    git clone <your-repo-url>
-   cd covio
+   cd studyo
    ```
 
 2. **Install dependencies**:

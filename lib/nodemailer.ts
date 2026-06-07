@@ -10,4 +10,4 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
-export const SENDER_EMAIL = "Covio <covia@avelunestudio.com>";
+export const SENDER_EMAIL = "Studyo <covia@avelunestudio.com>";

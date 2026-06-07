@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       html: `
         <div style="font-family: sans-serif; color: #333;">
           <h2>New Project Inquiry</h2>
-          <p>You have received a new lead through your Covio portfolio.</p>
+          <p>You have received a new lead through your Studyo portfolio.</p>
           <hr />
           <p><strong>From:</strong> ${name} (${email})</p>
           <p><strong>Budget:</strong> ${budget || "Not specified"}</p>
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
           <p><strong>Message:</strong></p>
           <p style="background: #f9f9f9; padding: 15px; border-radius: 5px;">${message || "No message provided"}</p>
           <hr />
-          <p style="font-size: 12px; color: #999;">This inquiry was sent via Covio.</p>
+          <p style="font-size: 12px; color: #999;">This inquiry was sent via Studyo.</p>
         </div>
       `,
     });

@@ -6,7 +6,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function uploadImage(file: string, folder = "covio"): Promise<string> {
+export async function uploadImage(file: string, folder = "studyo"): Promise<string> {
   const result = await cloudinary.uploader.upload(file, {
     folder,
     transformation: [{ quality: "auto", fetch_format: "auto" }],
