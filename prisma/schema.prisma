@@ -65,6 +65,7 @@ model Portfolio {
   studioName String
   slug       String    @unique
   category   String    @default("Interior Design") // "Interior Design", "PG", "Luxury Flat"
+  subCategory String?   // For PG: "Gents", "Ladies", "Co-living"
   featuredImage String?
   bio        String?
   instagram  String?
@@ -150,6 +151,7 @@ model Project {
   budgetRange String?
   beforeImage String?
   afterImage  String?
+  customFields Json?     @default("{}")
   createdAt   DateTime  @default(now())
   portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
 }

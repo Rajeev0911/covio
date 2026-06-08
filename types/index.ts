@@ -4,6 +4,7 @@ export interface Portfolio {
   studioName: string;
   slug: string;
   category: string;
+  subCategory: string | null;
   featuredImage: string | null;
   bio: string | null;
   instagram: string | null;
@@ -77,6 +78,7 @@ export interface Project {
   budgetRange: string | null;
   beforeImage: string | null;
   afterImage: string | null;
+  customFields?: any;
   createdAt: Date;
 }
 

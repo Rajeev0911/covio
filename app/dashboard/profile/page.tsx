@@ -13,7 +13,7 @@ export default async function ProfilePage() {
         </h1>
         <p className="text-slate-500 text-lg font-medium tracking-wide">Personalize how you appear on your website.</p>
       </header>
-      <ProfileForm portfolio={portfolio} />
+      <ProfileForm portfolio={portfolio as any} />
     </div>
   );
 }

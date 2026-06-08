@@ -117,6 +117,11 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                   <div className="flex flex-wrap gap-4 mb-8">
                     <span className="px-4 py-1.5 bg-slate-100 rounded-full text-[10px] font-bold uppercase">{project.area}</span>
                     <span className="px-4 py-1.5 bg-slate-100 rounded-full text-[10px] font-bold uppercase">{project.location}</span>
+                    {project.customFields && Object.entries(project.customFields as Record<string, string>).map(([label, val]) => (
+                      <span key={label} className="px-4 py-1.5 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-bold uppercase">
+                        {label}: {val}
+                      </span>
+                    ))}
                   </div>
                   <p className="text-slate-600 mb-10 line-clamp-2">{project.overview}</p>
                   <button className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold uppercase tracking-widest text-[10px] hover:bg-indigo-600 transition-colors">

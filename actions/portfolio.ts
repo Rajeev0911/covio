@@ -191,6 +191,7 @@ export async function deleteFooterLink(id: string) {
 export async function upsertPortfolio(data: {
   studioName: string;
   category?: string;
+  subCategory?: string;
   bio?: string;
   instagram?: string;
   linkedin?: string;
@@ -241,6 +242,7 @@ export async function createProject(data: {
   budgetRange?: string;
   beforeImage?: string;
   afterImage?: string;
+  customFields?: any;
 }) {
   const session = await getSession();
   const portfolio = await prisma.portfolio.findUnique({
@@ -270,6 +272,7 @@ export async function updateProject(
     budgetRange?: string;
     beforeImage?: string;
     afterImage?: string;
+    customFields?: any;
   }
 ) {
   const session = await getSession();

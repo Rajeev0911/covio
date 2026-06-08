@@ -25,7 +25,7 @@ export default async function SectionsPage() {
         <p className="text-slate-500 text-lg font-medium tracking-wide">Manage extra content like About sections, FAQs, and Testimonials.</p>
       </header>
       
-      <SectionsClient portfolio={portfolio as any} />
+      <SectionsClient portfolio={portfolio as any} category={portfolio.category || "Interior Design"} />
     </div>
   );
 }

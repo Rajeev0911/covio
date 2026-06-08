@@ -277,6 +277,17 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                           </p>
                         </div>
                       ))}
+
+                    {project.customFields && Object.entries(project.customFields as Record<string, string>).map(([label, val]) => (
+                      <div key={label}>
+                        <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-2">
+                          {label}
+                        </p>
+                        <p className="text-xs font-medium tracking-widest uppercase text-stone-300">
+                          {val}
+                        </p>
+                      </div>
+                    ))}
                     {project.overview && (
                       <div className="w-full mt-6">
                         <p className="font-display text-xl italic text-stone-400 border-l border-[#A79277]/40 pl-8 max-w-2xl leading-snug">

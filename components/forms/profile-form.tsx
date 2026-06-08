@@ -8,6 +8,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [category, setCategory] = useState(portfolio?.category ?? "Interior Design");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,6 +18,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
     const data = {
       studioName: (form.elements.namedItem("studioName") as HTMLInputElement).value,
       category: (form.elements.namedItem("category") as HTMLSelectElement).value,
+      subCategory: (form.elements.namedItem("subCategory") as HTMLSelectElement)?.value || "",
       bio: (form.elements.namedItem("bio") as HTMLTextAreaElement).value,
       instagram: (form.elements.namedItem("instagram") as HTMLInputElement).value,
       linkedin: (form.elements.namedItem("linkedin") as HTMLInputElement).value,
@@ -53,6 +55,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           name="category"
           defaultValue={portfolio?.category ?? "Interior Design"}
           required
+          onChange={(e) => setCategory(e.target.value)}
           className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent appearance-none"
         >
           <option value="Interior Design">Interior Design</option>
@@ -60,6 +63,22 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           <option value="Flat">Flat</option>
         </select>
       </div>
+
+      {category === "PG" && (
+        <div className="flex flex-col gap-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">PG Type *</label>
+          <select
+            name="subCategory"
+            defaultValue={portfolio?.subCategory ?? "Co-living"}
+            required
+            className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all font-medium bg-transparent appearance-none"
+          >
+            <option value="Co-living">Co-living</option>
+            <option value="Gents">Gents</option>
+            <option value="Ladies">Ladies</option>
+          </select>
+        </div>
+      )}
 
       <div className="flex flex-col gap-2">
         <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">About My Style (Design Philosophy)</label>

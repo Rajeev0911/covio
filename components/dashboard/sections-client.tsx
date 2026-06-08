@@ -12,14 +12,16 @@ import type { Portfolio, Section, Faq, Testimonial, FooterLink, ProcessStep } fr
 
 type Tab = "sections" | "process" | "faqs" | "testimonials" | "links";
 
-export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
+export function SectionsClient({ portfolio, category = "Interior Design" }: { portfolio: Portfolio; category?: string }) {
   const [activeTab, setActiveTab] = useState<Tab>("sections");
+
+  const processLabel = category === "PG" ? "Booking Process" : category === "Flat" ? "Onboarding" : "Design Process";
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "sections", label: "Custom Sections" },
-    { id: "process", label: "Design Process" },
+    { id: "process", label: processLabel },
     { id: "faqs", label: "FAQs" },
-    { id: "testimonials", label: "Testimonials" },
+    { id: "testimonials", label: category === "PG" || category === "Flat" ? "Resident Reviews" : "Testimonials" },
     { id: "links", label: "Footer Links" },
   ];
 
@@ -42,10 +44,10 @@ export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
       </div>
 
       <div className="min-h-[400px]">
-        {activeTab === "sections" && <SectionManager sections={portfolio.sections || []} />}
-        {activeTab === "process" && <ProcessManager steps={portfolio.processSteps || []} />}
+        {activeTab === "sections" && <SectionManager sections={portfolio.sections || []} category={category} />}
+        {activeTab === "process" && <ProcessManager steps={portfolio.processSteps || []} category={category} />}
         {activeTab === "faqs" && <FAQManager faqs={portfolio.faqs || []} />}
-        {activeTab === "testimonials" && <TestimonialManager testimonials={portfolio.testimonials || []} />}
+        {activeTab === "testimonials" && <TestimonialManager testimonials={portfolio.testimonials || []} category={category} />}
         {activeTab === "links" && <LinkManager links={portfolio.footerLinks || []} />}
       </div>
     </div>
@@ -54,7 +56,7 @@ export function SectionsClient({ portfolio }: { portfolio: Portfolio }) {
 
 // --- Managers ---
 
-function ProcessManager({ steps }: { steps: ProcessStep[] }) {
+function ProcessManager({ steps, category }: { steps: ProcessStep[]; category: string }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   
@@ -84,17 +86,25 @@ function ProcessManager({ steps }: { steps: ProcessStep[] }) {
     setShowForm(true);
   };
 
+  const hint = category === "PG" 
+    ? "Explain the steps to book a room (e.g., Visit, KYC, Deposit, Move-in)." 
+    : category === "Flat" 
+    ? "Explain the purchase/onboarding flow (e.g., Site Visit, Booking, Legal, Handover)."
+    : "Explain a stage in your design workflow (e.g., Discovery, Concept, Execution).";
+
+  const titlePlaceholder = category === "PG" ? "e.g. 01. Physical Site Visit" : category === "Flat" ? "e.g. 01. Expression of Interest" : "Step Title (e.g. 01. Initial Consultation)";
+
   return (
     <div className="flex flex-col gap-8">
       {!showForm && (
-        <button onClick={() => setShowForm(true)} className="smooth-button self-start">+ Add Process Step</button>
+        <button onClick={() => setShowForm(true)} className="smooth-button self-start">+ Add Step</button>
       )}
       {showForm && (
         <form onSubmit={handleSubmit} className="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col gap-6">
-          <h3 className="font-bold text-xl">{editingId ? "Edit Step" : "New Process Step"}</h3>
-          <p className="text-xs text-slate-400">Explain a stage in your design workflow (e.g., Discovery, Concept, Execution).</p>
-          <input name="title" placeholder="Step Title (e.g. 01. Initial Consultation)" required defaultValue={editingId ? steps.find(s => s.id === editingId)?.title : ""} className="smooth-input" />
-          <textarea name="description" placeholder="What happens during this stage?" rows={3} defaultValue={editingId ? steps.find(s => s.id === editingId)?.description || "" : ""} className="smooth-input" />
+          <h3 className="font-bold text-xl">{editingId ? "Edit Step" : "New Step"}</h3>
+          <p className="text-xs text-slate-400">{hint}</p>
+          <input name="title" placeholder={titlePlaceholder} required defaultValue={editingId ? steps.find(s => s.id === editingId)?.title : ""} className="smooth-input" />
+          <textarea name="description" placeholder="Provide more details..." rows={3} defaultValue={editingId ? steps.find(s => s.id === editingId)?.description || "" : ""} className="smooth-input" />
           <div className="flex gap-4">
             <button type="submit" className="smooth-button">{editingId ? "Update Step" : "Save Step"}</button>
             <button type="button" onClick={reset} className="text-slate-400 font-bold px-6">Cancel</button>
@@ -124,7 +134,7 @@ function ProcessManager({ steps }: { steps: ProcessStep[] }) {
   );
 }
 
-function SectionManager({ sections }: { sections: Section[] }) {
+function SectionManager({ sections, category }: { sections: Section[]; category: string }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -187,6 +197,8 @@ function SectionManager({ sections }: { sections: Section[] }) {
     setShowForm(true);
   };
 
+  const sectionHint = category === "PG" ? "e.g. Rules & Policies, Food Menu" : category === "Flat" ? "e.g. Construction Updates, Location Highlights" : "Section Title";
+
   return (
     <div className="flex flex-col gap-8">
       {!showForm && (
@@ -226,7 +238,7 @@ function SectionManager({ sections }: { sections: Section[] }) {
               )}
             </div>
           </div>
-          <input name="title" placeholder="Section Title" required defaultValue={editingId ? sections.find(s => s.id === editingId)?.title : ""} className="smooth-input" />
+          <input name="title" placeholder={sectionHint} required defaultValue={editingId ? sections.find(s => s.id === editingId)?.title : ""} className="smooth-input" />
           <textarea name="content" placeholder="Content Description" rows={4} defaultValue={editingId ? sections.find(s => s.id === editingId)?.content || "" : ""} className="smooth-input" />
           <div className="flex gap-4">
             <button type="submit" disabled={uploading} className="smooth-button">
@@ -323,7 +335,7 @@ function FAQManager({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-function TestimonialManager({ testimonials }: { testimonials: Testimonial[] }) {
+function TestimonialManager({ testimonials, category }: { testimonials: Testimonial[]; category: string }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -386,16 +398,19 @@ function TestimonialManager({ testimonials }: { testimonials: Testimonial[] }) {
     setShowForm(true);
   };
 
+  const reviewerLabel = category === "PG" || category === "Flat" ? "Resident Name" : "Client Name";
+  const reviewerRoleHint = category === "PG" ? "e.g. Student at MIT" : category === "Flat" ? "e.g. Apartment 4B" : "Role (e.g. Homeowner)";
+
   return (
     <div className="flex flex-col gap-8">
       {!showForm && (
-        <button onClick={() => setShowForm(true)} className="smooth-button self-start">+ Add Testimonial</button>
+        <button onClick={() => setShowForm(true)} className="smooth-button self-start">+ Add Review</button>
       )}
       {showForm && (
         <form onSubmit={handleSubmit} className="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col gap-6">
-          <h3 className="font-bold text-xl">{editingId ? "Edit Testimonial" : "New Testimonial"}</h3>
+          <h3 className="font-bold text-xl">{editingId ? "Edit Review" : "New Review"}</h3>
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase tracking-widest font-bold text-slate-400">Client Image</label>
+            <label className="text-[10px] uppercase tracking-widest font-bold text-slate-400">Reviewer Image</label>
             <div className="flex items-center gap-6">
               {previewImage ? (
                 <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-slate-50 shadow-sm group">
@@ -419,11 +434,11 @@ function TestimonialManager({ testimonials }: { testimonials: Testimonial[] }) {
               )}
             </div>
           </div>
-          <input name="clientName" placeholder="Client Name" required defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.clientName : ""} className="smooth-input" />
-          <input name="clientRole" placeholder="Role (e.g. Homeowner)" defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.clientRole || "" : ""} className="smooth-input" />
-          <textarea name="content" placeholder="Review/Testimonial Content" rows={4} required defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.content : ""} className="smooth-input" />
+          <input name="clientName" placeholder={reviewerLabel} required defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.clientName : ""} className="smooth-input" />
+          <input name="clientRole" placeholder={reviewerRoleHint} defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.clientRole || "" : ""} className="smooth-input" />
+          <textarea name="content" placeholder="Review Content" rows={4} required defaultValue={editingId ? testimonials.find(t => t.id === editingId)?.content : ""} className="smooth-input" />
           <div className="flex gap-4">
-            <button type="submit" disabled={uploading} className="smooth-button">{uploading ? "Saving..." : editingId ? "Update Testimonial" : "Save Testimonial"}</button>
+            <button type="submit" disabled={uploading} className="smooth-button">{uploading ? "Saving..." : editingId ? "Update Review" : "Save Review"}</button>
             <button type="button" onClick={reset} className="text-slate-400 font-bold px-6">Cancel</button>
           </div>
         </form>

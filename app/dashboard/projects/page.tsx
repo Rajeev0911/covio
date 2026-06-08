@@ -15,6 +15,9 @@ export default async function ProjectsPage() {
     );
   }
 
+  const category = portfolio.category || "Interior Design";
+  const projectTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Projects";
+
   return (
     <div className="max-w-4xl">
       <header className="mb-12">
@@ -22,9 +25,11 @@ export default async function ProjectsPage() {
         <div className="flex items-end justify-between">
           <div>
             <h1 className="font-display text-8xl font-bold text-slate-800 mb-6 tracking-tighter leading-none">
-              My Projects
+              {projectTitle}
             </h1>
-            <p className="text-slate-500 text-lg font-medium tracking-wide">Manage the projects shown on your website.</p>
+            <p className="text-slate-500 text-lg font-medium tracking-wide">
+              {category === "PG" ? "Manage the rooms and amenities of your PG." : category === "Flat" ? "Manage your available flats and units." : "Manage the projects shown on your website."}
+            </p>
           </div>
           <div className="text-right pb-2">
             <p className="text-[11px] uppercase tracking-[0.3em] text-slate-400 font-bold">
@@ -33,7 +38,11 @@ export default async function ProjectsPage() {
           </div>
         </div>
       </header>
-      <ProjectsClient portfolioId={portfolio.id} projects={portfolio.projects ?? []} />
+      <ProjectsClient 
+        portfolioId={portfolio.id} 
+        projects={portfolio.projects ?? []} 
+        category={category}
+      />
     </div>
   );
 }

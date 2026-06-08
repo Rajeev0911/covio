@@ -4,34 +4,68 @@ import { useState } from "react";
 import { createProject, updateProject, deleteProject } from "@/actions/portfolio";
 import type { Project } from "@/types";
 
-const FIELDS = [
-  { name: "title", label: "Title *", placeholder: "Modern Apartment Redesign", required: true },
+const GET_FIELDS = (category: string) => [
+  { 
+    name: "title", 
+    label: category === "PG" ? "Room Number / Name *" : category === "Flat" ? "Flat Name / Unit *" : "Title *", 
+    placeholder: category === "PG" ? "Room 101" : category === "Flat" ? "Luxury 3BHK Penthouse" : "Modern Apartment Redesign", 
+    required: true 
+  },
   { name: "location", label: "Location", placeholder: "Mumbai, MH" },
-  { name: "area", label: "Area", placeholder: "2,400 sq. ft." },
-  { name: "year", label: "Completion Year", placeholder: "2025" },
-  { name: "services", label: "Services Rendered", placeholder: "Full Turnkey, Space Planning" },
-  { name: "budgetRange", label: "Investment Range", placeholder: "₹10L – ₹20L" },
-  { name: "overview", label: "Project Narrative", placeholder: "Brief project overview...", multiline: true },
-  { name: "goals", label: "Objectives", placeholder: "Project goals and objectives...", multiline: true },
-  { name: "challenges", label: "Obstacles", placeholder: "Key challenges faced...", multiline: true },
-  { name: "concept", label: "Aesthetic Direction", placeholder: "Design concept and inspiration...", multiline: true },
+  { name: "area", label: category === "PG" ? "Occupancy" : "Area", placeholder: category === "PG" ? "Double Sharing" : "2,400 sq. ft." },
+  { name: "year", label: category === "PG" ? "Available From" : category === "Flat" ? "Ready by" : "Completion Year", placeholder: "2025" },
+  { name: "services", label: category === "PG" ? "Amenities" : category === "Flat" ? "Key Features" : "Services Rendered", placeholder: category === "PG" ? "WiFi, AC, Food" : "Pool, Gym, Parking" },
+  { name: "budgetRange", label: category === "PG" ? "Rent per Month" : category === "Flat" ? "Starting Price" : "Investment Range", placeholder: category === "PG" ? "₹15,000" : "₹1.5 Cr" },
+  { 
+    name: "overview", 
+    label: category === "PG" ? "Room Description" : category === "Flat" ? "Flat Overview" : "Project Narrative", 
+    placeholder: "Brief description...", 
+    multiline: true 
+  },
+  { name: "goals", label: "Objectives", placeholder: "Key highlights...", multiline: true },
+  { name: "challenges", label: "Obstacles", placeholder: "What to note...", multiline: true },
+  { name: "concept", label: "Aesthetic Direction", placeholder: "Design notes...", multiline: true },
 ];
 
 function ProjectForm({
   initial,
   onSave,
   onCancel,
+  category,
 }: {
   initial?: Partial<Project>;
-  onSave: (data: Record<string, string>) => Promise<void>;
+  onSave: (data: Record<string, any>) => Promise<void>;
   onCancel: () => void;
+  category: string;
 }) {
   const [saving, setSaving] = useState(false);
   const [beforeImage, setBeforeImage] = useState(initial?.beforeImage ?? "");
   const [afterImage, setAfterImage] = useState(initial?.afterImage ?? "");
+  const [customFields, setCustomFields] = useState<Record<string, string>>(
+    (initial?.customFields as Record<string, string>) ?? {}
+  );
   const [error, setError] = useState("");
   const [uploadingType, setUploadingType] = useState<"before" | "after" | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
+
+  const FIELDS = GET_FIELDS(category);
+
+  const addCustomField = () => {
+    const label = prompt("Enter Field Name (e.g. Deposit, Food, Parking):");
+    if (label) {
+      setCustomFields({ ...customFields, [label]: "" });
+    }
+  };
+
+  const updateCustomField = (label: string, value: string) => {
+    setCustomFields({ ...customFields, [label]: value });
+  };
+
+  const removeCustomField = (label: string) => {
+    const next = { ...customFields };
+    delete next[label];
+    setCustomFields(next);
+  };
 
   async function handleFileChange(
     e: React.ChangeEvent<HTMLInputElement>,
@@ -92,13 +126,14 @@ function ProjectForm({
     setSaving(true);
     setError("");
     const form = e.currentTarget;
-    const data: Record<string, string> = {};
+    const data: Record<string, any> = {};
     FIELDS.forEach((f) => {
       const el = form.elements.namedItem(f.name) as HTMLInputElement | HTMLTextAreaElement | null;
       if (el) data[f.name] = el.value;
     });
     data.beforeImage = beforeImage;
     data.afterImage = afterImage;
+    data.customFields = customFields;
     try {
       await onSave(data);
     } catch (err: unknown) {
@@ -138,10 +173,49 @@ function ProjectForm({
         )}
       </div>
 
+      <div className="flex flex-col gap-6 pt-6 border-t border-slate-50">
+        <div className="flex items-center justify-between">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Additional Specifications</label>
+          <button 
+            type="button" 
+            onClick={addCustomField}
+            className="text-[10px] uppercase tracking-widest font-bold text-slate-800 hover:text-slate-400 transition-colors"
+          >
+            + Add Custom Field
+          </button>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+          {Object.entries(customFields).map(([label, value]) => (
+            <div key={label} className="flex flex-col gap-2 relative group">
+              <label className="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-bold">{label}</label>
+              <div className="flex items-center gap-4">
+                <input
+                  value={value}
+                  onChange={(e) => updateCustomField(label, e.target.value)}
+                  placeholder={`Enter ${label}...`}
+                  className="w-full border-b border-slate-100 py-2 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                />
+                <button 
+                  type="button" 
+                  onClick={() => removeCustomField(label)}
+                  className="text-slate-300 hover:text-rose-500 transition-colors text-lg"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          ))}
+          {Object.keys(customFields).length === 0 && (
+            <p className="text-[10px] text-slate-300 italic">No custom fields added yet. Add things like Deposit, Food, Parking, etc.</p>
+          )}
+        </div>
+      </div>
+
       <div className="grid grid-cols-2 gap-12 pt-4">
         {[
-          { label: "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
-          { label: "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
+          { label: category === "PG" || category === "Flat" ? "Featured Image" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
+          { label: category === "PG" || category === "Flat" ? "Additional View" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
         ].map((img) => (
           <div key={img.label} className="flex flex-col gap-4">
             <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{img.label}</label>
@@ -190,7 +264,7 @@ function ProjectForm({
           disabled={saving}
           className="bg-slate-800 text-white text-[10px] uppercase tracking-[0.2em] px-12 py-4 rounded-xl hover:bg-slate-900 transition-all disabled:opacity-50 font-bold"
         >
-          {saving ? "Saving..." : "Save Project"}
+          {saving ? "Saving..." : "Save Change"}
         </button>
         <button type="button" onClick={onCancel} className="text-[10px] uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 px-6 py-4 transition-all font-bold">
           Cancel
@@ -200,7 +274,15 @@ function ProjectForm({
   );
 }
 
-export function ProjectsClient({ portfolioId, projects }: { portfolioId: string; projects: Project[] }) {
+export function ProjectsClient({ 
+  portfolioId, 
+  projects,
+  category = "Interior Design"
+}: { 
+  portfolioId: string; 
+  projects: Project[];
+  category?: string;
+}) {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Project | null>(null);
 
@@ -216,9 +298,11 @@ export function ProjectsClient({ portfolioId, projects }: { portfolioId: string;
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Remove this masterpiece from your gallery?")) return;
+    if (!confirm("Remove this entry?")) return;
     await deleteProject(id);
   }
+
+  const addLabel = category === "PG" ? "Add New Room" : category === "Flat" ? "Add New Unit" : "Add New Project";
 
   return (
     <div className="flex flex-col gap-12 max-w-4xl">
@@ -228,12 +312,18 @@ export function ProjectsClient({ portfolioId, projects }: { portfolioId: string;
           className="flex flex-col items-center justify-center gap-4 bg-white rounded-[2.5rem] border border-slate-100 p-20 shadow-sm hover:shadow-md transition-all group"
         >
           <span className="text-4xl font-light text-slate-200 group-hover:text-slate-900 transition-all">+</span>
-          <span className="text-[11px] uppercase tracking-[0.4em] text-slate-400 group-hover:text-slate-900 transition-all font-bold">Add New Project</span>
+          <span className="text-[11px] uppercase tracking-[0.4em] text-slate-400 group-hover:text-slate-900 transition-all font-bold">
+            {addLabel}
+          </span>
         </button>
       )}
 
       {showForm && (
-        <ProjectForm onSave={handleCreate} onCancel={() => setShowForm(false)} />
+        <ProjectForm 
+          onSave={handleCreate} 
+          onCancel={() => setShowForm(false)} 
+          category={category}
+        />
       )}
 
       {projects.map((project) =>
@@ -243,22 +333,27 @@ export function ProjectsClient({ portfolioId, projects }: { portfolioId: string;
             initial={editing}
             onSave={handleUpdate}
             onCancel={() => setEditing(null)}
+            category={category}
           />
         ) : (
           <div key={project.id} className="bg-white rounded-[2.5rem] border border-slate-100 p-12 group transition-all shadow-sm">
             <div className="flex items-start justify-between mb-12">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.4em] text-slate-300 mb-4 block font-bold">Project Details</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] text-slate-300 mb-4 block font-bold">Entry Details</span>
                 <h3 className="font-display text-5xl font-bold text-slate-800 mb-4 tracking-tighter">{project.title}</h3>
                 <div className="flex flex-wrap gap-4">
                   {project.location && (
                     <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">{project.location}</p>
                   )}
                   {project.area && (
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">{project.area}</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">
+                      {category === "PG" ? "Occupancy: " : "Area: "}{project.area}
+                    </p>
                   )}
                   {project.year && (
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">{project.year}</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">
+                      {category === "PG" ? "Available: " : category === "Flat" ? "Possession: " : "Year: "}{project.year}
+                    </p>
                   )}
                 </div>
               </div>

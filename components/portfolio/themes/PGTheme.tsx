@@ -36,7 +36,7 @@ export function PGTheme({ portfolio }: ThemeProps) {
       <header className="pt-40 pb-20 px-6">
         <div className="max-w-6xl mx-auto flex flex-col items-center text-center">
           <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-8 text-stone-900 leading-none">
-            Co-living <br/>Made <span className="text-orange-500 underline decoration-orange-200 underline-offset-8">Better</span>.
+            {portfolio.subCategory || "Co-living"} <br/>Made <span className="text-orange-500 underline decoration-orange-200 underline-offset-8">Better</span>.
           </h1>
           <p className="text-xl text-stone-500 max-w-2xl leading-relaxed mb-12 font-medium">
              {portfolio.bio}
@@ -96,9 +96,14 @@ export function PGTheme({ portfolio }: ThemeProps) {
                 <div className="px-4 pb-4">
                   <p className="text-orange-500 font-black text-sm uppercase mb-2">{project.budgetRange}</p>
                   <h3 className="text-2xl font-black mb-4">{project.title}</h3>
-                  <div className="flex gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-6">
                     <span className="text-[10px] bg-stone-100 px-3 py-1 rounded-full font-bold uppercase">{project.location}</span>
                     <span className="text-[10px] bg-stone-100 px-3 py-1 rounded-full font-bold uppercase">{project.area}</span>
+                    {project.customFields && Object.entries(project.customFields as Record<string, string>).map(([label, val]) => (
+                      <span key={label} className="text-[10px] bg-orange-50 text-orange-600 px-3 py-1 rounded-full font-bold uppercase">
+                        {label}: {val}
+                      </span>
+                    ))}
                   </div>
                   <button className="w-full py-3 bg-orange-500 text-white rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-lg shadow-orange-100">Contact Host</button>
                 </div>
