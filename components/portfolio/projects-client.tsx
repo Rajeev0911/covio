@@ -48,23 +48,43 @@ function ProjectForm({
   const [uploadingType, setUploadingType] = useState<"before" | "after" | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
 
+  // Modal state for adding a new custom field
+  const [showFieldModal, setShowFieldModal] = useState(false);
+  const [modalFieldName, setModalFieldName] = useState("");
+  const [modalFieldValue, setModalFieldValue] = useState("");
+  const [modalFieldError, setModalFieldError] = useState("");
+
   const FIELDS = GET_FIELDS(category);
 
-  const addCustomField = () => {
-    const label = prompt("Enter Field Name (e.g. Deposit, Food, Parking):");
-    if (label) {
-      setCustomFields({ ...customFields, [label]: "" });
-    }
+  const openAddFieldModal = () => {
+    setModalFieldName("");
+    setModalFieldValue("");
+    setModalFieldError("");
+    setShowFieldModal(true);
   };
 
+  const saveModalField = () => {
+    const trimmedName = modalFieldName.trim();
+    if (!trimmedName) {
+      setModalFieldError("Field name cannot be empty.");
+      return;
+    }
+    // Use functional update to always work on the latest state, fixing the stale closure bug
+    setCustomFields(prev => ({ ...prev, [trimmedName]: modalFieldValue.trim() }));
+    setShowFieldModal(false);
+  };
+
+  // Functional updates fix the bug where updating one field overwrites others
   const updateCustomField = (label: string, value: string) => {
-    setCustomFields({ ...customFields, [label]: value });
+    setCustomFields(prev => ({ ...prev, [label]: value }));
   };
 
   const removeCustomField = (label: string) => {
-    const next = { ...customFields };
-    delete next[label];
-    setCustomFields(next);
+    setCustomFields(prev => {
+      const next = { ...prev };
+      delete next[label];
+      return next;
+    });
   };
 
   async function handleFileChange(
@@ -173,49 +193,117 @@ function ProjectForm({
         )}
       </div>
 
+      {/* ── Custom Fields Section ── */}
       <div className="flex flex-col gap-6 pt-6 border-t border-slate-50">
         <div className="flex items-center justify-between">
           <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Additional Specifications</label>
-          <button 
-            type="button" 
-            onClick={addCustomField}
-            className="text-[10px] uppercase tracking-widest font-bold text-slate-800 hover:text-slate-400 transition-colors"
+          <button
+            type="button"
+            onClick={openAddFieldModal}
+            className="text-[10px] uppercase tracking-widest font-bold text-slate-800 hover:text-indigo-600 transition-colors"
           >
             + Add Custom Field
           </button>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-          {Object.entries(customFields).map(([label, value]) => (
-            <div key={label} className="flex flex-col gap-2 relative group">
-              <label className="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-bold">{label}</label>
-              <div className="flex items-center gap-4">
-                <input
-                  value={value}
-                  onChange={(e) => updateCustomField(label, e.target.value)}
-                  placeholder={`Enter ${label}...`}
-                  className="w-full border-b border-slate-100 py-2 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
-                />
-                <button 
-                  type="button" 
-                  onClick={() => removeCustomField(label)}
-                  className="text-slate-300 hover:text-rose-500 transition-colors text-lg"
-                >
-                  ×
-                </button>
+
+        {/* Saved custom field pills */}
+        {Object.keys(customFields).length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+            {Object.entries(customFields).map(([label, value]) => (
+              <div key={label} className="flex flex-col gap-2 relative group">
+                <label className="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-bold">{label}</label>
+                <div className="flex items-center gap-4">
+                  <input
+                    value={value}
+                    onChange={(e) => updateCustomField(label, e.target.value)}
+                    placeholder={`Enter ${label}...`}
+                    className="w-full border-b border-slate-100 py-2 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeCustomField(label)}
+                    title="Remove this field"
+                    className="flex-shrink-0 w-6 h-6 rounded-full bg-rose-50 text-rose-400 hover:bg-rose-500 hover:text-white transition-all text-xs flex items-center justify-center font-bold"
+                  >
+                    ×
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-          {Object.keys(customFields).length === 0 && (
-            <p className="text-[10px] text-slate-300 italic">No custom fields added yet. Add things like Deposit, Food, Parking, etc.</p>
-          )}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[10px] text-slate-300 italic">No custom fields added yet. Add things like Deposit, Gender, Parking, Furnishing, etc.</p>
+        )}
       </div>
+
+      {/* ── Add Custom Field Modal ── */}
+      {showFieldModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            onClick={() => setShowFieldModal(false)}
+          />
+          {/* Modal Card */}
+          <div className="relative bg-white rounded-[2rem] border border-slate-100 shadow-2xl p-10 w-full max-w-md flex flex-col gap-8 z-10">
+            <div>
+              <h3 className="font-bold text-xl text-slate-900 mb-1">Add Custom Field</h3>
+              <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">e.g. Gender, Deposit, Furnishing, Facing</p>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Field Name *</label>
+                <input
+                  autoFocus
+                  value={modalFieldName}
+                  onChange={(e) => { setModalFieldName(e.target.value); setModalFieldError(""); }}
+                  onKeyDown={(e) => e.key === "Enter" && saveModalField()}
+                  placeholder="e.g. Gender, Deposit, Furnishing"
+                  className="w-full border-b border-slate-200 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Value</label>
+                <input
+                  value={modalFieldValue}
+                  onChange={(e) => setModalFieldValue(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && saveModalField()}
+                  placeholder="e.g. Unisex, 1 Month, Semi-Furnished"
+                  className="w-full border-b border-slate-200 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                />
+              </div>
+
+              {modalFieldError && (
+                <p className="text-[10px] text-rose-500 uppercase tracking-widest font-bold">{modalFieldError}</p>
+              )}
+            </div>
+
+            <div className="flex gap-4 pt-2">
+              <button
+                type="button"
+                onClick={saveModalField}
+                className="flex-1 bg-slate-900 text-white text-[10px] uppercase tracking-widest font-bold py-3.5 rounded-xl hover:bg-slate-800 transition-all"
+              >
+                Save Field
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowFieldModal(false)}
+                className="px-6 py-3.5 text-[10px] uppercase tracking-widest font-bold text-slate-400 hover:text-slate-800 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-12 pt-4">
         {[
-          { label: category === "PG" || category === "Flat" ? "Featured Image" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
-          { label: category === "PG" || category === "Flat" ? "Additional View" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
+          { label: category === "PG" || category === "Flat" ? "Before Renovation Image" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
+          { label: category === "PG" || category === "Flat" ? "After Furnishing Image" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
         ].map((img) => (
           <div key={img.label} className="flex flex-col gap-4">
             <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{img.label}</label>

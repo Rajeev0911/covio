@@ -54,6 +54,18 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
 
       {/* ── Hero Header ── */}
       <header className="relative min-h-screen flex flex-col justify-end px-6 md:px-16 pb-20 pt-40 overflow-hidden">
+        {/* Featured / Hero image (if set by owner) */}
+        {portfolio.featuredImage && (
+          <>
+            <img
+              src={portfolio.featuredImage}
+              alt={`${portfolio.studioName} hero`}
+              className="absolute inset-0 w-full h-full object-cover -z-20"
+            />
+            <div className="absolute inset-0 bg-[#F9F8F6]/75 -z-10" />
+          </>
+        )}
+
         {/* Large ghost text background */}
         <div className="absolute top-1/2 -translate-y-1/2 right-0 font-display text-[22vw] font-bold text-black/[0.025] select-none pointer-events-none leading-none uppercase italic whitespace-nowrap">
           {portfolio.studioName}

@@ -192,6 +192,7 @@ export async function upsertPortfolio(data: {
   studioName: string;
   category?: string;
   subCategory?: string;
+  featuredImage?: string;
   bio?: string;
   instagram?: string;
   linkedin?: string;
