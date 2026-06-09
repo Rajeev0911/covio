@@ -43,11 +43,24 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
   const SidebarContent = () => (
     <div className="flex flex-col h-full overflow-y-auto">
       {/* Brand Logo */}
-      <div className="py-8 lg:py-12 px-8 lg:px-10">
+      <div className="py-8 lg:py-10 px-8 lg:px-10">
         <Link href="/" className="font-display text-4xl font-bold tracking-tighter block italic text-slate-800">
           Studyo<span className="text-[#A79277]">.</span>space
         </Link>
-        <p className="text-[9px] uppercase tracking-[0.4em] text-slate-400 mt-2 font-bold">Dashboard</p>
+        <p className="text-[9px] uppercase tracking-[0.4em] text-slate-400 mt-1.5 font-bold">Dashboard</p>
+        {/* Home / Marketplace link */}
+        <Link
+          href="/"
+          className="mt-5 inline-flex items-center gap-2 text-[9px] uppercase tracking-widest font-bold text-slate-400 hover:text-slate-800 transition-colors group"
+        >
+          <svg
+            className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Marketplace
+        </Link>
       </div>
 
       {/* Nav Link List */}

@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { PWAInstallButton } from "@/components/ui/PWAInstallButton";
 
 interface PortfolioItem {
   id: string;
@@ -178,7 +179,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-4">
             <button
               onClick={() => setModalType("property")}
               className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-[#A79277] transition-colors"
@@ -188,6 +189,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             <Link href="/login" className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-slate-800 transition-colors">
               Sign in
             </Link>
+            <PWAInstallButton />
             <Link
               href="/login"
               className="bg-slate-900 text-white text-[10px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 rounded-xl hover:bg-[#A79277] active:scale-95 transition-all shadow-sm shadow-slate-900/10 hover:shadow-lg"
