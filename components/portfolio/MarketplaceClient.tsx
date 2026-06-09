@@ -374,7 +374,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               const isID = space.category === "Interior Design";
 
               return (
-                <Link key={space.id} href={`/portfolio/${space.slug}`} className="group block">
+                <Link key={space.id} href={`/space/${space.slug}`} className="group block">
                   <div className="h-full bg-white rounded-[2rem] border border-slate-100 overflow-hidden flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-slate-200/60 hover:-translate-y-1.5">
                     {/* Card Thumbnail */}
                     <div className="aspect-[4/3] w-full bg-slate-50 relative overflow-hidden">

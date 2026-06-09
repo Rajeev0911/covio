@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth-jwt";
 import { getPortfolio } from "@/actions/portfolio";
 import Link from "next/link";
+import { ShareButton } from "@/components/dashboard/ShareButton";
 
 export default async function DashboardPage() {
   const session = await getSession();
@@ -33,14 +34,17 @@ export default async function DashboardPage() {
           <div className="col-span-12 lg:col-span-8 bg-slate-800 rounded-[2.5rem] p-8 sm:p-16 text-white group cursor-default shadow-lg shadow-slate-200/50">
             <p className="text-[10px] uppercase tracking-[0.4em] text-slate-450 mb-6 sm:mb-8 font-bold">My Website</p>
             <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold mb-8 sm:mb-10 tracking-tighter leading-none">{portfolio.studioName}</h2>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10">
-              <a
-                href={`/portfolio/${portfolio.slug}`}
-                target="_blank"
-                className="text-[11px] text-center sm:text-left uppercase tracking-[0.3em] text-white bg-white/10 backdrop-blur-md px-8 py-3.5 rounded-xl hover:bg-white/20 transition-all font-bold"
-              >
-                View My Site
-              </a>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <div className="flex gap-4">
+                <a
+                  href={`/space/${portfolio.slug}`}
+                  target="_blank"
+                  className="text-[11px] text-center uppercase tracking-[0.3em] text-slate-900 bg-white px-8 py-3.5 rounded-xl hover:bg-slate-100 active:scale-95 transition-all font-bold"
+                >
+                  View My Site
+                </a>
+                <ShareButton slug={portfolio.slug} studioName={portfolio.studioName} />
+              </div>
               <span className="text-[10px] text-slate-400 uppercase tracking-widest font-medium opacity-60 text-center sm:text-left truncate">Link: {portfolio.slug}</span>
             </div>
           </div>

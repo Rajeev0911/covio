@@ -95,13 +95,13 @@ export function SettingsForm({ initialName, initialSlug }: SettingsFormProps) {
           <div className="flex flex-col gap-2">
             <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold px-4">Public URL</label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">/portfolio/</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">/space/</span>
               <input
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/\s+/g, "-"))}
                 placeholder="your-url"
-                className={`w-full bg-slate-50 p-4 pl-[88px] rounded-2xl text-sm font-bold outline-none transition-all ${
+                className={`w-full bg-slate-50 p-4 pl-[68px] rounded-2xl text-sm font-bold outline-none transition-all ${
                   !isAvailable ? "text-red-500 ring-2 ring-red-100" : "text-slate-900 focus:ring-2 focus:ring-slate-200"
                 }`}
               />
