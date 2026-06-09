@@ -24,6 +24,7 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
     { href: "/dashboard/profile", label: "My Profile" },
     { href: "/dashboard/projects", label: "My Projects" },
     { href: "/dashboard/sections", label: "Site Sections" },
+    { href: "/dashboard/property", label: "Property" },
     { href: "/dashboard/settings", label: "Settings" },
   ];
 
