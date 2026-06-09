@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { signToken, setSessionCookie } from "@/lib/auth-jwt";
+import bcrypt from "bcryptjs";
 
 export async function POST(request: Request) {
   try {
-    const { email, otp, name } = await request.json();
+    const { email, otp, name, phoneNumber, password } = await request.json();
 
-    if (!email || !otp) {
-      return NextResponse.json({ error: "Email and OTP are required" }, { status: 400 });
+    if (!email || !otp || !name || !phoneNumber || !password) {
+      return NextResponse.json({ error: "All fields are required" }, { status: 400 });
     }
 
     // Find the latest valid verification record
@@ -24,20 +25,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid or expired OTP" }, { status: 400 });
     }
 
-    // Find or Create User
-    let user = await prisma.user.findUnique({
-      where: { email },
-    });
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    if (!user) {
-      user = await prisma.user.create({
-        data: {
-          email,
-          name: name || email.split("@")[0],
-          emailVerified: true,
-        },
-      });
-    }
+    // Create User
+    const user = await prisma.user.create({
+      data: {
+        email,
+        name,
+        phoneNumber,
+        password: hashedPassword,
+        emailVerified: true,
+      },
+    });
 
     // Cleanup: Delete used verification record
     await prisma.verification.delete({

@@ -11,7 +11,6 @@ export async function signToken(payload: any) {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("24h")
     .sign(secret);
 }
 
@@ -38,6 +37,8 @@ export async function setSessionCookie(token: string) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24, // 1 day
+    // No maxAge means session cookie (expires when browser closes)
+    // To make it "never" expire, we can set a very large maxAge
+    maxAge: 60 * 60 * 24 * 365 * 10, // 10 years
   });
 }

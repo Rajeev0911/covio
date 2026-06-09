@@ -25,14 +25,14 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Redirect logged-in users away from /login
-  if (request.nextUrl.pathname === "/login") {
+  // Redirect logged-in users away from /login and /signup
+  if (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/signup") {
     if (token) {
       try {
         await jwtVerify(token, secret);
         return NextResponse.redirect(new URL("/dashboard", request.url));
       } catch (error) {
-        // Invalid token, allow access to login
+        // Invalid token, allow access to login/signup
       }
     }
   }
@@ -41,5 +41,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: ["/dashboard/:path*", "/login", "/signup"],
 };

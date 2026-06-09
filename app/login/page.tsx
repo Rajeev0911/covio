@@ -7,54 +7,27 @@ import Link from "next/link";
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [name, setName] = useState("");
-  const [showOtpInput, setShowOtpInput] = useState(false);
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isNewUser, setIsNewUser] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
 
-  async function handleSendOtp(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    setSuccessMessage("");
-    try {
-      const res = await fetch("/api/auth/otp/send", {
-        method: "POST",
-        body: JSON.stringify({ email, isRegistering: isNewUser }),
-        headers: { "Content-Type": "application/json" },
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to send OTP");
-      
-      setSuccessMessage("Code sent successfully! Please check your inbox.");
-      setShowOtpInput(true);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to send OTP");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleVerifyOtp(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/auth/otp/verify", {
+      const res = await fetch("/api/auth/login", {
         method: "POST",
-        body: JSON.stringify({ email, otp, name: isNewUser ? name : undefined }),
+        body: JSON.stringify({ email, password }),
         headers: { "Content-Type": "application/json" },
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Invalid OTP");
+      if (!res.ok) throw new Error(data.error || "Login failed");
       
       router.push("/dashboard");
       router.refresh();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Invalid OTP");
+      setError(err instanceof Error ? err.message : "Invalid email or password");
     } finally {
       setLoading(false);
     }
@@ -69,85 +42,55 @@ export default function LoginPage() {
 
         <div className="bg-white rounded-none border border-stone-100 shadow-soft p-10">
           <h2 className="font-display text-3xl font-light text-[#1a1817] mb-2 tracking-wide">
-            {showOtpInput ? "Verification" : "Welcome"}
+            Welcome Back
           </h2>
           <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400 mb-10 font-light">
-            {showOtpInput 
-              ? `Code sent to ${email}` 
-              : "Authentication for discerning designers"}
+            Authentication for discerning designers
           </p>
 
-          <form onSubmit={showOtpInput ? handleVerifyOtp : handleSendOtp} className="flex flex-col gap-6">
-            {!showOtpInput ? (
-              <>
-                <div className="flex items-center gap-3 mb-2 group">
-                  <input 
-                    type="checkbox" 
-                    id="isNewUser" 
-                    checked={isNewUser} 
-                    onChange={(e) => setIsNewUser(e.target.checked)}
-                    className="w-4 h-4 rounded-none border-stone-200 accent-stone-900"
-                  />
-                  <label htmlFor="isNewUser" className="text-[10px] uppercase tracking-[0.2em] text-stone-500 group-hover:text-stone-900 transition-colors cursor-pointer">Signup</label>
-                </div>
-                {isNewUser && (
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Full Name</label>
-                    <input
-                      placeholder="e.g. Julianne Moore"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
-                      required
-                    />
-                  </div>
-                )}
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Email</label>
-                  <input
-                    type="email"
-                    placeholder="email@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
-                    required
-                  />
-                </div>
-              </>
-            ) : (
-              <div className="flex flex-col gap-4 items-center">
-                <label className="text-[10px] uppercase tracking-[0.3em] text-stone-400 font-medium">Security Code</label>
-                <input
-                  placeholder="000000"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  className="w-full text-center tracking-[1em] text-2xl font-light border-b border-stone-200 py-4 outline-none focus:border-stone-900 transition-luxury bg-transparent"
-                  required
-                  maxLength={6}
-                />
-              </div>
-            )}
+          <form onSubmit={handleLogin} className="flex flex-col gap-6">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Email</label>
+              <input
+                type="email"
+                placeholder="email@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
+                required
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium">Password</label>
+              <input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border-b border-stone-200 py-2.5 text-sm outline-none focus:border-stone-900 transition-luxury bg-transparent font-light"
+                required
+              />
+            </div>
             
             {error && <p className="text-[10px] uppercase tracking-widest text-red-500 mb-2">{error}</p>}
-            {successMessage && <p className="text-[10px] uppercase tracking-widest text-stone-600 mb-2 font-medium">✓ {successMessage}</p>}
             
             <button
               type="submit"
               disabled={loading}
               className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 mt-4 shadow-lg shadow-stone-100"
             >
-              {loading ? "Processing..." : showOtpInput ? "Verify Identity" : "Generate OTP"}
+              {loading ? "Processing..." : "Sign In"}
             </button>
 
-            {showOtpInput && (
-              <button
-                type="button"
-                onClick={() => setShowOtpInput(false)}
-                className="text-[10px] uppercase tracking-[0.2em] text-stone-400 hover:text-stone-900 transition-luxury text-center mt-2"
-              >
-                ← Return to entry
-              </button>
-            )}
+            <div className="text-center mt-4">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">
+                Don&apos;t have an account?{" "}
+                <Link href="/signup" className="text-stone-900 font-medium hover:underline">
+                  Sign Up
+                </Link>
+              </p>
+            </div>
           </form>
         </div>
         <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">Studyo Access</p>

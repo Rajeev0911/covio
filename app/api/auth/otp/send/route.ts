@@ -4,7 +4,7 @@ import { transporter, SENDER_EMAIL } from "@/lib/nodemailer";
 
 export async function POST(request: Request) {
   try {
-    const { email, isRegistering } = await request.json();
+    const { email } = await request.json();
 
     if (!email) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
@@ -15,13 +15,7 @@ export async function POST(request: Request) {
       where: { email },
     });
 
-    if (!user && !isRegistering) {
-      return NextResponse.json({ 
-        error: "No account found with this email. Please register first." 
-      }, { status: 404 });
-    }
-
-    if (user && isRegistering) {
+    if (user) {
       return NextResponse.json({ 
         error: "An account already exists with this email. Please sign in instead." 
       }, { status: 400 });
@@ -44,8 +38,8 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: SENDER_EMAIL,
       to: email,
-      subject: "Your Login OTP",
-      html: `<p>Your OTP is: <strong>${otp}</strong></p><p>This code expires in 10 minutes.</p>`,
+      subject: "Verify your email for Studyo",
+      html: `<p>Your verification code is: <strong>${otp}</strong></p><p>This code expires in 10 minutes.</p>`,
     });
 
     return NextResponse.json({ success: true });
