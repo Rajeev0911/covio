@@ -180,12 +180,12 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            <button
+            {/* <button
               onClick={() => setModalType("property")}
               className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-[#A79277] transition-colors"
             >
               Add Your Property
-            </button>
+            </button> */}
             <Link href="/login" className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-slate-800 transition-colors">
               Sign in
             </Link>
@@ -245,7 +245,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             <hr className="border-slate-100" />
 
             <div className="flex flex-col gap-3">
-              <button
+              {/* <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setModalType("property");
@@ -253,7 +253,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                 className="w-full text-center text-xs uppercase tracking-wider font-bold py-3.5 border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 transition-colors"
               >
                 Add Your Property
-              </button>
+              </button> */}
               <Link
                 href="/login"
                 className="w-full text-center text-xs uppercase tracking-wider font-bold py-3.5 bg-slate-900 text-white rounded-xl hover:bg-[#A79277] transition-all"
@@ -273,10 +273,6 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             Find and explore <br className="hidden sm:block" />
             <span className="italic font-light text-[#A79277]">extraordinary</span> spaces.
           </h1>
-          
-          <p className="text-slate-500 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
-            A curated marketplace for luxury residential flats, smart co-living spaces (PGs), and world-class interior designers. Filtering through verified properties and design studios.
-          </p>
 
           {/* Search, City & Reset Row */}
           <div className="flex flex-col lg:flex-row gap-4 pt-4">
@@ -482,12 +478,12 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
           </div>
           
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
-            <button
+            {/* <button
               onClick={() => setModalType("property")}
               className="text-[9px] uppercase tracking-[0.25em] font-bold hover:text-slate-350 hover:underline underline-offset-4 decoration-[#A79277] transition-colors"
             >
               Add Your Property
-            </button>
+            </button> */}
             <button
               onClick={() => setModalType("privacy")}
               className="text-[9px] uppercase tracking-[0.25em] font-bold hover:text-slate-350 hover:underline underline-offset-4 decoration-[#A79277] transition-colors"
