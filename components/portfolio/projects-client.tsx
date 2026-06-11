@@ -3,6 +3,22 @@
 import { useState } from "react";
 import { createProject, updateProject, deleteProject } from "@/actions/portfolio";
 import type { Project } from "@/types";
+import { 
+  Plus, 
+  Trash2, 
+  Edit, 
+  X, 
+  Upload, 
+  Check, 
+  Loader2, 
+  Info,
+  Calendar,
+  Layers,
+  MapPin,
+  Maximize,
+  Briefcase,
+  DollarSign
+} from "lucide-react";
 
 const GET_FIELDS = (category: string) => [
   { 
@@ -11,11 +27,11 @@ const GET_FIELDS = (category: string) => [
     placeholder: category === "PG" ? "Room 101" : category === "Flat" ? "Luxury 3BHK Penthouse" : "Modern Apartment Redesign", 
     required: true 
   },
-  { name: "location", label: "Location", placeholder: "Mumbai, MH" },
-  { name: "area", label: category === "PG" ? "Occupancy" : "Area", placeholder: category === "PG" ? "Double Sharing" : "2,400 sq. ft." },
-  { name: "year", label: category === "PG" ? "Available From" : category === "Flat" ? "Ready by" : "Completion Year", placeholder: "2025" },
-  { name: "services", label: category === "PG" ? "Amenities" : category === "Flat" ? "Key Features" : "Services Rendered", placeholder: category === "PG" ? "WiFi, AC, Food" : "Pool, Gym, Parking" },
-  { name: "budgetRange", label: category === "PG" ? "Rent per Month" : category === "Flat" ? "Starting Price" : "Investment Range", placeholder: category === "PG" ? "₹15,000" : "₹1.5 Cr" },
+  { name: "location", label: "Location", placeholder: "Mumbai, MH", icon: MapPin },
+  { name: "area", label: category === "PG" ? "Occupancy" : "Area", placeholder: category === "PG" ? "Double Sharing" : "2,400 sq. ft.", icon: Maximize },
+  { name: "year", label: category === "PG" ? "Available From" : category === "Flat" ? "Ready by" : "Completion Year", placeholder: "2025", icon: Calendar },
+  { name: "services", label: category === "PG" ? "Amenities" : category === "Flat" ? "Key Features" : "Services Rendered", placeholder: category === "PG" ? "WiFi, AC, Food" : "Pool, Gym, Parking", icon: Layers },
+  { name: "budgetRange", label: category === "PG" ? "Rent per Month" : category === "Flat" ? "Starting Price" : "Investment Range", placeholder: category === "PG" ? "₹15,000" : "₹1.5 Cr", icon: DollarSign },
   { 
     name: "overview", 
     label: category === "PG" ? "Room Description" : category === "Flat" ? "Flat Overview" : "Project Narrative", 
@@ -69,12 +85,10 @@ function ProjectForm({
       setModalFieldError("Field name cannot be empty.");
       return;
     }
-    // Use functional update to always work on the latest state, fixing the stale closure bug
     setCustomFields(prev => ({ ...prev, [trimmedName]: modalFieldValue.trim() }));
     setShowFieldModal(false);
   };
 
-  // Functional updates fix the bug where updating one field overwrites others
   const updateCustomField = (label: string, value: string) => {
     setCustomFields(prev => ({ ...prev, [label]: value }));
   };
@@ -103,7 +117,6 @@ function ProjectForm({
     setUploadingType(type);
     setUploadProgress(0);
 
-    // Simulate progress since standard fetch doesn't support upload progress easily
     const progressInterval = setInterval(() => {
       setUploadProgress(prev => (prev >= 90 ? 90 : prev + 10));
     }, 200);
@@ -164,29 +177,29 @@ function ProjectForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-[2.5rem] border border-slate-100 p-12 flex flex-col gap-10 shadow-sm">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+    <form onSubmit={handleSubmit} className="bg-white rounded-[2rem] border border-neutral-200/50 p-8 sm:p-10 flex flex-col gap-8 shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {FIELDS.map((f) =>
           f.multiline ? (
             <div key={f.name} className="flex flex-col gap-2 md:col-span-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{f.label}</label>
+              <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">{f.label}</label>
               <textarea
                 name={f.name}
                 defaultValue={(initial as Record<string, string | null | undefined>)?.[f.name] ?? ""}
                 placeholder={f.placeholder}
-                rows={4}
-                className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
+                rows={3}
+                className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#A79277] focus:ring-2 focus:ring-amber-100/20 transition-all resize-none font-medium text-neutral-800"
               />
             </div>
           ) : (
             <div key={f.name} className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{f.label}</label>
+              <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">{f.label}</label>
               <input
                 name={f.name}
                 required={f.required}
                 defaultValue={(initial as Record<string, string | null | undefined>)?.[f.name] ?? ""}
                 placeholder={f.placeholder}
-                className="w-full border-b border-slate-100 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3.5 text-sm outline-none focus:border-[#A79277] focus:ring-2 focus:ring-amber-100/20 transition-all font-medium text-neutral-800"
               />
             </div>
           )
@@ -194,104 +207,99 @@ function ProjectForm({
       </div>
 
       {/* ── Custom Fields Section ── */}
-      <div className="flex flex-col gap-6 pt-6 border-t border-slate-50">
+      <div className="flex flex-col gap-4 pt-6 border-t border-neutral-100">
         <div className="flex items-center justify-between">
-          <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Additional Specifications</label>
+          <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">Additional Details & Specifications</label>
           <button
             type="button"
             onClick={openAddFieldModal}
-            className="text-[10px] uppercase tracking-widest font-bold text-slate-800 hover:text-indigo-600 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-black text-[#A79277] hover:text-neutral-900 transition-colors"
           >
-            + Add Custom Field
+            <Plus className="w-3.5 h-3.5" /> Add Custom Parameter
           </button>
         </div>
 
-        {/* Saved custom field pills */}
         {Object.keys(customFields).length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {Object.entries(customFields).map(([label, value]) => (
-              <div key={label} className="flex flex-col gap-2 relative group">
-                <label className="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-bold">{label}</label>
-                <div className="flex items-center gap-4">
+              <div key={label} className="flex flex-col gap-2 relative group bg-neutral-50 p-4 rounded-xl border border-neutral-200/40">
+                <label className="text-[9px] uppercase tracking-widest text-[#A79277] font-black">{label}</label>
+                <div className="flex items-center gap-3">
                   <input
                     value={value}
                     onChange={(e) => updateCustomField(label, e.target.value)}
                     placeholder={`Enter ${label}...`}
-                    className="w-full border-b border-slate-100 py-2 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                    className="w-full bg-white border border-neutral-200/50 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#A79277] font-medium"
                   />
                   <button
                     type="button"
                     onClick={() => removeCustomField(label)}
-                    title="Remove this field"
-                    className="flex-shrink-0 w-6 h-6 rounded-full bg-rose-50 text-rose-400 hover:bg-rose-500 hover:text-white transition-all text-xs flex items-center justify-center font-bold"
+                    title="Remove this parameter"
+                    className="flex-shrink-0 w-8 h-8 rounded-lg bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white transition-all text-xs flex items-center justify-center"
                   >
-                    ×
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-[10px] text-slate-300 italic">No custom fields added yet. Add things like Deposit, Gender, Parking, Furnishing, etc.</p>
+          <p className="text-[10px] text-neutral-400 font-medium italic">No custom parameters added yet (e.g. Deposit, Rules, Facing direction).</p>
         )}
       </div>
 
       {/* ── Add Custom Field Modal ── */}
       {showFieldModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
-          {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            className="absolute inset-0 bg-neutral-950/60 backdrop-blur-sm"
             onClick={() => setShowFieldModal(false)}
           />
-          {/* Modal Card */}
-          <div className="relative bg-white rounded-[2rem] border border-slate-100 shadow-2xl p-10 w-full max-w-md flex flex-col gap-8 z-10">
+          <div className="relative bg-white rounded-2xl border border-neutral-200/60 shadow-2xl p-8 w-full max-w-sm flex flex-col gap-6 z-10">
             <div>
-              <h3 className="font-bold text-xl text-slate-900 mb-1">Add Custom Field</h3>
-              <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">e.g. Gender, Deposit, Furnishing, Facing</p>
+              <h3 className="font-bold text-lg text-neutral-900 mb-1">Add Parameter</h3>
+              <p className="text-[9px] text-neutral-400 uppercase tracking-widest font-black">Specify custom info like Furnished, Security Deposit, Facing, etc.</p>
             </div>
 
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Field Name *</label>
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[9px] uppercase tracking-widest font-black text-neutral-400">Parameter Title *</label>
                 <input
                   autoFocus
                   value={modalFieldName}
                   onChange={(e) => { setModalFieldName(e.target.value); setModalFieldError(""); }}
-                  onKeyDown={(e) => e.key === "Enter" && saveModalField()}
-                  placeholder="e.g. Gender, Deposit, Furnishing"
-                  className="w-full border-b border-slate-200 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                  placeholder="e.g. Deposit, Parking"
+                  className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#A79277]"
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">Value</label>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[9px] uppercase tracking-widest font-black text-neutral-400">Value</label>
                 <input
                   value={modalFieldValue}
                   onChange={(e) => setModalFieldValue(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && saveModalField()}
-                  placeholder="e.g. Unisex, 1 Month, Semi-Furnished"
-                  className="w-full border-b border-slate-200 py-3 text-sm outline-none focus:border-slate-800 transition-all font-medium bg-transparent"
+                  placeholder="e.g. ₹25,000, 2-Wheeler Only"
+                  className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3 text-sm outline-none focus:border-[#A79277]"
                 />
               </div>
 
               {modalFieldError && (
-                <p className="text-[10px] text-rose-500 uppercase tracking-widest font-bold">{modalFieldError}</p>
+                <p className="text-[10px] text-rose-500 font-black uppercase tracking-widest">{modalFieldError}</p>
               )}
             </div>
 
-            <div className="flex gap-4 pt-2">
+            <div className="flex gap-3 pt-2">
               <button
                 type="button"
                 onClick={saveModalField}
-                className="flex-1 bg-slate-900 text-white text-[10px] uppercase tracking-widest font-bold py-3.5 rounded-xl hover:bg-slate-800 transition-all"
+                className="flex-1 bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black py-3.5 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all"
               >
-                Save Field
+                Save
               </button>
               <button
                 type="button"
                 onClick={() => setShowFieldModal(false)}
-                className="px-6 py-3.5 text-[10px] uppercase tracking-widest font-bold text-slate-400 hover:text-slate-800 transition-colors"
+                className="px-5 py-3.5 text-[10px] uppercase tracking-widest font-black text-neutral-400 hover:text-neutral-800 transition-colors"
               >
                 Cancel
               </button>
@@ -300,36 +308,37 @@ function ProjectForm({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-12 pt-4">
+      {/* Before / After Images Upload */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
         {[
-          { label: category === "PG" || category === "Flat" ? "Before Renovation Image" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
-          { label: category === "PG" || category === "Flat" ? "After Furnishing Image" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
+          { label: category === "PG" || category === "Flat" ? "Before Image (e.g. Empty Room)" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
+          { label: category === "PG" || category === "Flat" ? "After Image (e.g. Fully Furnished)" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
         ].map((img) => (
-          <div key={img.label} className="flex flex-col gap-4">
-            <label className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold">{img.label}</label>
+          <div key={img.label} className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">{img.label}</label>
             {img.state ? (
-              <div className="relative group rounded-2xl overflow-hidden shadow-sm">
-                <img src={img.state} alt={img.label} className="w-full aspect-[4/3] object-cover transition-all" />
+              <div className="relative group rounded-xl overflow-hidden shadow-sm border border-neutral-200/50 aspect-video">
+                <img src={img.state} alt={img.label} className="w-full h-full object-cover transition-all" />
                 <button
                   type="button"
                   onClick={() => img.setter("")}
-                  className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm w-8 h-8 text-xs shadow-sm rounded-full flex items-center justify-center hover:bg-slate-900 hover:text-white transition-all"
+                  className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm w-7 h-7 text-xs shadow-sm rounded-full flex items-center justify-center hover:bg-rose-600 hover:text-white transition-all text-neutral-500"
                 >
-                  ×
+                  <X className="w-3.5 h-3.5" />
                 </button>
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center aspect-[4/3] border border-slate-100 rounded-2xl bg-slate-50/50 cursor-pointer hover:bg-slate-50 transition-all text-[10px] uppercase tracking-[0.2em] text-slate-300 relative overflow-hidden group">
+              <label className="flex flex-col items-center justify-center aspect-video border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50/50 cursor-pointer hover:border-[#A79277] hover:bg-neutral-50 transition-all text-[10px] uppercase tracking-widest text-neutral-400 relative overflow-hidden group">
                 {uploadingType === img.type ? (
-                  <div className="flex flex-col items-center gap-4">
-                    <span className="relative z-10 font-bold text-slate-500 animate-pulse">{uploadProgress}%</span>
-                    <div 
-                      className="h-[2px] bg-slate-400 transition-all duration-500 w-24 rounded-full" 
-                      style={{ transform: `scaleX(${uploadProgress / 100})` }}
-                    />
+                  <div className="flex flex-col items-center gap-3">
+                    <Loader2 className="w-5 h-5 text-[#A79277] animate-spin" />
+                    <span className="font-black text-[#A79277]">{uploadProgress}% Uploading</span>
                   </div>
                 ) : (
-                  <span className="group-hover:text-slate-900 transition-colors font-bold">Click to Upload</span>
+                  <>
+                    <Upload className="w-6 h-6 text-neutral-300 group-hover:text-[#A79277] transition-colors mb-1.5" />
+                    <span className="group-hover:text-neutral-700 transition-colors font-black">Upload Image</span>
+                  </>
                 )}
                 <input 
                   type="file" 
@@ -344,17 +353,17 @@ function ProjectForm({
         ))}
       </div>
 
-      {error && <p className="text-[10px] uppercase tracking-widest text-red-500 font-bold">{error}</p>}
+      {error && <p className="text-[10px] uppercase tracking-widest text-rose-500 font-black">{error}</p>}
 
-      <div className="flex gap-6 pt-10 border-t border-slate-50">
+      <div className="flex gap-4 pt-6 border-t border-neutral-100">
         <button
           type="submit"
           disabled={saving}
-          className="bg-slate-800 text-white text-[10px] uppercase tracking-[0.2em] px-12 py-4 rounded-xl hover:bg-slate-900 transition-all disabled:opacity-50 font-bold"
+          className="bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black px-12 py-4 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all disabled:opacity-50 shadow-md"
         >
-          {saving ? "Saving..." : "Save Change"}
+          {saving ? "Saving..." : "Save Details"}
         </button>
-        <button type="button" onClick={onCancel} className="text-[10px] uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 px-6 py-4 transition-all font-bold">
+        <button type="button" onClick={onCancel} className="text-[10px] uppercase tracking-widest font-black text-neutral-400 hover:text-neutral-800 px-6 py-4 transition-all">
           Cancel
         </button>
       </div>
@@ -393,14 +402,16 @@ export function ProjectsClient({
   const addLabel = category === "PG" ? "Add New Room" : category === "Flat" ? "Add New Unit" : "Add New Project";
 
   return (
-    <div className="flex flex-col gap-12 max-w-4xl">
+    <div className="flex flex-col gap-10 max-w-4xl pb-12">
       {!showForm && !editing && projects.length < 3 && (
         <button
           onClick={() => setShowForm(true)}
-          className="flex flex-col items-center justify-center gap-4 bg-white rounded-[2.5rem] border border-slate-100 p-20 shadow-sm hover:shadow-md transition-all group"
+          className="flex flex-col items-center justify-center gap-3 bg-white rounded-3xl border-2 border-dashed border-neutral-200/70 p-16 shadow-sm hover:border-[#A79277] hover:bg-neutral-50/30 transition-all group"
         >
-          <span className="text-4xl font-light text-slate-200 group-hover:text-slate-900 transition-all">+</span>
-          <span className="text-[11px] uppercase tracking-[0.4em] text-slate-400 group-hover:text-slate-900 transition-all font-bold">
+          <div className="w-12 h-12 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-400 group-hover:bg-[#A79277]/10 group-hover:text-[#A79277] transition-all">
+            <Plus className="w-6 h-6" />
+          </div>
+          <span className="text-[10px] uppercase tracking-widest text-neutral-400 group-hover:text-neutral-900 transition-all font-black mt-2">
             {addLabel}
           </span>
         </button>
@@ -424,55 +435,58 @@ export function ProjectsClient({
             category={category}
           />
         ) : (
-          <div key={project.id} className="bg-white rounded-[2.5rem] border border-slate-100 p-12 group transition-all shadow-sm">
-            <div className="flex items-start justify-between mb-12">
+          <div key={project.id} className="bg-white rounded-3xl border border-neutral-200/40 p-8 sm:p-10 group transition-all shadow-sm hover:border-neutral-300/50">
+            <div className="flex items-start justify-between gap-4 mb-8">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.4em] text-slate-300 mb-4 block font-bold">Entry Details</span>
-                <h3 className="font-display text-5xl font-bold text-slate-800 mb-4 tracking-tighter">{project.title}</h3>
-                <div className="flex flex-wrap gap-4">
+                <span className="text-[9px] uppercase tracking-widest text-neutral-400 mb-2.5 block font-black">Registered Entry</span>
+                <h3 className="font-display text-3xl font-extrabold text-neutral-900 mb-3 tracking-tight">{project.title}</h3>
+                
+                <div className="flex flex-wrap gap-2">
                   {project.location && (
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">{project.location}</p>
+                    <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">{project.location}</span>
                   )}
                   {project.area && (
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">
+                    <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">
                       {category === "PG" ? "Occupancy: " : "Area: "}{project.area}
-                    </p>
+                    </span>
                   )}
                   {project.year && (
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold bg-slate-50 px-3 py-1 rounded-lg">
+                    <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">
                       {category === "PG" ? "Available: " : category === "Flat" ? "Possession: " : "Year: "}{project.year}
-                    </p>
+                    </span>
                   )}
                 </div>
               </div>
-              <div className="flex gap-8">
-                <button onClick={() => setEditing(project)} className="text-[11px] uppercase tracking-[0.2em] text-slate-900 font-bold hover:text-slate-600 transition-all">
-                  Edit
+              <div className="flex gap-4 shrink-0 mt-2">
+                <button onClick={() => setEditing(project)} className="text-[10px] uppercase tracking-widest text-neutral-800 font-black hover:text-[#A79277] transition-all flex items-center gap-1">
+                  <Edit className="w-3.5 h-3.5" /> Edit
                 </button>
-                <button onClick={() => handleDelete(project.id)} className="text-[11px] uppercase tracking-[0.2em] text-rose-500 font-bold hover:text-rose-700 transition-all">
-                  Delete
+                <button onClick={() => handleDelete(project.id)} className="text-[10px] uppercase tracking-widest text-rose-500 font-black hover:text-rose-700 transition-all flex items-center gap-1">
+                  <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
               </div>
             </div>
+            
             {(project.beforeImage || project.afterImage) && (
-              <div className="grid grid-cols-2 gap-4 mb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 {project.beforeImage && (
-                  <div className="flex flex-col relative aspect-video bg-slate-50 rounded-2xl overflow-hidden">
+                  <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
                     <img src={project.beforeImage} alt="Before" className="w-full h-full object-cover" />
-                    <span className="absolute top-4 left-4 bg-white/80 backdrop-blur-md text-slate-800 px-3 py-1 text-[8px] uppercase tracking-widest font-bold rounded-md">Before</span>
+                    <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-800 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md border border-neutral-200/30 shadow-xs">Before</span>
                   </div>
                 )}
                 {project.afterImage && (
-                  <div className="flex flex-col relative aspect-video bg-slate-50 rounded-2xl overflow-hidden">
+                  <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
                     <img src={project.afterImage} alt="After" className="w-full h-full object-cover" />
-                    <span className="absolute top-4 left-4 bg-white/80 backdrop-blur-md text-slate-800 px-3 py-1 text-[8px] uppercase tracking-widest font-bold rounded-md">After</span>
+                    <span className="absolute top-3 left-3 bg-[#A79277] text-neutral-950 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md shadow-xs">After</span>
                   </div>
                 )}
               </div>
             )}
+            
             {project.overview && (
-              <div className="max-w-3xl border-l-2 border-slate-100 pl-8">
-                <p className="text-lg text-slate-500 leading-relaxed font-medium italic">{project.overview}</p>
+              <div className="max-w-3xl border-l-2 border-[#A79277]/40 pl-6 mt-4">
+                <p className="text-sm text-neutral-500 leading-relaxed font-semibold italic">{project.overview}</p>
               </div>
             )}
           </div>
