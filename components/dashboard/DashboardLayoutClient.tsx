@@ -53,18 +53,18 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
   }, [sidebarOpen]);
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full overflow-y-auto bg-neutral-950 text-neutral-100">
+    <div className="flex flex-col h-full overflow-y-auto bg-[#F8FAFC] text-slate-800 border-r border-slate-200">
       {/* Brand Logo */}
       <div className="py-8 lg:py-10 px-8">
-        <Link href="/" className="font-display text-3xl font-extrabold tracking-tighter block italic text-white hover:opacity-90 transition-opacity">
-          Studyo<span className="text-[#A79277]">.</span>space
+        <Link href="/" className="font-display text-3xl font-extrabold tracking-tighter block italic text-slate-800 hover:opacity-90 transition-opacity">
+          Studyo<span className="text-slate-400">.</span>space
         </Link>
-        <p className="text-[9px] uppercase tracking-[0.4em] text-neutral-500 mt-2 font-black">Creator Hub</p>
+        <p className="text-[9px] uppercase tracking-[0.35em] text-slate-400 mt-2.5 font-bold">Creator Hub</p>
         
         {/* Marketplace / Home Link */}
         <Link
           href="/"
-          className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-black text-neutral-400 hover:text-[#A79277] transition-all group"
+          className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-extrabold text-slate-500 hover:text-slate-800 transition-all group"
         >
           <ChevronLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           Marketplace
@@ -72,7 +72,7 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
       </div>
 
       {/* Nav Link List */}
-      <nav className="flex flex-col gap-1.5 px-4 my-2">
+      <nav className="flex flex-col gap-1 px-4 my-2">
         {navLinks.map((link) => {
           const isActive = pathname === link.href;
           const Icon = link.icon;
@@ -80,13 +80,13 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-3.5 text-[10px] uppercase tracking-[0.2em] py-3.5 px-5 rounded-xl transition-all duration-300 font-bold ${
+              className={`flex items-center gap-3 py-3 px-4.5 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider font-semibold ${
                 isActive
-                  ? "text-neutral-900 bg-[#A79277] shadow-lg shadow-[#A79277]/25"
-                  : "text-neutral-400 hover:text-white hover:bg-neutral-900/60"
+                  ? "text-slate-900 bg-slate-200/50 shadow-xs border border-slate-200"
+                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/80"
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? "text-neutral-950" : "text-neutral-500 group-hover:text-white"}`} />
+              <Icon className={`w-4 h-4 transition-colors ${isActive ? "text-slate-800" : "text-slate-400 group-hover:text-slate-700"}`} />
               {link.label}
             </Link>
           );
@@ -94,10 +94,10 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
       </nav>
 
       {/* Profile & Signout at Bottom */}
-      <div className="mt-auto p-8 border-t border-neutral-900/80 bg-neutral-950">
+      <div className="mt-auto p-8 border-t border-slate-200 bg-[#F8FAFC]">
         <div className="mb-6">
-          <p className="text-[9px] uppercase tracking-[0.2em] text-neutral-500 mb-1 font-bold">Signed in as</p>
-          <p className="text-[11px] text-neutral-200 font-bold truncate max-w-[200px]">{email}</p>
+          <p className="text-[9px] uppercase tracking-[0.2em] text-slate-400 mb-1 font-bold">Signed in as</p>
+          <p className="text-xs text-slate-700 font-bold truncate max-w-[200px]">{email}</p>
         </div>
         <SignOutButton />
       </div>
@@ -105,15 +105,15 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
   );
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen bg-[#FDFBF7] overflow-hidden lg:p-4 lg:gap-4">
+    <div className="flex flex-col lg:flex-row h-screen bg-slate-50/50 overflow-hidden lg:p-4 lg:gap-4">
       {/* ── Mobile/Tablet Header Top Bar ── */}
-      <header className="lg:hidden flex items-center justify-between bg-neutral-950 border-b border-neutral-900 px-6 py-4.5 z-30 shrink-0">
-        <Link href="/" className="font-display text-2xl font-bold tracking-tighter italic text-white">
-          Studyo<span className="text-[#A79277]">.</span>space
+      <header className="lg:hidden flex items-center justify-between bg-[#F8FAFC] border-b border-slate-200 px-6 py-4 z-30 shrink-0">
+        <Link href="/" className="font-display text-2xl font-bold tracking-tighter italic text-slate-800">
+          Studyo<span className="text-slate-400">.</span>space
         </Link>
         <button
           onClick={() => setSidebarOpen(true)}
-          className="p-2 text-neutral-400 hover:text-white transition-colors focus:outline-none"
+          className="p-2 text-slate-600 hover:text-slate-950 transition-colors focus:outline-none"
           aria-label="Open navigation sidebar"
         >
           <Menu className="w-6 h-6" />
@@ -126,15 +126,15 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
           {/* Backdrop */}
           <div
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 bg-neutral-950/80 backdrop-blur-sm animate-in fade-in duration-350"
+            className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm animate-in fade-in duration-300"
           />
           {/* Drawer Panel */}
-          <aside className="relative flex flex-col w-72 max-w-[85vw] h-full bg-neutral-950 shadow-2xl z-10 animate-in slide-in-from-left duration-300 border-r border-neutral-900">
+          <aside className="relative flex flex-col w-72 max-w-[85vw] h-full bg-[#F8FAFC] shadow-2xl z-10 animate-in slide-in-from-left duration-300 border-r border-slate-200">
             {/* Close button inside Drawer */}
             <div className="absolute top-4 right-4 z-20">
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="p-2 text-neutral-400 hover:text-white transition-colors"
+                className="p-2 text-slate-400 hover:text-slate-800 transition-colors"
                 aria-label="Close sidebar"
               >
                 <X className="w-5 h-5" />
@@ -146,12 +146,12 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
       )}
 
       {/* ── Desktop Sidebar Static aside ── */}
-      <aside className="hidden lg:flex w-68 shrink-0 flex-col h-full overflow-hidden rounded-[1.75rem] border border-neutral-900/10 shadow-sm bg-neutral-950">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col h-full overflow-hidden rounded-[1.75rem] border border-slate-200 shadow-sm bg-[#F8FAFC]">
         <SidebarContent />
       </aside>
 
       {/* ── Main Content Area ── */}
-      <main className="flex-1 overflow-y-auto bg-white border border-neutral-200/50 rounded-none lg:rounded-[1.75rem] shadow-sm h-full p-6 sm:p-10 lg:p-12">
+      <main className="flex-1 overflow-y-auto bg-white border border-slate-200 rounded-none lg:rounded-[1.75rem] shadow-sm h-full p-6 sm:p-10 lg:p-12">
         <div className="max-w-5xl mx-auto w-full">
           {children}
         </div>

@@ -131,12 +131,21 @@ export async function getOccupancyStats() {
   let totalBeds = 0;
   let occupiedBeds = 0;
   const upcomingVacancies: { name: string; roomNumber: string; moveOutDate: Date }[] = [];
+  const activeTenants: { id: string; name: string; phone: string | null; roomNumber: string; moveInDate: Date | null; status: string }[] = [];
 
   for (const room of portfolio.rooms) {
     totalBeds += room.capacity;
     for (const tenant of room.tenants) {
       if (tenant.status === "Occupied" || tenant.status === "Vacating Soon") {
         occupiedBeds++;
+        activeTenants.push({
+          id: tenant.id,
+          name: tenant.name,
+          phone: tenant.phone,
+          roomNumber: room.roomNumber,
+          moveInDate: tenant.moveInDate,
+          status: tenant.status,
+        });
       }
       if (tenant.status === "Vacating Soon" && tenant.moveOutDate) {
         upcomingVacancies.push({
@@ -161,5 +170,6 @@ export async function getOccupancyStats() {
     occupancyRate,
     upcomingVacancies: upcomingVacancies.slice(0, 5),
     totalRooms: portfolio.rooms.length,
+    activeTenants,
   };
 }

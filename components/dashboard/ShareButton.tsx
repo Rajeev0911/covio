@@ -85,7 +85,7 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="text-[11px] text-center sm:text-left uppercase tracking-[0.3em] text-[#A79277] border border-[#A79277]/30 hover:border-[#A79277] bg-[#A79277]/5 px-8 py-3.5 rounded-xl hover:bg-[#A79277]/10 active:scale-95 transition-all font-bold"
+        className="text-[11px] text-center sm:text-left uppercase tracking-[0.3em] text-slate-600 border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 active:scale-95 transition-all font-bold"
       >
         Share Site
       </button>
