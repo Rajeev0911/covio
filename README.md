@@ -76,7 +76,7 @@ Studyo is a modern, minimalist portfolio platform designed specifically for inte
 - `/components`: Reusable UI components and specific client-side logic.
 - `/lib`: Utility configurations (Prisma client, Cloudinary, JWT helpers).
 - `/prisma`: Database schema definition.
-- `/middleware.ts`: Route protection and session handling.
+- `/proxy.ts`: Route protection and session handling.
 
 ## 📄 License
 

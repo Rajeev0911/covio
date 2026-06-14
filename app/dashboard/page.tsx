@@ -39,26 +39,26 @@ export default async function DashboardPage() {
   const projectLimit = 3;
 
   return (
-    <div className="max-w-5xl flex flex-col gap-10 pb-12 font-sans text-slate-700">
+    <div className="max-w-5xl flex flex-col gap-12 pb-12 text-slate-900">
 
       {!portfolio ? (
         /* ── Empty State ── */
-        <div className="bg-slate-50/50 rounded-[2rem] border border-dashed border-slate-200 p-10 sm:p-16 text-center shadow-xs">
-          <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-slate-200">
-            <Compass className="w-8 h-8 text-slate-550" />
+        <div className="bg-white rounded-3xl border border-slate-200 p-12 sm:p-20 text-center shadow-sm">
+          <div className="w-20 h-20 bg-indigo-50 rounded-2xl flex items-center justify-center mx-auto mb-8 border border-indigo-100">
+            <Compass className="w-10 h-10 text-indigo-600" />
           </div>
-          <h2 className="font-display text-3xl font-bold mb-3 tracking-tight text-slate-850">Set up your space</h2>
-          <p className="text-slate-500 text-sm max-w-sm mx-auto mb-8 font-medium leading-relaxed">
+          <h2 className="text-4xl font-extrabold mb-4 tracking-tight text-slate-900">Set up your space</h2>
+          <p className="text-slate-600 text-base max-w-sm mx-auto mb-10 font-medium leading-relaxed">
             Create your profile, set up your PG/Flat, add images, and get your public listing live.
           </p>
-          <Link href="/dashboard/profile" className="inline-block bg-slate-900 text-white text-[10px] uppercase tracking-widest font-bold px-8 py-4 rounded-xl hover:bg-slate-800 transition-all shadow-md hover:shadow-lg">
+          <Link href="/dashboard/profile" className="inline-block bg-indigo-600 text-white text-sm font-bold px-10 py-4 rounded-xl hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg">
             Create My Profile
           </Link>
         </div>
       ) : (
         <>
           {/* 1. Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 label: "Projects",
@@ -66,7 +66,7 @@ export default async function DashboardPage() {
                 sub: `of ${projectLimit} used`,
                 icon: Folder,
                 href: "/dashboard/projects",
-                accent: "bg-slate-100 text-slate-700 border-slate-200",
+                accent: "bg-indigo-50 text-indigo-600 border-indigo-100",
               },
               {
                 label: "Total Beds",
@@ -74,7 +74,7 @@ export default async function DashboardPage() {
                 sub: occupancy ? `${occupancy.totalRooms} rooms` : "No rooms yet",
                 icon: Bed,
                 href: "/dashboard/property",
-                accent: "bg-slate-50 text-slate-600 border-slate-200/60",
+                accent: "bg-blue-50 text-blue-600 border-blue-100",
               },
               {
                 label: "Occupied",
@@ -82,7 +82,7 @@ export default async function DashboardPage() {
                 sub: occupancy && occupancy.totalBeds > 0 ? `${occupancy.occupancyRate}% rate` : "Set up rooms",
                 icon: UserCheck,
                 href: "/dashboard/property",
-                accent: "bg-emerald-50 text-emerald-700 border-emerald-100/50",
+                accent: "bg-emerald-50 text-emerald-600 border-emerald-100",
               },
               {
                 label: "Vacant",
@@ -90,60 +90,60 @@ export default async function DashboardPage() {
                 sub: upcomingVacancies.length > 0 ? `${upcomingVacancies.length} vacating soon` : "All stable",
                 icon: TrendingUp,
                 href: "/dashboard/property",
-                accent: "bg-slate-50 text-slate-500 border-slate-200/60",
+                accent: "bg-amber-50 text-amber-600 border-amber-100",
               },
             ].map(({ label, value, sub, icon: Icon, href, accent }) => (
-              <Link key={label} href={href} className="group bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <div className="flex items-start justify-between mb-3">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${accent}`}>
-                    <Icon className="w-4.5 h-4.5" />
+              <Link key={label} href={href} className="group bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200">
+                <div className="flex items-start justify-between mb-4">
+                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${accent}`}>
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 transition-colors" />
                 </div>
-                <div className="text-3xl font-extrabold text-slate-800 tracking-tight leading-none mb-1">{value}</div>
-                <p className="text-[9px] uppercase tracking-widest font-black text-slate-400 mt-1">{label}</p>
-                <p className="text-[10px] text-slate-500 mt-0.5 font-medium">{sub}</p>
+                <div className="text-3xl font-bold text-slate-900 tracking-tight leading-none mb-2">{value}</div>
+                <p className="text-xs font-semibold text-slate-500 mb-1">{label}</p>
+                <p className="text-xs text-slate-400 font-medium">{sub}</p>
               </Link>
             ))}
           </div>
 
           {/* 2. Active Residents Section */}
           {activeTenants.length > 0 && (
-            <div className="bg-white border border-slate-200 rounded-[2rem] p-7 sm:p-8 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 px-1">
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                  <h3 className="font-display text-2xl font-bold text-slate-800">Active Residents</h3>
-                  <p className="text-xs text-slate-400 mt-0.5 font-medium">Currently registered tenants in your spaces</p>
+                  <h3 className="text-2xl font-bold text-slate-900">Active Residents</h3>
+                  <p className="text-sm text-slate-500 mt-1 font-medium">Currently registered tenants in your spaces</p>
                 </div>
-                <span className="self-start sm:self-auto bg-slate-50 text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-1 rounded-full shadow-xs">
+                <span className="self-start sm:self-auto bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold px-4 py-1.5 rounded-full">
                   {activeTenants.length} Total
                 </span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm text-slate-600 border-collapse min-w-[600px]">
                   <thead>
-                    <tr className="border-b border-slate-100 text-[10px] uppercase tracking-wider font-extrabold text-slate-400">
-                      <th className="py-3 px-4 pl-1">Tenant Name</th>
-                      <th className="py-3 px-4">Room</th>
-                      <th className="py-3 px-4">Phone</th>
-                      <th className="py-3 px-4">Move-in Date</th>
-                      <th className="py-3 px-4 pr-1 text-right">Status</th>
+                    <tr className="border-b border-slate-100 text-xs font-semibold text-slate-400">
+                      <th className="py-4 px-4 pl-0">Tenant Name</th>
+                      <th className="py-4 px-4">Room</th>
+                      <th className="py-4 px-4">Phone</th>
+                      <th className="py-4 px-4">Move-in Date</th>
+                      <th className="py-4 px-4 pr-0 text-right">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100/50">
                     {activeTenants.map((t) => (
                       <tr key={t.id} className="hover:bg-slate-50/50 transition-colors group">
-                        <td className="py-3.5 px-4 pl-1 font-bold text-slate-800 flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-[10px] font-extrabold text-slate-500 uppercase shrink-0">
+                        <td className="py-4 px-4 pl-0 font-bold text-slate-900 flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500 uppercase shrink-0">
                             {t.name.charAt(0)}
                           </div>
                           {t.name}
                         </td>
-                        <td className="py-3.5 px-4 font-semibold text-slate-700">Room {t.roomNumber}</td>
-                        <td className="py-3.5 px-4 text-xs font-medium text-slate-550">{t.phone ?? "—"}</td>
-                        <td className="py-3.5 px-4 text-xs font-medium text-slate-500">{fmtDate(t.moveInDate)}</td>
-                        <td className="py-3.5 px-4 pr-1 text-right">
-                          <span className={`inline-block text-[9px] uppercase tracking-widest font-black px-2.5 py-1 rounded-md border ${
+                        <td className="py-4 px-4 font-semibold text-slate-700">Room {t.roomNumber}</td>
+                        <td className="py-4 px-4 text-slate-500">{t.phone ?? "—"}</td>
+                        <td className="py-4 px-4 text-slate-500">{fmtDate(t.moveInDate)}</td>
+                        <td className="py-4 px-4 pr-0 text-right">
+                          <span className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full border ${
                             t.status === "Occupied"
                               ? "bg-emerald-50 text-emerald-700 border-emerald-100"
                               : "bg-amber-50 text-amber-700 border-amber-100"
@@ -163,43 +163,43 @@ export default async function DashboardPage() {
           <div>
             {/* Occupancy bar — only when rooms exist */}
             {occupancy && occupancy.totalRooms > 0 && (
-              <div className="bg-white border border-slate-200 rounded-[2rem] p-7 sm:p-8 shadow-xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div>
-                    <p className="text-[9px] uppercase tracking-widest font-black text-slate-400">Occupancy</p>
-                    <p className="font-display text-4.5xl font-black text-slate-850 mt-1">
-                      {occupancy.occupancyRate}<span className="text-xl text-slate-500 font-light">%</span>
+                    <p className="text-xs font-semibold text-slate-500 mb-1">Overall Occupancy</p>
+                    <p className="text-5xl font-extrabold text-slate-900">
+                      {occupancy.occupancyRate}<span className="text-2xl text-slate-400 font-medium">%</span>
                     </p>
                   </div>
-                  <div className="flex gap-6">
+                  <div className="flex gap-8">
                     <div>
-                      <p className="font-extrabold text-slate-800 text-xl leading-none">{occupancy.occupiedBeds}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-black text-emerald-600 mt-1.5">Occupied</p>
+                      <p className="font-bold text-slate-900 text-2xl leading-none">{occupancy.occupiedBeds}</p>
+                      <p className="text-xs font-semibold text-emerald-600 mt-2">Occupied</p>
                     </div>
                     <div>
-                      <p className="font-extrabold text-slate-800 text-xl leading-none">{occupancy.vacantBeds}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-black text-slate-400 mt-1.5">Vacant</p>
+                      <p className="font-bold text-slate-900 text-2xl leading-none">{occupancy.vacantBeds}</p>
+                      <p className="text-xs font-semibold text-slate-400 mt-2">Vacant</p>
                     </div>
                     <div>
-                      <p className="font-extrabold text-slate-800 text-xl leading-none">{occupancy.totalBeds}</p>
-                      <p className="text-[9px] uppercase tracking-widest font-black text-slate-400 mt-1.5">Total</p>
+                      <p className="font-bold text-slate-900 text-2xl leading-none">{occupancy.totalBeds}</p>
+                      <p className="text-xs font-semibold text-slate-400 mt-2">Total</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Visual occupancy bar */}
-                <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                <div className="w-full bg-slate-100 rounded-full h-4 overflow-hidden mb-4">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-slate-400 to-slate-800 transition-all duration-1000"
+                    className="h-full rounded-full bg-indigo-600 transition-all duration-1000"
                     style={{ width: `${occupancy.occupancyRate}%` }}
                   />
                 </div>
-                <div className="flex justify-between mt-3">
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">0%</span>
-                  <Link href="/dashboard/property" className="text-[9px] font-black text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1">
-                    Manage Rooms <ArrowRight className="w-3 h-3" />
+                <div className="flex justify-between">
+                  <span className="text-xs font-semibold text-slate-400">0%</span>
+                  <Link href="/dashboard/property" className="text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors flex items-center gap-1.5">
+                    Manage Rooms <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">100%</span>
+                  <span className="text-xs font-semibold text-slate-400">100%</span>
                 </div>
               </div>
             )}
@@ -226,14 +226,14 @@ export default async function DashboardPage() {
 
           {/* 4. Upcoming Vacancies Section */}
           {occupancy && (
-            <div className="bg-white border border-slate-200 rounded-[2rem] p-7 shadow-xs">
-              <div className="flex items-center justify-between mb-6 px-1">
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+              <div className="flex items-center justify-between mb-8">
                 <div>
-                  <p className="text-[9px] uppercase tracking-widest font-black text-slate-400">Upcoming Vacancies</p>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">Expected space availability</p>
+                  <h3 className="text-xl font-bold text-slate-900">Upcoming Vacancies</h3>
+                  <p className="text-sm text-slate-500 font-medium mt-1">Expected space availability</p>
                 </div>
                 {upcomingVacancies.length > 0 && (
-                  <span className="bg-slate-100 text-slate-600 border border-slate-200 text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
+                  <span className="bg-amber-50 text-amber-700 border border-amber-100 text-xs font-bold px-3 py-1 rounded-full">
                     {upcomingVacancies.length}
                   </span>
                 )}
@@ -241,29 +241,29 @@ export default async function DashboardPage() {
 
               <div>
                 {upcomingVacancies.length === 0 ? (
-                  <div className="py-6 text-center">
-                    <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center mx-auto mb-3 border border-emerald-100/50">
-                      <UserCheck className="w-5 h-5 text-emerald-600" />
+                  <div className="py-10 text-center bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
+                    <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                      <UserCheck className="w-6 h-6 text-emerald-500" />
                     </div>
-                    <p className="text-sm font-bold text-slate-800">All Stable</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">No upcoming vacancies</p>
+                    <p className="text-base font-bold text-slate-900">All Stable</p>
+                    <p className="text-sm text-slate-500 mt-1">No upcoming vacancies</p>
                   </div>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {upcomingVacancies.map((v, i) => (
-                      <div key={i} className="flex items-center justify-between bg-amber-50/10 border border-amber-100/20 rounded-xl px-4 py-3">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center shrink-0">
-                            <span className="text-[10px] font-extrabold text-slate-600">{v.name.charAt(0)}</span>
+                      <div key={i} className="flex items-center justify-between bg-white border border-slate-100 rounded-2xl px-5 py-4 shadow-sm">
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0">
+                            <span className="text-sm font-bold text-indigo-600">{v.name.charAt(0)}</span>
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-slate-800 leading-none">{v.name}</p>
-                            <p className="text-[9px] uppercase tracking-widest font-bold text-slate-400 mt-1">Room {v.roomNumber}</p>
+                            <p className="text-sm font-bold text-slate-900">{v.name}</p>
+                            <p className="text-xs font-medium text-slate-500 mt-0.5">Room {v.roomNumber}</p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-[9px] uppercase tracking-widest font-black text-amber-700 leading-none">Vacating</p>
-                          <p className="text-xs font-bold text-slate-700 mt-1">{fmtDate(v.moveOutDate)}</p>
+                          <p className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Vacating</p>
+                          <p className="text-sm font-bold text-slate-700 mt-1">{fmtDate(v.moveOutDate)}</p>
                         </div>
                       </div>
                     ))}
@@ -271,45 +271,44 @@ export default async function DashboardPage() {
                 )}
               </div>
 
-              <Link href="/dashboard/property" className="mt-6 flex items-center justify-center gap-1 text-[9px] uppercase tracking-widest font-extrabold text-slate-400 hover:text-slate-900 transition-colors pt-4 border-t border-slate-100 font-bold">
+              <Link href="/dashboard/property" className="mt-8 flex items-center justify-center gap-2 text-sm font-bold text-slate-500 hover:text-indigo-600 transition-colors pt-6 border-t border-slate-100">
                 View all rooms
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
           )}
 
           {/* 5. LIVE ON STUDYO.SPACE Section */}
-          <div className="relative overflow-hidden bg-white border border-slate-200/90 rounded-[2rem] p-8 sm:p-10 shadow-xs">
-            <div className="absolute -top-16 -right-16 w-64 h-64 bg-slate-50 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-slate-50/50 rounded-full blur-2xl pointer-events-none" />
+          <div className="relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-10 shadow-sm">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -mr-32 -mt-32" />
 
-            <div className="relative flex flex-col justify-between gap-6">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                  <span className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-extrabold">Live on Studyo.space</span>
+            <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8">
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Live on Studyo.space</span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight mb-2">
+                <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
                   {portfolio.studioName}
                 </h2>
-                <p className="text-slate-500 font-bold hover:text-slate-800 hover:underline text-xs truncate">
+                <p className="text-indigo-600 font-bold hover:underline text-sm inline-flex items-center gap-2">
                   studyo.space/space/{portfolio.slug}
+                  <ExternalLink className="w-4 h-4" />
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+              <div className="flex flex-wrap gap-4 shrink-0">
                 <a
                   href={`/space/${portfolio.slug}`}
                   target="_blank"
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold bg-slate-900 text-white px-6 py-3.5 rounded-xl hover:bg-slate-800 transition-all shadow-xs"
+                  className="inline-flex items-center gap-2 text-sm font-bold bg-indigo-600 text-white px-8 py-3.5 rounded-xl hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
                   View Site
                 </a>
                 <ShareButton slug={portfolio.slug} studioName={portfolio.studioName} />
                 <Link
                   href="/dashboard/profile"
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold border border-slate-200 text-slate-500 px-6 py-3.5 rounded-xl hover:border-slate-400 hover:text-slate-800 transition-all bg-white"
+                  className="inline-flex items-center gap-2 text-sm font-bold border border-slate-200 text-slate-700 px-8 py-3.5 rounded-xl hover:bg-slate-50 transition-all bg-white"
                 >
                   Edit Profile
                 </Link>
