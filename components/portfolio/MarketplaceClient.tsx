@@ -21,7 +21,7 @@ interface MarketplaceClientProps {
 export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
   // Filters & Search State
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All Spaces"); // "All Spaces", "Interior Design", "PGs", "Luxury Flats"
+  const [selectedCategory, setSelectedCategory] = useState("All Spaces"); // "All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"
   const [selectedCity, setSelectedCity] = useState("All Cities");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -115,6 +115,9 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         if (selectedCategory === "Luxury Flats" && space.category !== "Flat") {
           return false;
         }
+        if (selectedCategory === "Physical Spaces" && space.category !== "General") {
+          return false;
+        }
       }
 
       // City Filter
@@ -163,7 +166,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             
             {/* Desktop Navigation Links */}
             <div className="hidden lg:flex items-center gap-6">
-              {["All Spaces", "Interior Design", "PGs", "Luxury Flats"].map((cat) => (
+              {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
@@ -184,7 +187,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               onClick={() => setModalType("property")}
               className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-[#A79277] transition-colors"
             >
-              Add Your Property
+              Add Your Space
             </button> */}
             <Link href="/login" className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 hover:text-slate-800 transition-colors">
               Sign in
@@ -224,7 +227,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
           <div className="lg:hidden border-t border-slate-100 bg-[#FDFDFD] px-6 py-6 space-y-5 animate-in slide-in-from-top duration-300">
             <div className="flex flex-col gap-2">
               <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-2">Space Types</span>
-              {["All Spaces", "Interior Design", "PGs", "Luxury Flats"].map((cat) => (
+              {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => {
@@ -252,7 +255,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                 }}
                 className="w-full text-center text-xs uppercase tracking-wider font-bold py-3.5 border border-slate-200 rounded-xl text-slate-700 hover:bg-slate-50 transition-colors"
               >
-                Add Your Property
+                Add Your Space
               </button> */}
               <Link
                 href="/login"
@@ -339,7 +342,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
 
           {/* Category Tabs / Pills (Mobile-scrollable) */}
           <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-6 px-6 lg:mx-0 lg:px-0 scrollbar-none">
-            {["All Spaces", "Interior Design", "PGs", "Luxury Flats"].map((cat) => (
+            {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
@@ -370,6 +373,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               const isPG = space.category === "PG";
               const isFlat = space.category === "Flat";
               const isID = space.category === "Interior Design";
+              const isGeneral = space.category === "General";
 
               return (
                 <Link key={space.id} href={`/space/${space.slug}`} className="group block">
@@ -390,9 +394,11 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                             ? "bg-amber-500/90 text-white border-amber-400/20"
                             : isFlat
                             ? "bg-indigo-600/90 text-white border-indigo-400/20"
+                            : isGeneral
+                            ? "bg-emerald-600/90 text-white border-emerald-400/20"
                             : "bg-slate-900/90 text-white border-slate-700/20"
                         }`}>
-                          {space.category === "PG" ? "PG / Hostels" : space.category === "Flat" ? "Flat / Apartments" : "Interior Design"}
+                          {space.category === "PG" ? "PG / Hostels" : space.category === "Flat" ? "Flat / Apartments" : space.category === "General" ? "Physical Space" : "Interior Design"}
                         </span>
                       </div>
 
@@ -432,7 +438,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
 
                         {/* Custom tags/highlights per category */}
                         <div className="text-[8px] uppercase tracking-widest font-extrabold px-2.5 py-1 rounded bg-slate-50 text-slate-400 group-hover:bg-[#A79277]/10 group-hover:text-[#A79277] transition-all">
-                          {isPG ? "Hostel Units" : isFlat ? "Luxury Units" : "Design Studio"}
+                          {isPG ? "Hostel Units" : isFlat ? "Luxury Units" : isGeneral ? "Physical Space" : "Design Studio"}
                         </div>
                       </div>
                     </div>
@@ -482,7 +488,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               onClick={() => setModalType("property")}
               className="text-[9px] uppercase tracking-[0.25em] font-bold hover:text-slate-350 hover:underline underline-offset-4 decoration-[#A79277] transition-colors"
             >
-              Add Your Property
+              Add Your Space
             </button> */}
             <button
               onClick={() => setModalType("privacy")}
@@ -518,7 +524,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             {/* Header */}
             <div className="flex justify-between items-center px-8 py-6 border-b border-slate-100">
               <h3 className="font-display text-2xl font-bold tracking-tight text-slate-800">
-                {modalType === "property" && "Add Your Property / Business"}
+                {modalType === "property" && "Add Your Space / Business"}
                 {modalType === "privacy" && "Privacy Policy"}
                 {modalType === "terms" && "Terms of Service"}
               </h3>

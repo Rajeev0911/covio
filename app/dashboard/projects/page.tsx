@@ -7,16 +7,16 @@ export default async function ProjectsPage() {
   if (!portfolio) {
     return (
       <div className="max-w-2xl">
-        <h1 className="font-display text-4xl sm:text-5xl font-medium text-stone-900 mb-8">Projects</h1>
+        <h1 className="font-display text-4xl sm:text-5xl font-medium text-stone-900 mb-8">Spaces</h1>
         <div className="bg-white rounded-2xl border border-stone-100 p-8 text-center">
-          <p className="text-stone-500 text-sm">Set up your profile first before adding projects.</p>
+          <p className="text-stone-500 text-sm">Set up your profile first before adding spaces.</p>
         </div>
       </div>
     );
   }
 
   const category = portfolio.category || "Interior Design";
-  const projectTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Projects";
+  const projectTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Spaces";
 
   return (
     <div className="max-w-4xl">

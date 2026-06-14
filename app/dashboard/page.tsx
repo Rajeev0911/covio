@@ -61,7 +61,7 @@ export default async function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                label: "Projects",
+                label: "Spaces",
                 value: `${projectCount}`,
                 sub: `of ${projectLimit} used`,
                 icon: Folder,
@@ -216,7 +216,7 @@ export default async function DashboardPage() {
                   </div>
                   <div>
                     <p className="font-bold text-slate-850 text-sm">Set up your rooms & tenants</p>
-                    <p className="text-[9px] uppercase tracking-widest font-black text-slate-400 mt-0.5">Property Management</p>
+                    <p className="text-[9px] uppercase tracking-widest font-black text-slate-400 mt-0.5">Operations</p>
                   </div>
                 </div>
                 <ArrowRight className="w-5 h-5 text-slate-350 group-hover:translate-x-1 group-hover:text-slate-800 transition-all" />

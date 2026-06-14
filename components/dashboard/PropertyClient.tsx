@@ -122,7 +122,7 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-neutral-100 pb-5">
         <div>
-          <span className="text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-2 block font-black">Property</span>
+          <span className="text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-2 block font-black">Operations</span>
           <h1 className="font-display text-4xl sm:text-5xl font-black text-neutral-900 tracking-tight">Rooms & Beds</h1>
           <p className="text-xs text-neutral-400 mt-1.5 font-medium">Manage occupancy rates, rooms, and active tenants.</p>
         </div>

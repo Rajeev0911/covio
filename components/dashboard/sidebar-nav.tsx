@@ -9,8 +9,9 @@ export function SidebarNav() {
   const navLinks = [
     { href: "/dashboard", label: "Home" },
     { href: "/dashboard/profile", label: "My Profile" },
-    { href: "/dashboard/projects", label: "My Projects" },
+    { href: "/dashboard/projects", label: "Space" },
     { href: "/dashboard/sections", label: "Site Sections" },
+    { href: "/dashboard/property", label: "Operations" },
     { href: "/dashboard/settings", label: "Settings" },
   ];
 

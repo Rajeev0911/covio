@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { InteriorDesignTheme } from "@/components/portfolio/themes/InteriorDesignTheme";
 import { FlatTheme } from "@/components/portfolio/themes/FlatTheme";
 import { PGTheme } from "@/components/portfolio/themes/PGTheme";
+import { GeneralTheme } from "@/components/portfolio/themes/GeneralTheme";
 
 export default async function PortfolioPage({
   params,
@@ -33,6 +34,8 @@ export default async function PortfolioPage({
       return <PGTheme portfolio={themeData} />;
     case "Flat":
       return <FlatTheme portfolio={themeData} />;
+    case "General":
+      return <GeneralTheme portfolio={themeData} />;
     case "Interior Design":
     default:
       return <InteriorDesignTheme portfolio={themeData} />;
