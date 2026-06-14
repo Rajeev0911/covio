@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
 import { FaqAccordion } from "@/components/portfolio/faq-accordion";
-import type { Portfolio, Project, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
+import type { Portfolio, Space, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
 import { 
   MapPin, 
   ArrowUpRight, 
@@ -20,7 +20,7 @@ import {
 
 interface ThemeProps {
   portfolio: Portfolio & {
-    projects: Project[];
+    spaces: Space[];
     sections: Section[];
     testimonials: Testimonial[];
     faqs: any[];
@@ -184,28 +184,28 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-20 gap-y-32">
-            {portfolio.projects.map((project, idx) => (
-              <div key={project.id} className="group flex flex-col">
+            {portfolio.spaces.map((space, idx) => (
+              <div key={space.id} className="group flex flex-col">
                 <div className="aspect-[16/10] bg-[#F5F5F7] rounded-[2.5rem] overflow-hidden relative shadow-sm group-hover:shadow-2xl transition-all duration-700 border border-black/5">
-                  {project.afterImage && (
-                    <img src={project.afterImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" alt={project.title} />
+                  {space.afterImage && (
+                    <img src={space.afterImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" alt={space.title} />
                   )}
                   <div className="absolute top-8 left-8">
                     <span className="bg-white/80 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-black/5">
-                      {project.area || "Premium"}
+                      {space.area || "Premium"}
                     </span>
                   </div>
                 </div>
                 <div className="pt-10">
                    <div className="flex items-center gap-4 text-[#86868B] text-[12px] font-bold uppercase tracking-widest mb-6">
-                     <span>{project.location || "Site A"}</span>
+                     <span>{space.location || "Site A"}</span>
                      <div className="w-1 h-1 bg-black/10 rounded-full" />
-                     <span className="text-[#0071E3]">{project.budgetRange || "Flexible"}</span>
+                     <span className="text-[#0071E3]">{space.budgetRange || "Flexible"}</span>
                    </div>
-                   <h3 className="text-3xl font-bold tracking-tight mb-6">{project.title}</h3>
-                   <p className="text-[#86868B] font-medium leading-relaxed mb-10 max-w-lg">{project.overview}</p>
+                   <h3 className="text-3xl font-bold tracking-tight mb-6">{space.title}</h3>
+                   <p className="text-[#86868B] font-medium leading-relaxed mb-10 max-w-lg">{space.overview}</p>
                    <div className="flex items-center gap-8">
-                     <a href={getWhatsAppLink(project.title)} target="_blank" className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#0071E3] group/link">
+                     <a href={getWhatsAppLink(space.title)} target="_blank" className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#0071E3] group/link">
                         Inquire Details <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
                      </a>
                      <div className="h-4 w-px bg-black/10" />

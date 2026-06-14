@@ -71,7 +71,7 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
         <textarea
           name="message"
           rows={5}
-          placeholder="Tell me about your project..."
+          placeholder="Tell me about your space..."
           className="w-full border-b border-slate-100 py-3 text-sm text-slate-900 outline-none focus:border-slate-800 transition-all resize-none font-medium bg-transparent"
         />
       </div>

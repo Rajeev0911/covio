@@ -30,7 +30,7 @@ export async function getPortfolio() {
   return prisma.portfolio.findUnique({
     where: { userId: session.userId },
     include: { 
-      projects: { orderBy: { createdAt: "desc" } },
+      spaces: { orderBy: { createdAt: "desc" } },
       sections: { orderBy: { order: "asc" } },
       faqs: { orderBy: { order: "asc" } },
       testimonials: { orderBy: { order: "asc" } },
@@ -230,7 +230,7 @@ export async function upsertPortfolio(data: {
   return { success: true };
 }
 
-export async function createProject(data: {
+export async function createSpace(data: {
   title: string;
   location?: string;
   area?: string;
@@ -248,17 +248,17 @@ export async function createProject(data: {
   const session = await getSession();
   const portfolio = await prisma.portfolio.findUnique({
     where: { userId: session.userId },
-    include: { _count: { select: { projects: true } } },
+    include: { _count: { select: { spaces: true } } },
   });
   if (!portfolio) throw new Error("Create a portfolio profile first");
-  if (portfolio._count.projects >= 3) throw new Error("Free plan limited to 3 projects");
+  if (portfolio._count.spaces >= 3) throw new Error("Free plan limited to 3 spaces");
 
-  await prisma.project.create({ data: { portfolioId: portfolio.id, ...data } });
-  revalidatePath("/dashboard/projects");
+  await prisma.space.create({ data: { portfolioId: portfolio.id, ...data } });
+  revalidatePath("/dashboard/spaces");
   return { success: true };
 }
 
-export async function updateProject(
+export async function updateSpace(
   id: string,
   data: {
     title?: string;
@@ -277,25 +277,25 @@ export async function updateProject(
   }
 ) {
   const session = await getSession();
-  const project = await prisma.project.findFirst({
+  const space = await prisma.space.findFirst({
     where: { id, portfolio: { userId: session.userId } },
   });
-  if (!project) throw new Error("Not found");
+  if (!space) throw new Error("Not found");
 
-  await prisma.project.update({ where: { id }, data });
-  revalidatePath("/dashboard/projects");
+  await prisma.space.update({ where: { id }, data });
+  revalidatePath("/dashboard/spaces");
   return { success: true };
 }
 
-export async function deleteProject(id: string) {
+export async function deleteSpace(id: string) {
   const session = await getSession();
-  const project = await prisma.project.findFirst({
+  const space = await prisma.space.findFirst({
     where: { id, portfolio: { userId: session.userId } },
   });
-  if (!project) throw new Error("Not found");
+  if (!space) throw new Error("Not found");
 
-  await prisma.project.delete({ where: { id } });
-  revalidatePath("/dashboard/projects");
+  await prisma.space.delete({ where: { id } });
+  revalidatePath("/dashboard/spaces");
   return { success: true };
 }
 

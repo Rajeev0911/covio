@@ -113,42 +113,27 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
         <div className="relative">
           <select
             name="category"
-            defaultValue={portfolio?.category ?? "Interior Design"}
+            defaultValue={portfolio?.category ?? "PGs & Coliving"}
             required
             onChange={(e) => setCategory(e.target.value)}
             className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3.5 text-sm text-neutral-850 outline-none focus:border-[#A79277] transition-all font-medium appearance-none cursor-pointer"
           >
-            <option value="Interior Design">Interior Design</option>
-            <option value="PG">PG / Co-Living</option>
-            <option value="Flat">Flat / Apartment</option>
-            <option value="General">General (Cafes, Restaurants, etc.)</option>
+            <option value="PGs & Coliving">PGs & Coliving</option>
+            <option value="Apartments & Rentals">Apartments & Rentals</option>
+            <option value="Cafes & Restaurants">Cafes & Restaurants</option>
+            <option value="Coworking & Offices">Coworking & Offices</option>
+            <option value="Interior Designers & Architects">Interior Designers & Architects</option>
+            <option value="Stores & Showrooms">Stores & Showrooms</option>
+            <option value="Salons & Spas">Salons & Spas</option>
+            <option value="Gyms & Fitness Centers">Gyms & Fitness Centers</option>
+            <option value="Clinics & Healthcare">Clinics & Healthcare</option>
+            <option value="Event Venues & Banquet Halls">Event Venues & Banquet Halls</option>
           </select>
           <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-400">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6"/></svg>
           </div>
         </div>
       </div>
-
-      {category === "PG" && (
-        <div className="flex flex-col gap-2">
-          <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">PG Type *</label>
-          <div className="relative">
-            <select
-              name="subCategory"
-              defaultValue={portfolio?.subCategory ?? "Co-living"}
-              required
-              className="w-full bg-neutral-50 border border-neutral-200/50 rounded-xl px-4 py-3.5 text-sm text-neutral-850 outline-none focus:border-[#A79277] transition-all font-medium appearance-none cursor-pointer"
-            >
-              <option value="Co-living">Co-living</option>
-              <option value="Gents">Gents</option>
-              <option value="Ladies">Ladies</option>
-            </select>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-400">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="flex flex-col gap-2">
         <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">About My Style (Design Philosophy / Bio)</label>

@@ -1,6 +1,6 @@
 # Studyo
 
-Studyo is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage project details, and collect leads through a clean, professional interface.
+Studyo is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage space details, and collect leads through a clean, professional interface.
 
 ## 🚀 Tech Stack
 
@@ -16,7 +16,7 @@ Studyo is a modern, minimalist portfolio platform designed specifically for inte
 
 - **Custom Authentication**: Secure email-based OTP login using JWT and HTTP-only cookies.
 - **Portfolio Management**: Create and update a professional profile with a unique slug.
-- **Project Showcase**: Upload "Before & After" images with real-time percentage loaders.
+- **Space Showcase**: Upload "Before & After" images with real-time percentage loaders.
 - **Lead Collection**: Integrated contact form for potential clients.
 - **Modern UI**: Aesthetics focused on typography and spacing, using *Cormorant Garamond* and *DM Sans*.
 
@@ -69,10 +69,10 @@ Studyo is a modern, minimalist portfolio platform designed specifically for inte
    npm run dev
    ```
 
-## 📂 Project Structure
+## 📂 Structure
 
 - `/app`: Next.js pages, API routes, and layouts.
-- `/actions`: Server Actions for database operations (Portfolio, Projects, Leads).
+- `/actions`: Server Actions for database operations (Portfolio, Spaces, Leads).
 - `/components`: Reusable UI components and specific client-side logic.
 - `/lib`: Utility configurations (Prisma client, Cloudinary, JWT helpers).
 - `/prisma`: Database schema definition.
@@ -80,4 +80,4 @@ Studyo is a modern, minimalist portfolio platform designed specifically for inte
 
 ## 📄 License
 
-This project is private and intended for internal use.
+This application is private and intended for internal use.

@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
 import { FaqAccordion } from "@/components/portfolio/faq-accordion";
-import type { Portfolio, Project, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
+import type { Portfolio, Space, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
 
 interface ThemeProps {
   portfolio: Portfolio & {
-    projects: Project[];
+    spaces: Space[];
     sections: Section[];
     testimonials: Testimonial[];
     faqs: any[];
@@ -124,8 +124,8 @@ export function FlatTheme({ portfolio }: ThemeProps) {
   const [toggleStates, setToggleStates] = useState<Record<string, "before" | "after">>({});
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const toggleImage = (projectId: string, state: "before" | "after") => {
-    setToggleStates((prev) => ({ ...prev, [projectId]: state }));
+  const toggleImage = (spaceId: string, state: "before" | "after") => {
+    setToggleStates((prev) => ({ ...prev, [spaceId]: state }));
   };
 
   const getWhatsAppLink = (flatTitle?: string) => {
@@ -323,13 +323,13 @@ export function FlatTheme({ portfolio }: ThemeProps) {
           </div>
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-12">
-            {portfolio.projects.length > 0 ? (
-              portfolio.projects.map((project: Project) => {
-                const activeState = toggleStates[project.id] || "after";
-                const showToggle = !!(project.beforeImage && project.afterImage);
-                const currentImg = (showToggle && activeState === "before") ? project.beforeImage : project.afterImage;
+            {portfolio.spaces.length > 0 ? (
+              portfolio.spaces.map((space: Space) => {
+                const activeState = toggleStates[space.id] || "after";
+                const showToggle = !!(space.beforeImage && space.afterImage);
+                const currentImg = (showToggle && activeState === "before") ? space.beforeImage : space.afterImage;
 
-                const customFieldsMap = (project.customFields || {}) as Record<string, string>;
+                const customFieldsMap = (space.customFields || {}) as Record<string, string>;
                 const findValueByKeys = (keys: string[]) => {
                   const entry = Object.entries(customFieldsMap).find(([k]) => keys.includes(k.toLowerCase()));
                   return entry ? entry[1] : null;
@@ -338,13 +338,13 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                 const bhkVal = findValueByKeys(["bhk", "beds", "bedroom", "bedrooms", "configuration"]) || "Flat";
                 const bathsVal = findValueByKeys(["bathrooms", "baths", "bathroom", "washrooms"]);
                 const parkingVal = findValueByKeys(["parking", "car parking", "garage"]);
-                const areaVal = project.area || findValueByKeys(["area", "size", "sqft"]);
+                const areaVal = space.area || findValueByKeys(["area", "size", "sqft"]);
 
                 const mainSpecKeys = ["bhk", "beds", "bedroom", "bedrooms", "configuration", "bathrooms", "baths", "bathroom", "washrooms", "parking", "car parking", "garage", "area", "size", "sqft"];
                 const remainingCustomFields = Object.entries(customFieldsMap).filter(([k]) => !mainSpecKeys.includes(k.toLowerCase()));
 
                 return (
-                  <div key={project.id} className="group bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-sm border border-slate-100 hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
+                  <div key={space.id} className="group bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-sm border border-slate-100 hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
                     <div>
                       {/* Image */}
                       <div className="aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/10] overflow-hidden relative bg-slate-100">
@@ -352,7 +352,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                           <img
                             src={currentImg}
                             className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
-                            alt={project.title}
+                            alt={space.title}
                           />
                         )}
                         <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
@@ -368,7 +368,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                         {showToggle && (
                           <div className="absolute bottom-4 left-4 z-10 bg-slate-950/80 backdrop-blur-md p-1 rounded-xl flex gap-1 border border-white/10 shadow-lg">
                             <button
-                              onClick={() => toggleImage(project.id, "before")}
+                              onClick={() => toggleImage(space.id, "before")}
                               className={`px-2.5 py-1.5 rounded-lg text-[8px] uppercase tracking-widest font-black transition-all ${
                                 activeState === "before" ? "bg-white text-slate-950 shadow-sm" : "text-slate-400 hover:text-white"
                               }`}
@@ -376,7 +376,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                               Before
                             </button>
                             <button
-                              onClick={() => toggleImage(project.id, "after")}
+                              onClick={() => toggleImage(space.id, "after")}
                               className={`px-2.5 py-1.5 rounded-lg text-[8px] uppercase tracking-widest font-black transition-all ${
                                 activeState === "after" ? "bg-white text-slate-950 shadow-sm" : "text-slate-400 hover:text-white"
                               }`}
@@ -390,21 +390,21 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                       {/* Content */}
                       <div className="p-6 md:p-10">
                         <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-3 md:mb-4">
-                          {project.title}
+                          {space.title}
                         </h3>
 
-                        {project.location && (
+                        {space.location && (
                           <div className="flex items-center gap-2 text-slate-400 mb-4 md:mb-6">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                               <circle cx="12" cy="10" r="3" />
                             </svg>
-                            <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold">{project.location}</span>
+                            <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold">{space.location}</span>
                           </div>
                         )}
 
-                        {project.overview && (
-                          <p className="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 font-medium">{project.overview}</p>
+                        {space.overview && (
+                          <p className="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 font-medium">{space.overview}</p>
                         )}
 
                         {/* Specs bar */}
@@ -446,7 +446,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                       <div className="flex items-center justify-between border-t border-slate-100 pt-6 mb-6">
                         <div>
                           <p className="text-[8px] uppercase tracking-widest font-bold text-slate-400">Pricing</p>
-                          <p className="text-2xl md:text-3xl font-black text-slate-900">{project.budgetRange || "Call for pricing"}</p>
+                          <p className="text-2xl md:text-3xl font-black text-slate-900">{space.budgetRange || "Call for pricing"}</p>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -458,7 +458,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                         </a>
                         {portfolio.whatsapp && (
                           <a
-                            href={getWhatsAppLink(project.title)}
+                            href={getWhatsAppLink(space.title)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="py-3.5 md:py-4 border border-emerald-500 text-emerald-600 hover:bg-emerald-50 rounded-2xl font-bold uppercase tracking-widest text-[9px] text-center flex items-center justify-center gap-1.5 transition-colors"

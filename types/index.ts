@@ -12,7 +12,7 @@ export interface Portfolio {
   whatsapp: string | null;
   locationAddress: string | null;
   createdAt: Date;
-  projects?: Project[];
+  spaces?: Space[];
   sections?: Section[];
   faqs?: Faq[];
   testimonials?: Testimonial[];
@@ -63,7 +63,7 @@ export interface FooterLink {
   order: number;
 }
 
-export interface Project {
+export interface Space {
   id: string;
   portfolioId: string;
   title: string;
@@ -82,7 +82,7 @@ export interface Project {
   createdAt: Date;
 }
 
-export interface ProjectFormData {
+export interface SpaceFormData {
   title: string;
   location?: string;
   area?: string;

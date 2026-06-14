@@ -1,7 +1,7 @@
 import { getPortfolio } from "@/actions/portfolio";
-import { ProjectsClient } from "@/components/portfolio/projects-client";
+import { SpacesClient } from "@/components/portfolio/spaces-client";
 
-export default async function ProjectsPage() {
+export default async function SpacesPage() {
   const portfolio = await getPortfolio();
 
   if (!portfolio) {
@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
   }
 
   const category = portfolio.category || "Interior Design";
-  const projectTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Spaces";
+  const spaceTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Spaces";
 
   return (
     <div className="max-w-4xl">
@@ -25,22 +25,22 @@ export default async function ProjectsPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-slate-800 mb-4 sm:mb-6 tracking-tighter leading-none">
-              {projectTitle}
+              {spaceTitle}
             </h1>
             <p className="text-slate-500 text-sm sm:text-base md:text-lg font-medium tracking-wide">
-              {category === "PG" ? "Manage the rooms and amenities of your PG." : category === "Flat" ? "Manage your available flats and units." : "Manage the projects shown on your website."}
+              {category === "PG" ? "Manage the rooms and amenities of your PG." : category === "Flat" ? "Manage your available flats and units." : "Manage the spaces shown on your website."}
             </p>
           </div>
           <div className="text-left sm:text-right pb-2 shrink-0">
             <p className="text-[11px] uppercase tracking-[0.3em] text-slate-400 font-bold">
-              {portfolio.projects?.length ?? 0} / 3 Used
+              {portfolio.spaces?.length ?? 0} / 3 Used
             </p>
           </div>
         </div>
       </header>
-      <ProjectsClient 
+      <SpacesClient 
         portfolioId={portfolio.id} 
-        projects={portfolio.projects ?? []} 
+        spaces={portfolio.spaces ?? []} 
         category={category}
       />
     </div>

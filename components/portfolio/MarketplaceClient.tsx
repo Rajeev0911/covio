@@ -106,16 +106,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
       // Database types: "Interior Design", "PG", "Flat"
       // UI selection: "All Spaces", "Interior Design", "PGs", "Luxury Flats"
       if (selectedCategory !== "All Spaces") {
-        if (selectedCategory === "Interior Design" && space.category !== "Interior Design") {
-          return false;
-        }
-        if (selectedCategory === "PGs" && space.category !== "PG") {
-          return false;
-        }
-        if (selectedCategory === "Luxury Flats" && space.category !== "Flat") {
-          return false;
-        }
-        if (selectedCategory === "Physical Spaces" && space.category !== "General") {
+        if (space.category !== selectedCategory) {
           return false;
         }
       }
@@ -166,7 +157,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             
             {/* Desktop Navigation Links */}
             <div className="hidden lg:flex items-center gap-6">
-              {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
+              {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
@@ -227,7 +218,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
           <div className="lg:hidden border-t border-slate-100 bg-[#FDFDFD] px-6 py-6 space-y-5 animate-in slide-in-from-top duration-300">
             <div className="flex flex-col gap-2">
               <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-2">Space Types</span>
-              {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
+              {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => {
@@ -342,7 +333,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
 
           {/* Category Tabs / Pills (Mobile-scrollable) */}
           <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-6 px-6 lg:mx-0 lg:px-0 scrollbar-none">
-            {["All Spaces", "Interior Design", "PGs", "Luxury Flats", "Physical Spaces"].map((cat) => (
+            {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
@@ -389,16 +380,8 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                       
                       {/* Floating Category Badge */}
                       <div className="absolute top-5 left-5">
-                        <span className={`px-3 py-1.5 rounded-full text-[8px] uppercase tracking-widest font-black backdrop-blur-md shadow-sm border ${
-                          isPG 
-                            ? "bg-amber-500/90 text-white border-amber-400/20"
-                            : isFlat
-                            ? "bg-indigo-600/90 text-white border-indigo-400/20"
-                            : isGeneral
-                            ? "bg-emerald-600/90 text-white border-emerald-400/20"
-                            : "bg-slate-900/90 text-white border-slate-700/20"
-                        }`}>
-                          {space.category === "PG" ? "PG / Hostels" : space.category === "Flat" ? "Flat / Apartments" : space.category === "General" ? "Physical Space" : "Interior Design"}
+                        <span className="px-3 py-1.5 rounded-full text-[8px] uppercase tracking-widest font-black backdrop-blur-md shadow-sm border bg-slate-900/90 text-white border-slate-700/20">
+                          {space.category}
                         </span>
                       </div>
 
@@ -438,7 +421,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
 
                         {/* Custom tags/highlights per category */}
                         <div className="text-[8px] uppercase tracking-widest font-extrabold px-2.5 py-1 rounded bg-slate-50 text-slate-400 group-hover:bg-[#A79277]/10 group-hover:text-[#A79277] transition-all">
-                          {isPG ? "Hostel Units" : isFlat ? "Luxury Units" : isGeneral ? "Physical Space" : "Design Studio"}
+                          {space.category}
                         </div>
                       </div>
                     </div>
@@ -553,7 +536,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                     <ul className="space-y-2.5 text-xs">
                       <li className="flex items-center gap-2">
                         <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                        <span>Interactive 3D-feel project portfolio displays</span>
+                        <span>Interactive 3D-feel space portfolio displays</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>

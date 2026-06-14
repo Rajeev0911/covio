@@ -35,8 +35,8 @@ export default async function DashboardPage() {
     return new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   }
 
-  const projectCount = portfolio?.projects?.length ?? 0;
-  const projectLimit = 3;
+  const spaceCount = portfolio?.spaces?.length ?? 0;
+  const spaceLimit = 3;
 
   return (
     <div className="max-w-5xl flex flex-col gap-12 pb-12 text-slate-900">
@@ -62,10 +62,10 @@ export default async function DashboardPage() {
             {[
               {
                 label: "Spaces",
-                value: `${projectCount}`,
-                sub: `of ${projectLimit} used`,
+                value: `${spaceCount}`,
+                sub: `of ${spaceLimit} used`,
                 icon: Folder,
-                href: "/dashboard/projects",
+                href: "/dashboard/spaces",
                 accent: "bg-indigo-50 text-indigo-600 border-indigo-100",
               },
               {

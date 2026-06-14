@@ -66,7 +66,7 @@ model Portfolio {
   userId     String    @unique
   studioName String
   slug       String    @unique
-  category   String    @default("Interior Design") // "Interior Design", "PG", "Luxury Flat"
+  category   String    @default("PGs & Coliving") // "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", etc.
   subCategory String?   // For PG: "Gents", "Ladies", "Co-living"
   featuredImage String?
   bio        String?
@@ -74,7 +74,7 @@ model Portfolio {
   linkedin   String?
   whatsapp   String?
   locationAddress String?
-  projects   Project[]
+  spaces     Space[]
   leads      Lead[]
   sections   Section[]
   faqs       Faq[]
@@ -162,7 +162,7 @@ model FooterLink {
   portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
 }
 
-model Project {
+model Space {
   id          String    @id @default(cuid())
   portfolioId String
   title       String

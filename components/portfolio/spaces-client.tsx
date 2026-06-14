@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { createProject, updateProject, deleteProject } from "@/actions/portfolio";
-import type { Project } from "@/types";
+import { createSpace, updateSpace, deleteSpace } from "@/actions/portfolio";
+import type { Space } from "@/types";
 import { 
   Plus, 
   Trash2, 
@@ -23,19 +23,19 @@ import {
 const GET_FIELDS = (category: string) => [
   { 
     name: "title", 
-    label: category === "PG" ? "Room Number / Name *" : category === "Flat" ? "Flat Name / Unit *" : "Title *", 
-    placeholder: category === "PG" ? "Room 101" : category === "Flat" ? "Luxury 3BHK Penthouse" : "Modern Apartment Redesign", 
+    label: "Title / Name *", 
+    placeholder: "e.g. Deluxe Room, 3BHK Unit, or Space Name", 
     required: true 
   },
   { name: "location", label: "Location", placeholder: "Mumbai, MH", icon: MapPin },
-  { name: "area", label: category === "PG" ? "Occupancy" : "Area", placeholder: category === "PG" ? "Double Sharing" : "2,400 sq. ft.", icon: Maximize },
-  { name: "year", label: category === "PG" ? "Available From" : category === "Flat" ? "Ready by" : "Completion Year", placeholder: "2025", icon: Calendar },
-  { name: "services", label: category === "PG" ? "Amenities" : category === "Flat" ? "Key Features" : "Services Rendered", placeholder: category === "PG" ? "WiFi, AC, Food" : "Pool, Gym, Parking", icon: Layers },
-  { name: "budgetRange", label: category === "PG" ? "Rent per Month" : category === "Flat" ? "Starting Price" : "Investment Range", placeholder: category === "PG" ? "₹15,000" : "₹1.5 Cr", icon: DollarSign },
+  { name: "area", label: "Area / Occupancy", placeholder: "e.g. 2,400 sq. ft. or Double Sharing", icon: Maximize },
+  { name: "year", label: "Available From / Year", placeholder: "2025", icon: Calendar },
+  { name: "services", label: "Amenities / Features", placeholder: "WiFi, AC, Gym, or Service Provided", icon: Layers },
+  { name: "budgetRange", label: "Rent / Price / Investment", placeholder: "e.g. ₹15,000 or ₹1.5 Cr", icon: DollarSign },
   { 
     name: "overview", 
-    label: category === "PG" ? "Room Description" : category === "Flat" ? "Flat Overview" : "Project Narrative", 
-    placeholder: "Brief description...", 
+    label: "Description", 
+    placeholder: "Brief description of the space...", 
     multiline: true 
   },
   { name: "goals", label: "Objectives", placeholder: "Key highlights...", multiline: true },
@@ -43,13 +43,13 @@ const GET_FIELDS = (category: string) => [
   { name: "concept", label: "Aesthetic Direction", placeholder: "Design notes...", multiline: true },
 ];
 
-function ProjectForm({
+function SpaceForm({
   initial,
   onSave,
   onCancel,
   category,
 }: {
-  initial?: Partial<Project>;
+  initial?: Partial<Space>;
   onSave: (data: Record<string, any>) => Promise<void>;
   onCancel: () => void;
   category: string;
@@ -371,39 +371,39 @@ function ProjectForm({
   );
 }
 
-export function ProjectsClient({ 
+export function SpacesClient({ 
   portfolioId, 
-  projects,
+  spaces,
   category = "Interior Design"
 }: { 
   portfolioId: string; 
-  projects: Project[];
+  spaces: Space[];
   category?: string;
 }) {
   const [showForm, setShowForm] = useState(false);
-  const [editing, setEditing] = useState<Project | null>(null);
+  const [editing, setEditing] = useState<Space | null>(null);
 
   async function handleCreate(data: Record<string, string>) {
-    await createProject(data as Parameters<typeof createProject>[0]);
+    await createSpace(data as Parameters<typeof createSpace>[0]);
     setShowForm(false);
   }
 
   async function handleUpdate(data: Record<string, string>) {
     if (!editing) return;
-    await updateProject(editing.id, data as Parameters<typeof updateProject>[1]);
+    await updateSpace(editing.id, data as Parameters<typeof updateSpace>[1]);
     setEditing(null);
   }
 
   async function handleDelete(id: string) {
     if (!confirm("Remove this entry?")) return;
-    await deleteProject(id);
+    await deleteSpace(id);
   }
 
-  const addLabel = category === "PG" ? "Add New Room" : category === "Flat" ? "Add New Unit" : "Add New Project";
+  const addLabel = category === "PG" ? "Add New Room" : category === "Flat" ? "Add New Unit" : "Add New Space";
 
   return (
     <div className="flex flex-col gap-10 max-w-4xl pb-12">
-      {!showForm && !editing && projects.length < 3 && (
+      {!showForm && !editing && spaces.length < 3 && (
         <button
           onClick={() => setShowForm(true)}
           className="flex flex-col items-center justify-center gap-3 bg-white rounded-3xl border-2 border-dashed border-neutral-200/70 p-16 shadow-sm hover:border-[#A79277] hover:bg-neutral-50/30 transition-all group"
@@ -418,75 +418,75 @@ export function ProjectsClient({
       )}
 
       {showForm && (
-        <ProjectForm 
+        <SpaceForm 
           onSave={handleCreate} 
           onCancel={() => setShowForm(false)} 
           category={category}
         />
       )}
 
-      {projects.map((project) =>
-        editing?.id === project.id ? (
-          <ProjectForm
-            key={project.id}
+      {spaces.map((space) =>
+        editing?.id === space.id ? (
+          <SpaceForm
+            key={space.id}
             initial={editing}
             onSave={handleUpdate}
             onCancel={() => setEditing(null)}
             category={category}
           />
         ) : (
-          <div key={project.id} className="bg-white rounded-3xl border border-neutral-200/40 p-8 sm:p-10 group transition-all shadow-sm hover:border-neutral-300/50">
+          <div key={space.id} className="bg-white rounded-3xl border border-neutral-200/40 p-8 sm:p-10 group transition-all shadow-sm hover:border-neutral-300/50">
             <div className="flex items-start justify-between gap-4 mb-8">
               <div>
                 <span className="text-[9px] uppercase tracking-widest text-neutral-400 mb-2.5 block font-black">Registered Entry</span>
-                <h3 className="font-display text-3xl font-extrabold text-neutral-900 mb-3 tracking-tight">{project.title}</h3>
+                <h3 className="font-display text-3xl font-extrabold text-neutral-900 mb-3 tracking-tight">{space.title}</h3>
                 
                 <div className="flex flex-wrap gap-2">
-                  {project.location && (
-                    <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">{project.location}</span>
+                  {space.location && (
+                    <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">{space.location}</span>
                   )}
-                  {project.area && (
+                  {space.area && (
                     <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">
-                      {category === "PG" ? "Occupancy: " : "Area: "}{project.area}
+                      {space.area}
                     </span>
                   )}
-                  {project.year && (
+                  {space.year && (
                     <span className="text-[9px] uppercase tracking-widest text-neutral-500 font-bold bg-neutral-100/70 border border-neutral-200/35 px-2.5 py-1 rounded-md">
-                      {category === "PG" ? "Available: " : category === "Flat" ? "Possession: " : "Year: "}{project.year}
+                      {space.year}
                     </span>
                   )}
                 </div>
               </div>
               <div className="flex gap-4 shrink-0 mt-2">
-                <button onClick={() => setEditing(project)} className="text-[10px] uppercase tracking-widest text-neutral-800 font-black hover:text-[#A79277] transition-all flex items-center gap-1">
+                <button onClick={() => setEditing(space)} className="text-[10px] uppercase tracking-widest text-neutral-800 font-black hover:text-[#A79277] transition-all flex items-center gap-1">
                   <Edit className="w-3.5 h-3.5" /> Edit
                 </button>
-                <button onClick={() => handleDelete(project.id)} className="text-[10px] uppercase tracking-widest text-rose-500 font-black hover:text-rose-700 transition-all flex items-center gap-1">
+                <button onClick={() => handleDelete(space.id)} className="text-[10px] uppercase tracking-widest text-rose-500 font-black hover:text-rose-700 transition-all flex items-center gap-1">
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
               </div>
             </div>
             
-            {(project.beforeImage || project.afterImage) && (
+            {(space.beforeImage || space.afterImage) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                {project.beforeImage && (
+                {space.beforeImage && (
                   <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
-                    <img src={project.beforeImage} alt="Before" className="w-full h-full object-cover" />
+                    <img src={space.beforeImage} alt="Before" className="w-full h-full object-cover" />
                     <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-800 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md border border-neutral-200/30 shadow-xs">Before</span>
                   </div>
                 )}
-                {project.afterImage && (
+                {space.afterImage && (
                   <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
-                    <img src={project.afterImage} alt="After" className="w-full h-full object-cover" />
+                    <img src={space.afterImage} alt="After" className="w-full h-full object-cover" />
                     <span className="absolute top-3 left-3 bg-[#A79277] text-neutral-950 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md shadow-xs">After</span>
                   </div>
                 )}
               </div>
             )}
             
-            {project.overview && (
+            {space.overview && (
               <div className="max-w-3xl border-l-2 border-[#A79277]/40 pl-6 mt-4">
-                <p className="text-sm text-neutral-500 leading-relaxed font-semibold italic">{project.overview}</p>
+                <p className="text-sm text-neutral-500 leading-relaxed font-semibold italic">{space.overview}</p>
               </div>
             )}
           </div>

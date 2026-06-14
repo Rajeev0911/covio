@@ -15,7 +15,7 @@ export default async function PortfolioPage({
   const portfolio = await prisma.portfolio.findUnique({
     where: { slug },
     include: {
-      projects: { orderBy: { createdAt: "desc" } },
+      spaces: { orderBy: { createdAt: "desc" } },
       sections: { orderBy: { order: "asc" } },
       testimonials: { orderBy: { order: "asc" } },
       faqs: { orderBy: { order: "asc" } },
@@ -29,15 +29,6 @@ export default async function PortfolioPage({
   // Explicitly cast to ensure type compatibility with the generic themes
   const themeData = portfolio as any;
 
-  switch (portfolio.category) {
-    case "PG":
-      return <PGTheme portfolio={themeData} />;
-    case "Flat":
-      return <FlatTheme portfolio={themeData} />;
-    case "General":
-      return <GeneralTheme portfolio={themeData} />;
-    case "Interior Design":
-    default:
-      return <InteriorDesignTheme portfolio={themeData} />;
-  }
+  // Use GeneralTheme for all categories as requested
+  return <GeneralTheme portfolio={themeData} />;
 }

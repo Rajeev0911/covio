@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
 import { FaqAccordion } from "@/components/portfolio/faq-accordion";
-import type { Portfolio, Project, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
+import type { Portfolio, Space, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
 
 interface ThemeProps {
   portfolio: Portfolio & {
-    projects: Project[];
+    spaces: Space[];
     sections: Section[];
     testimonials: Testimonial[];
     faqs: any[];
@@ -260,8 +260,8 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
         </section>
       )}
 
-      {/* ── Projects / Works Showcase ── */}
-      {portfolio.projects.length > 0 && (
+      {/* ── Spaces / Works Showcase ── */}
+      {portfolio.spaces.length > 0 && (
         <section className="bg-[#1C1C1C] text-[#F9F8F6] py-20 md:py-40 px-4 sm:px-6 md:px-16">
           <div className="max-w-[1600px] mx-auto">
             {/* Section header */}
@@ -269,62 +269,62 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
               <div>
                 <span className="text-[10px] uppercase tracking-[0.7em] text-[#A79277] mb-4 block font-bold">Selected Works</span>
                 <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-bold tracking-tighter leading-[0.85]">
-                  Projects<span className="text-white/10">.</span>
+                  Spaces<span className="text-white/10">.</span>
                 </h2>
               </div>
               <p className="hidden md:block max-w-xs text-sm text-stone-400 leading-relaxed tracking-wide">
-                Every project is a dialogue between space and soul — refined through materials, light, and intention.
+                Every space is a dialogue between space and soul — refined through materials, light, and intention.
               </p>
             </div>
 
-            {/* Projects list */}
+            {/* Spaces list */}
             <div className="flex flex-col">
-              {portfolio.projects.map((project: Project, idx: number) => (
-                <div key={project.id} className="group border-b border-white/10 py-12 md:py-20 first:pt-0">
+              {portfolio.spaces.map((space: Space, idx: number) => (
+                <div key={space.id} className="group border-b border-white/10 py-12 md:py-20 first:pt-0">
                   {/* Index + title */}
                   <div className="flex items-baseline gap-4 md:gap-6 mb-8 md:mb-16 flex-wrap">
                     <span className="font-display text-[#A79277] text-sm font-bold tracking-widest flex-shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-                      {project.title}
+                      {space.title}
                     </h3>
                     <div className="hidden md:block flex-1 h-[1px] bg-white/10 ml-4" />
-                    {project.year && (
+                    {space.year && (
                       <span className="hidden md:block text-[10px] uppercase tracking-widest text-stone-500 font-bold">
-                        {project.year}
+                        {space.year}
                       </span>
                     )}
                   </div>
 
                   {/* Before / After image pair */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5 mb-8 md:mb-12 overflow-hidden">
-                    {project.beforeImage && (
+                    {space.beforeImage && (
                       <div className="relative overflow-hidden">
                         <div className="absolute top-3 left-3 md:top-4 md:left-4 z-10 bg-black/60 backdrop-blur-sm px-3 py-1.5 text-[8px] uppercase tracking-[0.5em] font-bold text-stone-300">
                           Before
                         </div>
                         <img
-                          src={project.beforeImage}
-                          alt={`${project.title} — before`}
+                          src={space.beforeImage}
+                          alt={`${space.title} — before`}
                           className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover opacity-75 group-hover:opacity-90 transition-opacity duration-700"
                         />
                       </div>
                     )}
-                    {project.afterImage && (
+                    {space.afterImage && (
                       <div className="relative overflow-hidden">
                         <div className="absolute top-3 left-3 md:top-4 md:left-4 z-10 bg-[#A79277]/90 backdrop-blur-sm px-3 py-1.5 text-[8px] uppercase tracking-[0.5em] font-bold text-white">
                           After
                         </div>
                         <img
-                          src={project.afterImage}
-                          alt={`${project.title} — after`}
+                          src={space.afterImage}
+                          alt={`${space.title} — after`}
                           className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover group-hover:scale-[1.02] scale-100 transition-transform duration-1000"
                         />
                       </div>
                     )}
                     {/* Single image if only one is set */}
-                    {!project.beforeImage && !project.afterImage && project.afterImage === null && (
+                    {!space.beforeImage && !space.afterImage && space.afterImage === null && (
                       <div className="col-span-full aspect-[16/7] bg-white/5 flex items-center justify-center text-stone-600 italic">
                         No images added yet
                       </div>
@@ -334,10 +334,10 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                   {/* Specs grid */}
                   <div className="flex flex-wrap gap-x-8 md:gap-x-16 gap-y-5 md:gap-y-6 border-t border-white/10 pt-8 md:pt-10">
                     {[
-                      { label: "Location", val: project.location },
-                      { label: "Area", val: project.area },
-                      { label: "Services", val: project.services },
-                      { label: "Budget", val: project.budgetRange },
+                      { label: "Location", val: space.location },
+                      { label: "Area", val: space.area },
+                      { label: "Services", val: space.services },
+                      { label: "Budget", val: space.budgetRange },
                     ]
                       .filter((s) => s.val)
                       .map((spec) => (
@@ -347,17 +347,17 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                         </div>
                       ))}
 
-                    {project.customFields && Object.entries(project.customFields as Record<string, string>).map(([label, val]) => (
+                    {space.customFields && Object.entries(space.customFields as Record<string, string>).map(([label, val]) => (
                       <div key={label}>
                         <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-2">{label}</p>
                         <p className="text-xs font-medium tracking-widest uppercase text-stone-300">{val}</p>
                       </div>
                     ))}
 
-                    {project.overview && (
+                    {space.overview && (
                       <div className="w-full mt-4 md:mt-6">
                         <p className="font-display text-lg md:text-xl italic text-stone-400 border-l border-[#A79277]/40 pl-6 md:pl-8 max-w-2xl leading-snug">
-                          &ldquo;{project.overview}&rdquo;
+                          &ldquo;{space.overview}&rdquo;
                         </p>
                       </div>
                     )}
@@ -476,7 +476,7 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
       <section id="contact" className="bg-[#1C1C1C] text-[#F9F8F6] py-20 md:py-40 px-4 sm:px-6 md:px-16">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-start">
           <div>
-            <span className="text-[9px] uppercase tracking-[0.7em] text-[#A79277] mb-6 md:mb-8 block font-bold">New Projects</span>
+            <span className="text-[9px] uppercase tracking-[0.7em] text-[#A79277] mb-6 md:mb-8 block font-bold">New Spaces</span>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter leading-[0.85] mb-6 md:mb-8">
               Let&apos;s Begin<br />
               Together<span className="text-[#A79277]">.</span>

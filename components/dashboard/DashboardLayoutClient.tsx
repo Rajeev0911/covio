@@ -38,9 +38,12 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
   ];
 
   const managementLinks = [
-    { href: "/dashboard/projects", label: "Space", icon: Folder },
-    { href: "/dashboard/property", label: "Operations", icon: Home },
+    { href: "/dashboard/spaces", label: "Space", icon: Folder },
     { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  ];
+
+  const pluginLinks = [
+    { href: "/dashboard/property", label: "Operations", icon: Home },
   ];
 
   // Prevent background scroll when sidebar drawer is open
@@ -99,6 +102,27 @@ export function DashboardLayoutClient({ email, children }: DashboardLayoutClient
         <div className="my-4 border-t border-slate-100 mx-4" />
         <p className="px-4 text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-bold">Management</p>
         {managementLinks.map((link) => {
+          const isActive = pathname === link.href;
+          const Icon = link.icon;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`flex items-center gap-3.5 py-3 px-4 rounded-xl transition-all duration-200 text-sm font-bold ${
+                isActive
+                  ? "text-indigo-600 bg-indigo-50 shadow-sm border border-indigo-100"
+                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+            >
+              <Icon className={`w-5 h-5 transition-colors ${isActive ? "text-indigo-600" : "text-slate-400 group-hover:text-slate-600"}`} />
+              {link.label}
+            </Link>
+          );
+        })}
+
+        <div className="my-4 border-t border-slate-100 mx-4" />
+        <p className="px-4 text-[10px] uppercase tracking-widest text-slate-400 mb-2 font-bold">Plugins</p>
+        {pluginLinks.map((link) => {
           const isActive = pathname === link.href;
           const Icon = link.icon;
           return (

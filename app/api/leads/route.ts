@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       subject: `New Inquiry for ${portfolio.studioName} from ${name}`,
       html: `
         <div style="font-family: sans-serif; color: #333;">
-          <h2>New Project Inquiry</h2>
+          <h2>New Space Inquiry</h2>
           <p>You have received a new lead through your Studyo portfolio.</p>
           <hr />
           <p><strong>From:</strong> ${name} (${email})</p>

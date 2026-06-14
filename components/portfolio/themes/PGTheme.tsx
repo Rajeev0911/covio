@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
 import { FaqAccordion } from "@/components/portfolio/faq-accordion";
-import type { Portfolio, Project, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
+import type { Portfolio, Space, Section, Testimonial, FooterLink, ProcessStep } from "@/types";
 
 interface ThemeProps {
   portfolio: Portfolio & {
-    projects: Project[];
+    spaces: Space[];
     sections: Section[];
     testimonials: Testimonial[];
     faqs: any[];
@@ -361,20 +361,20 @@ export function PGTheme({ portfolio }: ThemeProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {portfolio.projects.length > 0 ? (
-              portfolio.projects.map((project: Project) => {
-                const customFieldsMap = (project.customFields || {}) as Record<string, string>;
+            {portfolio.spaces.length > 0 ? (
+              portfolio.spaces.map((space: Space) => {
+                const customFieldsMap = (space.customFields || {}) as Record<string, string>;
                 const genderVal = Object.entries(customFieldsMap).find(([k]) => k.toLowerCase() === "gender")?.[1];
-                const sharingVal = Object.entries(customFieldsMap).find(([k]) => k.toLowerCase() === "sharing")?.[1] || project.area || "Sharing Room";
+                const sharingVal = Object.entries(customFieldsMap).find(([k]) => k.toLowerCase() === "sharing")?.[1] || space.area || "Sharing Room";
 
                 return (
-                  <div key={project.id} className="group bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-stone-100 shadow-sm hover:shadow-2xl hover:shadow-orange-100/30 hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between">
+                  <div key={space.id} className="group bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-stone-100 shadow-sm hover:shadow-2xl hover:shadow-orange-100/30 hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between">
                     <div>
                       <div className="aspect-[4/3] bg-stone-100 relative overflow-hidden">
                         <img
-                          src={project.afterImage || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000"}
+                          src={space.afterImage || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000"}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                          alt={project.title}
+                          alt={space.title}
                         />
                         <div className="absolute top-4 left-4 flex flex-col gap-2">
                           <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-wider font-extrabold text-[#FF6A39] shadow-sm">
@@ -398,21 +398,21 @@ export function PGTheme({ portfolio }: ThemeProps) {
 
                       <div className="p-5 md:p-8">
                         <h3 className="font-extrabold text-xl md:text-2xl tracking-tight text-stone-900 group-hover:text-[#FF6A39] transition-colors leading-snug mb-3">
-                          {project.title}
+                          {space.title}
                         </h3>
 
-                        {project.location && (
+                        {space.location && (
                           <div className="flex items-center gap-2 text-stone-400 mb-4">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                               <circle cx="12" cy="10" r="3" />
                             </svg>
-                            <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold">{project.location}</span>
+                            <span className="text-[10px] uppercase tracking-[0.2em] font-extrabold">{space.location}</span>
                           </div>
                         )}
 
-                        {project.overview && (
-                          <p className="text-stone-500 text-sm leading-relaxed mb-5 line-clamp-2">{project.overview}</p>
+                        {space.overview && (
+                          <p className="text-stone-500 text-sm leading-relaxed mb-5 line-clamp-2">{space.overview}</p>
                         )}
 
                         {Object.entries(customFieldsMap).length > 0 && (
@@ -431,7 +431,7 @@ export function PGTheme({ portfolio }: ThemeProps) {
                       <div className="flex items-baseline gap-2 mb-4 bg-orange-50/40 p-4 rounded-2xl border border-orange-100/30 justify-between">
                         <div>
                           <p className="text-[8px] uppercase tracking-widest font-bold text-stone-400">Rate</p>
-                          <p className="text-2xl md:text-3xl font-black text-[#FF6A39]">{project.budgetRange || "Contract Pricing"}</p>
+                          <p className="text-2xl md:text-3xl font-black text-[#FF6A39]">{space.budgetRange || "Contract Pricing"}</p>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -440,7 +440,7 @@ export function PGTheme({ portfolio }: ThemeProps) {
                         </a>
                         {portfolio.whatsapp && (
                           <a
-                            href={getWhatsAppLink(project.title)}
+                            href={getWhatsAppLink(space.title)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="py-3 border border-emerald-500 text-emerald-600 hover:bg-emerald-50 rounded-xl font-bold uppercase tracking-widest text-[9px] text-center flex items-center justify-center gap-1.5 transition-colors"
