@@ -153,7 +153,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         <div className="flex items-center justify-between px-6 md:px-12 py-5 max-w-[1600px] mx-auto">
           <div className="flex items-center gap-12">
             <Link href="/" className="font-display text-2xl font-bold tracking-tighter uppercase italic text-slate-800 hover:opacity-90 transition-opacity">
-              MintSpace<span className="text-[#A79277]">.</span>space
+              MintSpace
             </Link>
             
             {/* Desktop Navigation Links */}
@@ -407,7 +407,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="text-center md:text-left space-y-2">
             <span className="font-display text-3xl font-bold tracking-tighter text-slate-200 block uppercase italic">
-              MintSpace<span className="text-[#A79277]">.</span>space
+              MintSpace
             </span>
             <p className="text-[9px] uppercase tracking-[0.4em] font-extrabold text-slate-500">
               The Premium Marketplace for Extraordinary Spaces
