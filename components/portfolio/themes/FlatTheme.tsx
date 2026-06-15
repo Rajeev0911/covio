@@ -121,12 +121,7 @@ function getSectionIcon(title: string) {
 }
 
 export function FlatTheme({ portfolio }: ThemeProps) {
-  const [toggleStates, setToggleStates] = useState<Record<string, "before" | "after">>({});
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const toggleImage = (spaceId: string, state: "before" | "after") => {
-    setToggleStates((prev) => ({ ...prev, [spaceId]: state }));
-  };
 
   const getWhatsAppLink = (flatTitle?: string) => {
     const phone = portfolio.whatsapp ? portfolio.whatsapp.replace(/\D/g, "") : "";
@@ -325,10 +320,6 @@ export function FlatTheme({ portfolio }: ThemeProps) {
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 md:gap-12">
             {portfolio.spaces.length > 0 ? (
               portfolio.spaces.map((space: Space) => {
-                const activeState = toggleStates[space.id] || "after";
-                const showToggle = !!(space.beforeImage && space.afterImage);
-                const currentImg = (showToggle && activeState === "before") ? space.beforeImage : space.afterImage;
-
                 const customFieldsMap = (space.customFields || {}) as Record<string, string>;
                 const findValueByKeys = (keys: string[]) => {
                   const entry = Object.entries(customFieldsMap).find(([k]) => keys.includes(k.toLowerCase()));
