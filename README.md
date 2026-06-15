@@ -1,6 +1,6 @@
-# Studyo
+# MintSpace
 
-Studyo is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage space details, and collect leads through a clean, professional interface.
+MintSpace is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage space details, and collect leads through a clean, professional interface.
 
 ## 🚀 Tech Stack
 
@@ -34,7 +34,7 @@ Studyo is a modern, minimalist portfolio platform designed specifically for inte
 1. **Clone the repository**:
    ```bash
    git clone <your-repo-url>
-   cd studyo
+   cd MintSpace
    ```
 
 2. **Install dependencies**:

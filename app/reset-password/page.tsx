@@ -48,7 +48,7 @@ function ResetPasswordForm() {
   return (
     <div className="w-full max-w-sm">
       <Link href="/" className="font-display text-4xl font-bold tracking-tighter block text-center mb-16 text-[#1a1817] italic">
-        Studyo
+        MintSpace
       </Link>
 
       <div className="bg-white rounded-none border border-stone-100 shadow-soft p-10">

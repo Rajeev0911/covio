@@ -15,7 +15,7 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
   // Construct URL on the client side with /space/ route
   const shareUrl = typeof window !== "undefined"
     ? `${window.location.origin}/space/${slug}`
-    : `https://studyo.space/space/${slug}`;
+    : `https://MintSpace/space/${slug}`;
 
   const handleCopy = async () => {
     try {
@@ -37,7 +37,7 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
       ),
       color: "bg-emerald-500 hover:bg-emerald-600 text-white",
       href: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        `Check out ${studioName} on Studyo.space: ${shareUrl}`
+        `Check out ${studioName} on MintSpace: ${shareUrl}`
       )}`,
       target: "_blank",
     },
@@ -52,7 +52,7 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
       href: `mailto:?subject=${encodeURIComponent(
         `${studioName} Space Portfolio`
       )}&body=${encodeURIComponent(
-        `Hi,\n\nHave a look at ${studioName} on Studyo.space here:\n${shareUrl}\n\nBest regards.`
+        `Hi,\n\nHave a look at ${studioName} on MintSpace here:\n${shareUrl}\n\nBest regards.`
       )}`,
       target: "_self",
     },
@@ -65,7 +65,7 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
       ),
       color: "bg-slate-900 hover:bg-black text-white",
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-        `Check out ${studioName} on Studyo.space: ${shareUrl}`
+        `Check out ${studioName} on MintSpace: ${shareUrl}`
       )}`,
       target: "_blank",
     },

@@ -153,7 +153,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         <div className="flex items-center justify-between px-6 md:px-12 py-5 max-w-[1600px] mx-auto">
           <div className="flex items-center gap-12">
             <Link href="/" className="font-display text-2xl font-bold tracking-tighter uppercase italic text-slate-800 hover:opacity-90 transition-opacity">
-              Studyo<span className="text-[#A79277]">.</span>space
+              MintSpace<span className="text-[#A79277]">.</span>space
             </Link>
             
             {/* Desktop Navigation Links */}
@@ -407,7 +407,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="text-center md:text-left space-y-2">
             <span className="font-display text-3xl font-bold tracking-tighter text-slate-200 block uppercase italic">
-              Studyo<span className="text-[#A79277]">.</span>space
+              MintSpace<span className="text-[#A79277]">.</span>space
             </span>
             <p className="text-[9px] uppercase tracking-[0.4em] font-extrabold text-slate-500">
               The Premium Marketplace for Extraordinary Spaces
@@ -436,7 +436,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
           </div>
 
           <p className="text-[9px] uppercase tracking-widest opacity-40 font-bold">
-            © {new Date().getFullYear()} Studyo International. All rights reserved.
+            © {new Date().getFullYear()} MintSpace International. All rights reserved.
           </p>
         </div>
       </footer>
@@ -476,11 +476,11 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               {modalType === "property" && (
                 <div className="space-y-6">
                   <p>
-                    Are you a PG owner, flat manager, or luxury interior designer looking to list your space on Studyo.space?
+                    Are you a PG owner, flat manager, or luxury interior designer looking to list your space on MintSpace?
                   </p>
                   
                   <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5 space-y-4">
-                    <h4 className="font-bold text-xs uppercase tracking-widest text-[#A79277]">Why list with Studyo?</h4>
+                    <h4 className="font-bold text-xs uppercase tracking-widest text-[#A79277]">Why list with MintSpace?</h4>
                     <ul className="space-y-2.5 text-xs">
                       <li className="flex items-center gap-2">
                         <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
@@ -527,7 +527,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                   </p>
                   <h4 className="font-bold text-slate-700">3. Data Sharing & Security</h4>
                   <p>
-                    Studyo.space never sells your information. Lead submissions are routed strictly to the designated space manager of the respective listing.
+                    MintSpace never sells your information. Lead submissions are routed strictly to the designated space manager of the respective listing.
                   </p>
                   <div className="pt-4 border-t border-slate-100 flex justify-end">
                     <button
@@ -544,7 +544,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                 <div className="space-y-4 text-xs">
                   <h4 className="font-bold text-slate-700">1. Acceptance of Terms</h4>
                   <p>
-                    By accessing or using the Studyo.space marketplace, you agree to comply with and be bound by these terms.
+                    By accessing or using the MintSpace marketplace, you agree to comply with and be bound by these terms.
                   </p>
                   <h4 className="font-bold text-slate-700">2. Listings & Profiles</h4>
                   <p>
@@ -552,7 +552,7 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
                   </p>
                   <h4 className="font-bold text-slate-700">3. Limitation of Liability</h4>
                   <p>
-                    Studyo.space provides lead forms as a connection tool and is not liable for transactions, agreements, rentals, or designs finalized between renters and listings.
+                    MintSpace provides lead forms as a connection tool and is not liable for transactions, agreements, rentals, or designs finalized between renters and listings.
                   </p>
                   <div className="pt-4 border-t border-slate-100 flex justify-end">
                     <button

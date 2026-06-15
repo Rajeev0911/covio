@@ -75,7 +75,7 @@ export default function SignupPage() {
     <div className="min-h-screen bg-[#faf9f6] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <Link href="/" className="font-display text-4xl font-bold tracking-tighter block text-center mb-16 text-[#1a1817] italic">
-          Studyo
+          MintSpace
         </Link>
 
         <div className="bg-white rounded-none border border-stone-100 shadow-soft p-10">
@@ -210,7 +210,7 @@ export default function SignupPage() {
             )}
           </form>
         </div>
-        <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">Studyo Access</p>
+        <p className="text-[10px] text-center text-stone-400 uppercase tracking-[0.3em] mt-12 font-light">MintSpace Access</p>
       </div>
     </div>
   );

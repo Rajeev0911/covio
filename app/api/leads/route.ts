@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Find portfolio AND the user who owns it
-    const portfolio = await prisma.portfolio.findUnique({ 
+    const portfolio = await prisma.portfolio.findUnique({
       where: { id: portfolioId },
       include: { user: true }
     });
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       html: `
         <div style="font-family: sans-serif; color: #333;">
           <h2>New Space Inquiry</h2>
-          <p>You have received a new lead through your Studyo portfolio.</p>
+          <p>You have received a new lead through your MintSpace portfolio.</p>
           <hr />
           <p><strong>From:</strong> ${name} (${email})</p>
           <p><strong>Budget:</strong> ${budget || "Not specified"}</p>
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
           <p><strong>Message:</strong></p>
           <p style="background: #f9f9f9; padding: 15px; border-radius: 5px;">${message || "No message provided"}</p>
           <hr />
-          <p style="font-size: 12px; color: #999;">This inquiry was sent via Studyo.</p>
+          <p style="font-size: 12px; color: #999;">This inquiry was sent via MintSpace.</p>
         </div>
       `,
     });

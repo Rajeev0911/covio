@@ -282,7 +282,7 @@ export default async function DashboardPage() {
             </div>
           )}
 
-          {/* 5. LIVE ON STUDYO.SPACE Section */}
+          {/* 5. LIVE ON MintSpace Section */}
           <div className="relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-10 shadow-sm">
             <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -mr-32 -mt-32" />
 
@@ -290,13 +290,13 @@ export default async function DashboardPage() {
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Live on Studyo.space</span>
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Live on MintSpace</span>
                 </div>
                 <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
                   {portfolio.studioName}
                 </h2>
                 <p className="text-indigo-600 font-bold hover:underline text-sm inline-flex items-center gap-2">
-                  studyo.space/space/{portfolio.slug}
+                  MintSpace/space/{portfolio.slug}
                   <ExternalLink className="w-4 h-4" />
                 </p>
               </div>

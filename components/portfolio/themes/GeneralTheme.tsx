@@ -321,7 +321,7 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
               ))}
             </div>
           </div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#86868B]">© {new Date().getFullYear()} Studyo Space Registry</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#86868B]">© {new Date().getFullYear()} MintSpace Space Registry</p>
         </div>
       </footer>
     </div>

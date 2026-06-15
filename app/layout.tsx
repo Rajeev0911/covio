@@ -3,18 +3,18 @@ import "./globals.css";
 import { ServiceWorkerRegistration } from "@/components/ui/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
-  title: "Studyo.space — Premium Spaces Marketplace",
+  title: "MintSpace — Premium Spaces Marketplace",
   description: "A curated marketplace for luxury flats, PGs, and world-class interior designers.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Studyo.space",
+    title: "MintSpace",
   },
   formatDetection: { telephone: false },
   openGraph: {
     type: "website",
-    title: "Studyo.space",
+    title: "MintSpace",
     description: "Find and explore extraordinary spaces.",
   },
 };
@@ -38,7 +38,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Studyo.space" />
+        <meta name="apple-mobile-web-app-title" content="MintSpace" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body suppressHydrationWarning>

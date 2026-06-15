@@ -16,8 +16,8 @@ export async function POST(request: Request) {
     });
 
     if (!user) {
-      return NextResponse.json({ 
-        error: "No account found with this email address." 
+      return NextResponse.json({
+        error: "No account found with this email address."
       }, { status: 404 });
     }
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: SENDER_EMAIL,
       to: email,
-      subject: "Reset your Studyo password",
+      subject: "Reset your MintSpace password",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
           <h2 style="color: #1a1817; text-align: center;">Password Reset</h2>

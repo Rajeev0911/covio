@@ -65,9 +65,9 @@ export function DashboardLayoutClient({ email, slug, children }: DashboardLayout
       {/* Brand Logo */}
       <div className="py-10 px-8">
         <Link href="/" className="text-2xl font-black tracking-tight block text-slate-900 hover:opacity-80 transition-opacity">
-          Studyo<span className="text-indigo-600">.</span>space
+          MintSpace
         </Link>
-        <p className="text-[10px] uppercase tracking-widest text-slate-400 mt-2 font-bold">Creator Hub</p>
+        {/* <p className="text-[10px] uppercase tracking-widest text-slate-400 mt-2 font-bold">Creator Hub</p> */}
         
         {/* Marketplace / Home Link */}
         <Link
@@ -160,7 +160,7 @@ export function DashboardLayoutClient({ email, slug, children }: DashboardLayout
       {/* ── Mobile/Tablet Header Top Bar ── */}
       <header className="lg:hidden flex items-center justify-between bg-white border-b border-slate-200 px-6 py-4 z-30 shrink-0">
         <Link href="/" className="text-xl font-black tracking-tight text-slate-900">
-          Studyo<span className="text-indigo-600">.</span>space
+          MintSpace
         </Link>
         <div className="flex items-center gap-4">
           {slug && (

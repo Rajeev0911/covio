@@ -16,8 +16,8 @@ export async function POST(request: Request) {
     });
 
     if (user) {
-      return NextResponse.json({ 
-        error: "An account already exists with this email. Please sign in instead." 
+      return NextResponse.json({
+        error: "An account already exists with this email. Please sign in instead."
       }, { status: 400 });
     }
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: SENDER_EMAIL,
       to: email,
-      subject: "Verify your email for Studyo",
+      subject: "Verify your email for MintSpace",
       html: `<p>Your verification code is: <strong>${otp}</strong></p><p>This code expires in 10 minutes.</p>`,
     });
 
