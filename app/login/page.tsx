@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -75,13 +76,13 @@ export default function LoginPage() {
             
             {error && <p className="text-[10px] uppercase tracking-widest text-red-500 mb-2">{error}</p>}
             
-            <button
+            <Button
               type="submit"
-              disabled={loading}
-              className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 mt-4 shadow-lg shadow-stone-100"
+              isLoading={loading}
+              className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury mt-4 shadow-lg shadow-stone-100"
             >
-              {loading ? "Processing..." : "Sign In"}
-            </button>
+              Sign In
+            </Button>
 
             <div className="text-center mt-4">
               <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">

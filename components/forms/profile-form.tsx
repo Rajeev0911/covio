@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { upsertPortfolio } from "@/actions/portfolio";
 import type { Portfolio } from "@/types";
+import { Button } from "@/components/ui/button";
 import { 
   Upload, 
   Trash2, 
@@ -231,13 +232,13 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
         </div>
       )}
 
-      <button
+      <Button
         type="submit"
-        disabled={saving}
-        className="self-start bg-neutral-950 text-white text-[10px] uppercase tracking-widest px-10 py-4 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all disabled:opacity-50 font-black shadow-md"
+        isLoading={saving}
+        className="self-start px-10 py-4 shadow-md font-black text-[10px] uppercase tracking-widest"
       >
-        {saving ? "Saving..." : saved ? "Saved Successfully ✓" : "Save Changes"}
-      </button>
+        {saved ? "Saved Successfully ✓" : "Save Changes"}
+      </Button>
     </form>
   );
 }

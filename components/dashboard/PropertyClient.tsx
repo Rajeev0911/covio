@@ -5,6 +5,7 @@ import {
   createRoom, updateRoom, deleteRoom,
   createTenant, updateTenant, deleteTenant,
 } from "@/actions/rooms";
+import { Button } from "@/components/ui/button";
 import { 
   Bed, 
   Plus, 
@@ -127,12 +128,12 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
           <h1 className="font-display text-4xl sm:text-5xl font-black text-neutral-900 tracking-tight">Rooms & Beds</h1>
           <p className="text-xs text-neutral-400 mt-1.5 font-medium">Manage occupancy rates, rooms, and active tenants.</p>
         </div>
-        <button
+        <Button
           onClick={() => setShowAddRoom(v => !v)}
-          className="inline-flex items-center gap-2 bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black px-6 py-3.5 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all shadow-md"
+          className="text-[10px] uppercase tracking-widest font-black px-6 py-3.5 shadow-md"
         >
-          <Plus className="w-4 h-4" /> Add Room
-        </button>
+          <Plus className="w-4 h-4 mr-2" /> Add Room
+        </Button>
       </div>
 
       {/* Summary Bar */}
@@ -190,13 +191,13 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
             </div>
           </div>
           <div className="flex gap-3 pt-2">
-            <button
+            <Button
               onClick={handleAddRoom}
-              disabled={savingRoom}
-              className="bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black px-8 py-3.5 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all disabled:opacity-50"
+              isLoading={savingRoom}
+              className="text-[10px] uppercase tracking-widest font-black px-8 py-3.5"
             >
-              {savingRoom ? "Saving…" : "Save Room"}
-            </button>
+              Save Room
+            </Button>
             <button onClick={() => setShowAddRoom(false)} className="text-[10px] uppercase tracking-widest font-black text-neutral-400 hover:text-neutral-800 px-4 transition-colors">
               Cancel
             </button>

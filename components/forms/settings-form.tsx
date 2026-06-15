@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { checkSlugAvailability, updateUserSettings } from "@/actions/portfolio";
 import { useRouter } from "next/navigation";
 import { Loader2, Check, AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface SettingsFormProps {
   initialName: string;
@@ -130,13 +131,14 @@ export function SettingsForm({ initialName, initialSlug }: SettingsFormProps) {
         </div>
       </div>
 
-      <button
+      <Button
         type="submit"
-        disabled={saving || !isAvailable || isChecking || (name === initialName && slug === initialSlug)}
-        className="bg-neutral-950 text-white text-[10px] uppercase tracking-widest px-10 py-4 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all disabled:opacity-50 disabled:cursor-not-allowed font-black self-start shadow-md"
+        isLoading={saving}
+        disabled={!isAvailable || isChecking || (name === initialName && slug === initialSlug)}
+        className="px-10 py-4 font-black self-start shadow-md text-[10px] uppercase tracking-widest"
       >
-        {saving ? "Saving..." : saved ? "Changes Saved ✓" : "Save Settings"}
-      </button>
+        {saved ? "Changes Saved ✓" : "Save Settings"}
+      </Button>
     </form>
   );
 }
