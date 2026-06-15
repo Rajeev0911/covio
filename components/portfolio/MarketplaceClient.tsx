@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { PWAInstallButton } from "@/components/ui/PWAInstallButton";
+import { Button } from "@/components/ui/button";
 
 interface PortfolioItem {
   id: string;
@@ -157,19 +158,6 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             
             {/* Desktop Navigation Links */}
             <div className="hidden lg:flex items-center gap-6">
-              {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`text-[10px] uppercase tracking-[0.25em] font-bold py-2 px-3 transition-all rounded-lg ${
-                    selectedCategory === cat
-                      ? "text-slate-900 bg-slate-50"
-                      : "text-slate-400 hover:text-slate-700 hover:bg-slate-50/50"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -184,11 +172,10 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               Sign in
             </Link>
             <PWAInstallButton />
-            <Link
-              href="/login"
-              className="bg-slate-900 text-white text-[10px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 rounded-xl hover:bg-[#A79277] active:scale-95 transition-all shadow-sm shadow-slate-900/10 hover:shadow-lg"
-            >
-              List Your Space
+            <Link href="/login">
+              <Button className="text-[10px] uppercase tracking-[0.2em] font-bold px-6 py-3.5 shadow-sm shadow-slate-900/10">
+                List Your Space
+              </Button>
             </Link>
           </div>
 
@@ -216,28 +203,6 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-100 bg-[#FDFDFD] px-6 py-6 space-y-5 animate-in slide-in-from-top duration-300">
-            <div className="flex flex-col gap-2">
-              <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mb-2">Space Types</span>
-              {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setSelectedCategory(cat);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`text-left text-xs uppercase tracking-wider font-bold py-3.5 px-4 rounded-xl transition-all ${
-                    selectedCategory === cat
-                      ? "text-slate-900 bg-slate-100/70"
-                      : "text-slate-500 hover:text-slate-800 hover:bg-slate-50"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <hr className="border-slate-100" />
-
             <div className="flex flex-col gap-3">
               {/* <button
                 onClick={() => {
@@ -248,11 +213,10 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               >
                 Add Your Space
               </button> */}
-              <Link
-                href="/login"
-                className="w-full text-center text-xs uppercase tracking-wider font-bold py-3.5 bg-slate-900 text-white rounded-xl hover:bg-[#A79277] transition-all"
-              >
-                List Your Space
+              <Link href="/login">
+                <Button className="w-full text-xs uppercase tracking-wider font-bold py-3.5">
+                  List Your Space
+                </Button>
               </Link>
             </div>
           </div>
@@ -316,37 +280,22 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
               </div>
 
               {/* Reset Filters Option */}
-              {(selectedCategory !== "All Spaces" || selectedCity !== "All Cities" || searchQuery) && (
-                <button
+              {(selectedCity !== "All Cities" || searchQuery) && (
+                <Button
+                  variant="outline"
                   onClick={() => {
-                    setSelectedCategory("All Spaces");
                     setSelectedCity("All Cities");
                     setSearchQuery("");
                   }}
-                  className="bg-slate-50 border border-slate-200 px-6 py-4.5 rounded-2xl text-xs uppercase tracking-widest font-bold text-[#A79277] hover:bg-slate-100 transition-colors"
+                  className="bg-slate-50 border border-slate-200 px-6 py-4.5 text-xs uppercase tracking-widest font-bold text-[#A79277] hover:bg-slate-100 transition-colors"
                 >
                   Reset
-                </button>
+                </Button>
               )}
             </div>
           </div>
 
-          {/* Category Tabs / Pills (Mobile-scrollable) */}
-          <div className="flex gap-2.5 overflow-x-auto pb-2 -mx-6 px-6 lg:mx-0 lg:px-0 scrollbar-none">
-            {["All Spaces", "PGs & Coliving", "Apartments & Rentals", "Cafes & Restaurants", "Coworking & Offices", "Interior Designers & Architects", "Stores & Showrooms", "Salons & Spas", "Gyms & Fitness Centers", "Clinics & Healthcare", "Event Venues & Banquet Halls"].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`whitespace-nowrap px-6 py-3 rounded-full text-[10px] uppercase tracking-widest font-bold transition-all duration-300 border ${
-                  selectedCategory === cat
-                    ? "bg-slate-900 border-slate-900 text-white shadow-md shadow-slate-900/10"
-                    : "bg-white border-slate-200 text-slate-500 hover:text-slate-800 hover:border-slate-300"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          {/* Category Tabs Removed */}
         </header>
 
         {/* Listings Counter */}
@@ -442,7 +391,6 @@ export function MarketplaceClient({ portfolios }: MarketplaceClientProps) {
             </p>
             <button
               onClick={() => {
-                setSelectedCategory("All Spaces");
                 setSelectedCity("All Cities");
                 setSearchQuery("");
               }}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export function LeadForm({ portfolioId }: { portfolioId: string }) {
   const [submitted, setSubmitted] = useState(false);
@@ -78,13 +79,13 @@ export function LeadForm({ portfolioId }: { portfolioId: string }) {
 
       {error && <p className="text-[10px] uppercase tracking-widest text-red-500">{error}</p>}
 
-      <button
+      <Button
         type="submit"
-        disabled={loading}
-        className="w-full bg-slate-800 text-white py-5 rounded-2xl text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-slate-900 transition-all disabled:opacity-50"
+        isLoading={loading}
+        className="w-full bg-slate-800 text-white py-5 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-slate-900 transition-all shadow-md"
       >
-        {loading ? "Sending..." : "Send Message"}
-      </button>
+        Send Message
+      </Button>
     </form>
   );
 }

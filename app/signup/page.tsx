@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -84,6 +86,21 @@ export default function SignupPage() {
               : "Join our community of designers"}
           </p>
 
+          {!showOtpInput && (
+            <>
+              <GoogleSignIn />
+
+              <div className="relative my-8">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-stone-100"></div>
+                </div>
+                <div className="relative flex justify-center text-[10px] uppercase tracking-widest">
+                  <span className="bg-white px-4 text-stone-400">Or use email</span>
+                </div>
+              </div>
+            </>
+          )}
+
           <form onSubmit={showOtpInput ? handleVerifyAndSignup : handleSendOtp} className="flex flex-col gap-6">
             {!showOtpInput ? (
               <>
@@ -154,13 +171,13 @@ export default function SignupPage() {
             {error && <p className="text-[10px] uppercase tracking-widest text-red-500 mb-2">{error}</p>}
             {successMessage && <p className="text-[10px] uppercase tracking-widest text-stone-600 mb-2 font-medium">✓ {successMessage}</p>}
             
-            <button
+            <Button
               type="submit"
-              disabled={loading}
-              className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury disabled:opacity-50 mt-4 shadow-lg shadow-stone-100"
+              isLoading={loading}
+              className="w-full bg-[#1a1817] text-white py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-stone-800 transition-luxury mt-4 shadow-lg shadow-stone-100"
             >
-              {loading ? "Processing..." : showOtpInput ? "Verify & Register" : "Send Verification Code"}
-            </button>
+              {showOtpInput ? "Verify & Register" : "Send Verification Code"}
+            </Button>
 
             {!showOtpInput ? (
               <div className="text-center mt-4">

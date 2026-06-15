@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 interface ShareButtonProps {
   slug: string;
@@ -83,12 +84,13 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
 
   return (
     <>
-      <button
+      <Button
+        variant="outline"
         onClick={() => setIsOpen(true)}
-        className="text-[11px] text-center sm:text-left uppercase tracking-[0.3em] text-slate-600 border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 active:scale-95 transition-all font-bold"
+        className="text-[11px] text-center sm:text-left uppercase tracking-[0.3em] text-slate-600 border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 hover:text-slate-800 active:scale-95 transition-all font-bold px-8 py-3.5"
       >
         Share Site
-      </button>
+      </Button>
 
       {/* Share Modal Dialog */}
       {isOpen && (
@@ -122,16 +124,16 @@ export function ShareButton({ slug, studioName }: ShareButtonProps) {
               <span className="text-xs text-slate-500 font-bold truncate flex-1 pl-3 select-all">
                 {shareUrl}
               </span>
-              <button
+              <Button
                 onClick={handleCopy}
-                className={`text-[9px] uppercase tracking-widest font-black px-4 py-2.5 rounded-xl transition-all ${
+                className={`text-[9px] uppercase tracking-widest font-black px-4 py-2.5 shadow-sm ${
                   copied
                     ? "bg-emerald-500 text-white"
                     : "bg-slate-900 text-white hover:bg-slate-800"
                 }`}
               >
                 {copied ? "Link Copied" : "Copy Link"}
-              </button>
+              </Button>
             </div>
 
             {/* Share Link Platforms Grid */}

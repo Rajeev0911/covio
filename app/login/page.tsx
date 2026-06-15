@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -48,6 +49,17 @@ export default function LoginPage() {
           <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400 mb-10 font-light">
             Authentication for discerning designers
           </p>
+
+          <GoogleSignIn />
+
+          <div className="relative my-8">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-stone-100"></div>
+            </div>
+            <div className="relative flex justify-center text-[10px] uppercase tracking-widest">
+              <span className="bg-white px-4 text-stone-400">Or use email</span>
+            </div>
+          </div>
 
           <form onSubmit={handleLogin} className="flex flex-col gap-6">
             <div className="flex flex-col gap-1.5">

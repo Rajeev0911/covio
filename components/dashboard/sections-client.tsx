@@ -8,6 +8,7 @@ import {
   createFooterLink, updateFooterLink, deleteFooterLink,
   createProcessStep, updateProcessStep, deleteProcessStep
 } from "@/actions/portfolio";
+import { Button } from "@/components/ui/button";
 import type { Portfolio, Section, Faq, Testimonial, FooterLink, ProcessStep } from "@/types";
 import { 
   Plus, 
@@ -109,12 +110,12 @@ function ProcessManager({ steps, category }: { steps: ProcessStep[]; category: s
   return (
     <div className="flex flex-col gap-6">
       {!showForm && (
-        <button 
+        <Button 
           onClick={() => setShowForm(true)} 
-          className="inline-flex items-center gap-1.5 bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black px-6 py-3.5 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all shadow-md self-start"
+          className="text-[10px] uppercase tracking-widest font-black px-6 py-3.5 shadow-md self-start"
         >
-          <Plus className="w-4 h-4" /> Add Step
-        </button>
+          <Plus className="w-4 h-4 mr-2" /> Add Step
+        </Button>
       )}
       {showForm && (
         <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl border border-neutral-200/50 shadow-sm flex flex-col gap-5">
@@ -144,9 +145,9 @@ function ProcessManager({ steps, category }: { steps: ProcessStep[]; category: s
           </div>
 
           <div className="flex gap-3 pt-2">
-            <button type="submit" className="bg-neutral-950 text-white text-[10px] uppercase tracking-widest font-black px-8 py-3.5 rounded-xl hover:bg-[#A79277] hover:text-neutral-950 transition-all">
+            <Button type="submit" className="text-[10px] uppercase tracking-widest font-black px-8 py-3.5">
               {editingId ? "Update Step" : "Save Step"}
-            </button>
+            </Button>
             <button type="button" onClick={reset} className="text-[10px] uppercase tracking-widest font-black text-neutral-400 hover:text-neutral-800 px-6">Cancel</button>
           </div>
         </form>
