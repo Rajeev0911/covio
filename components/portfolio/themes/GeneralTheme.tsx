@@ -187,9 +187,14 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
             {portfolio.spaces.map((space, idx) => (
               <div key={space.id} className="group flex flex-col">
                 <div className="aspect-[16/10] bg-[#F5F5F7] rounded-[2.5rem] overflow-hidden relative shadow-sm group-hover:shadow-2xl transition-all duration-700 border border-black/5">
-                  {space.afterImage && (
-                    <img src={space.afterImage} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" alt={space.title} />
-                  )}
+                  <div className={`grid grid-cols-1 ${space.gallery.length === 2 ? 'grid-cols-2' : space.gallery.length >= 3 ? 'grid-cols-3' : ''} h-full w-full`}>
+                    {space.gallery.map((url, i) => (
+                      <img key={i} src={url} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" alt={space.title} />
+                    ))}
+                    {space.gallery.length === 0 && (
+                      <div className="w-full h-full flex items-center justify-center text-zinc-400 italic">No images</div>
+                    )}
+                  </div>
                   <div className="absolute top-8 left-8">
                     <span className="bg-white/80 backdrop-blur-md text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-black/5">
                       {space.area || "Premium"}
@@ -201,17 +206,42 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
                      <span>{space.location || "Site A"}</span>
                      <div className="w-1 h-1 bg-black/10 rounded-full" />
                      <span className="text-[#0071E3]">{space.budgetRange || "Flexible"}</span>
+                     {space.year && (
+                       <>
+                         <div className="w-1 h-1 bg-black/10 rounded-full" />
+                         <span>{space.year}</span>
+                       </>
+                     )}
                    </div>
                    <h3 className="text-3xl font-bold tracking-tight mb-6">{space.title}</h3>
-                   <p className="text-[#86868B] font-medium leading-relaxed mb-10 max-w-lg">{space.overview}</p>
+                   
+                   {space.overview && <p className="text-[#86868B] font-medium leading-relaxed mb-6 max-w-lg">{space.overview}</p>}
+
+                   <div className="flex flex-col gap-4 mb-8">
+                      {space.services && (
+                        <div className="flex items-center gap-2 text-[11px] font-bold text-zinc-500 uppercase tracking-tight">
+                          <span className="text-[#0071E3]">Amenities:</span> {space.services}
+                        </div>
+                      )}
+                      {space.goals && <p className="text-xs text-zinc-400"><span className="font-bold text-zinc-800 uppercase mr-2">Goal:</span> {space.goals}</p>}
+                      {space.challenges && <p className="text-xs text-zinc-400"><span className="font-bold text-zinc-800 uppercase mr-2">Note:</span> {space.challenges}</p>}
+                      
+                      {space.customFields && Object.entries(space.customFields as Record<string, string>).length > 0 && (
+                        <div className="flex flex-wrap gap-3 pt-4 border-t border-black/5">
+                          {Object.entries(space.customFields as Record<string, string>).map(([label, val]) => (
+                            <div key={label} className="flex flex-col">
+                              <span className="text-[8px] font-black uppercase text-zinc-400 tracking-widest">{label}</span>
+                              <span className="text-[11px] font-bold text-zinc-800 uppercase">{val}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                   </div>
+
                    <div className="flex items-center gap-8">
                      <a href={getWhatsAppLink(space.title)} target="_blank" className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#0071E3] group/link">
                         Inquire Details <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
                      </a>
-                     <div className="h-4 w-px bg-black/10" />
-                     <button className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#1D1D1F]">
-                        Quick View <Plus className="w-4 h-4" />
-                     </button>
                    </div>
                 </div>
               </div>

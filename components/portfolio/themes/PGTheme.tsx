@@ -368,14 +368,20 @@ export function PGTheme({ portfolio }: ThemeProps) {
                 const sharingVal = Object.entries(customFieldsMap).find(([k]) => k.toLowerCase() === "sharing")?.[1] || space.area || "Sharing Room";
 
                 return (
-                  <div key={space.id} className="group bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-stone-100 shadow-sm hover:shadow-2xl hover:shadow-orange-100/30 hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between">
+                  <div className="group bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-stone-100 shadow-sm hover:shadow-2xl hover:shadow-orange-100/30 hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between">
                     <div>
                       <div className="aspect-[4/3] bg-stone-100 relative overflow-hidden">
-                        <img
-                          src={space.afterImage || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000"}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                          alt={space.title}
-                        />
+                        {space.gallery.length > 0 ? (
+                          <img
+                            src={space.gallery[0]}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                            alt={space.title}
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-stone-400 italic bg-stone-50">
+                            No image
+                          </div>
+                        )}
                         <div className="absolute top-4 left-4 flex flex-col gap-2">
                           <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-wider font-extrabold text-[#FF6A39] shadow-sm">
                             {sharingVal}
@@ -411,8 +417,26 @@ export function PGTheme({ portfolio }: ThemeProps) {
                           </div>
                         )}
 
+                        {space.gallery.length > 1 && (
+                          <div className="grid grid-cols-2 gap-2 mb-4">
+                            {space.gallery.slice(1).map((url, i) => (
+                              <div key={i} className="aspect-video rounded-lg overflow-hidden border border-stone-100">
+                                <img src={url} className="w-full h-full object-cover" alt="" />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
                         {space.overview && (
-                          <p className="text-stone-500 text-sm leading-relaxed mb-5 line-clamp-2">{space.overview}</p>
+                          <p className="text-stone-500 text-sm leading-relaxed mb-5">{space.overview}</p>
+                        )}
+                        
+                        {(space.goals || space.challenges || space.concept) && (
+                          <div className="flex flex-col gap-3 mb-5 py-4 border-t border-stone-100">
+                            {space.goals && <p className="text-[10px] text-stone-400"><span className="font-black text-[#FF6A39] uppercase mr-2">Features:</span>{space.goals}</p>}
+                            {space.challenges && <p className="text-[10px] text-stone-400"><span className="font-black text-[#FF6A39] uppercase mr-2">Rules:</span>{space.challenges}</p>}
+                            {space.concept && <p className="text-[10px] text-stone-400"><span className="font-black text-[#FF6A39] uppercase mr-2">Note:</span>{space.concept}</p>}
+                          </div>
                         )}
 
                         {Object.entries(customFieldsMap).length > 0 && (

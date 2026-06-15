@@ -55,13 +55,12 @@ function SpaceForm({
   category: string;
 }) {
   const [saving, setSaving] = useState(false);
-  const [beforeImage, setBeforeImage] = useState(initial?.beforeImage ?? "");
-  const [afterImage, setAfterImage] = useState(initial?.afterImage ?? "");
+  const [gallery, setGallery] = useState<string[]>(initial?.gallery ?? []);
   const [customFields, setCustomFields] = useState<Record<string, string>>(
     (initial?.customFields as Record<string, string>) ?? {}
   );
   const [error, setError] = useState("");
-  const [uploadingType, setUploadingType] = useState<"before" | "after" | null>(null);
+  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
 
   // Modal state for adding a new custom field
@@ -103,7 +102,7 @@ function SpaceForm({
 
   async function handleFileChange(
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "before" | "after"
+    index: number
   ) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -113,8 +112,7 @@ function SpaceForm({
       return;
     }
 
-    const setter = type === "before" ? setBeforeImage : setAfterImage;
-    setUploadingType(type);
+    setUploadingIndex(index);
     setUploadProgress(0);
 
     const progressInterval = setInterval(() => {
@@ -138,7 +136,11 @@ function SpaceForm({
         const data = await res.json();
         if (data.url) {
           setUploadProgress(100);
-          setter(data.url);
+          setGallery(prev => {
+            const next = [...prev];
+            next[index] = data.url;
+            return next;
+          });
         }
       } catch (err: any) {
         console.error("Upload error:", err);
@@ -146,13 +148,17 @@ function SpaceForm({
       } finally {
         clearInterval(progressInterval);
         setTimeout(() => {
-          setUploadingType(null);
+          setUploadingIndex(null);
           setUploadProgress(0);
         }, 500);
       }
     };
     reader.readAsDataURL(file);
   }
+
+  const removeImage = (index: number) => {
+    setGallery(prev => prev.filter((_, i) => i !== index));
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -164,8 +170,7 @@ function SpaceForm({
       const el = form.elements.namedItem(f.name) as HTMLInputElement | HTMLTextAreaElement | null;
       if (el) data[f.name] = el.value;
     });
-    data.beforeImage = beforeImage;
-    data.afterImage = afterImage;
+    data.gallery = gallery.filter(url => !!url);
     data.customFields = customFields;
     try {
       await onSave(data);
@@ -308,49 +313,51 @@ function SpaceForm({
         </div>
       )}
 
-      {/* Before / After Images Upload */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-        {[
-          { label: "Before / Initial State", state: beforeImage, setter: setBeforeImage, type: "before" as const },
-          { label: "After / Final Result", state: afterImage, setter: setAfterImage, type: "after" as const },
-        ].map((img) => (
-          <div key={img.label} className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">{img.label}</label>
-            {img.state ? (
-              <div className="relative group rounded-xl overflow-hidden shadow-sm border border-neutral-200/50 aspect-video">
-                <img src={img.state} alt={img.label} className="w-full h-full object-cover transition-all" />
-                <button
-                  type="button"
-                  onClick={() => img.setter("")}
-                  className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm w-7 h-7 text-xs shadow-sm rounded-full flex items-center justify-center hover:bg-rose-600 hover:text-white transition-all text-neutral-500"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <label className="flex flex-col items-center justify-center aspect-video border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50/50 cursor-pointer hover:border-[#A79277] hover:bg-neutral-50 transition-all text-[10px] uppercase tracking-widest text-neutral-400 relative overflow-hidden group">
-                {uploadingType === img.type ? (
-                  <div className="flex flex-col items-center gap-3">
-                    <Loader2 className="w-5 h-5 text-[#A79277] animate-spin" />
-                    <span className="font-black text-[#A79277]">{uploadProgress}% Uploading</span>
+      {/* Gallery Section */}
+      <div className="flex flex-col gap-4 pt-4 border-t border-neutral-100">
+        <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">Space Gallery (Max 3 Images)</label>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {[0, 1, 2].map((idx) => {
+            const imageUrl = gallery[idx];
+            return (
+              <div key={idx} className="flex flex-col gap-2">
+                {imageUrl ? (
+                  <div className="relative group rounded-xl overflow-hidden shadow-sm border border-neutral-200/50 aspect-video">
+                    <img src={imageUrl} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover transition-all" />
+                    <button
+                      type="button"
+                      onClick={() => removeImage(idx)}
+                      className="absolute top-2 right-2 bg-white/95 backdrop-blur-sm w-6 h-6 text-xs shadow-sm rounded-full flex items-center justify-center hover:bg-rose-600 hover:text-white transition-all text-neutral-500"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
                   </div>
                 ) : (
-                  <>
-                    <Upload className="w-6 h-6 text-neutral-300 group-hover:text-[#A79277] transition-colors mb-1.5" />
-                    <span className="group-hover:text-neutral-700 transition-colors font-black">Upload Image</span>
-                  </>
+                  <label className="flex flex-col items-center justify-center aspect-video border-2 border-dashed border-neutral-200 rounded-xl bg-neutral-50/50 cursor-pointer hover:border-[#A79277] hover:bg-neutral-50 transition-all text-[10px] uppercase tracking-widest text-neutral-400 relative overflow-hidden group">
+                    {uploadingIndex === idx ? (
+                      <div className="flex flex-col items-center gap-3">
+                        <Loader2 className="w-4 h-4 text-[#A79277] animate-spin" />
+                        <span className="font-black text-[8px] text-[#A79277]">{uploadProgress}%</span>
+                      </div>
+                    ) : (
+                      <>
+                        <Upload className="w-5 h-5 text-neutral-200 group-hover:text-[#A79277] transition-colors mb-1" />
+                        <span className="group-hover:text-neutral-700 transition-colors font-black text-[9px]">Add Photo</span>
+                      </>
+                    )}
+                    <input 
+                      type="file" 
+                      accept="image/*" 
+                      disabled={uploadingIndex !== null} 
+                      className="hidden" 
+                      onChange={(e) => handleFileChange(e, idx)} 
+                    />
+                  </label>
                 )}
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  disabled={!!uploadingType} 
-                  className="hidden" 
-                  onChange={(e) => handleFileChange(e, img.type)} 
-                />
-              </label>
-            )}
-          </div>
-        ))}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {error && <p className="text-[10px] uppercase tracking-widest text-rose-500 font-black">{error}</p>}
@@ -383,12 +390,12 @@ export function SpacesClient({
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Space | null>(null);
 
-  async function handleCreate(data: Record<string, string>) {
+  async function handleCreate(data: Record<string, any>) {
     await createSpace(data as Parameters<typeof createSpace>[0]);
     setShowForm(false);
   }
 
-  async function handleUpdate(data: Record<string, string>) {
+  async function handleUpdate(data: Record<string, any>) {
     if (!editing) return;
     await updateSpace(editing.id, data as Parameters<typeof updateSpace>[1]);
     setEditing(null);
@@ -467,20 +474,13 @@ export function SpacesClient({
               </div>
             </div>
             
-            {(space.beforeImage || space.afterImage) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                {space.beforeImage && (
-                  <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
-                    <img src={space.beforeImage} alt="Before" className="w-full h-full object-cover" />
-                    <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-neutral-800 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md border border-neutral-200/30 shadow-xs">Before</span>
+            {space.gallery && space.gallery.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                {space.gallery.map((url, i) => (
+                  <div key={i} className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
+                    <img src={url} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
                   </div>
-                )}
-                {space.afterImage && (
-                  <div className="flex flex-col relative aspect-video bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200/30">
-                    <img src={space.afterImage} alt="After" className="w-full h-full object-cover" />
-                    <span className="absolute top-3 left-3 bg-[#A79277] text-neutral-950 px-2.5 py-1 text-[8px] uppercase tracking-widest font-black rounded-md shadow-xs">After</span>
-                  </div>
-                )}
+                ))}
               </div>
             )}
             

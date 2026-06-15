@@ -297,34 +297,18 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                     )}
                   </div>
 
-                  {/* Before / After image pair */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5 mb-8 md:mb-12 overflow-hidden">
-                    {space.beforeImage && (
-                      <div className="relative overflow-hidden">
-                        <div className="absolute top-3 left-3 md:top-4 md:left-4 z-10 bg-black/60 backdrop-blur-sm px-3 py-1.5 text-[8px] uppercase tracking-[0.5em] font-bold text-stone-300">
-                          Before
-                        </div>
+                  {/* Space Gallery */}
+                  <div className={`grid grid-cols-1 ${space.gallery.length === 2 ? 'sm:grid-cols-2' : space.gallery.length >= 3 ? 'sm:grid-cols-3' : ''} gap-px bg-white/5 mb-8 md:mb-12 overflow-hidden`}>
+                    {space.gallery.map((url, i) => (
+                      <div key={i} className="relative overflow-hidden group/img">
                         <img
-                          src={space.beforeImage}
-                          alt={`${space.title} — before`}
-                          className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover opacity-75 group-hover:opacity-90 transition-opacity duration-700"
+                          src={url}
+                          alt={`${space.title} — gallery ${i + 1}`}
+                          className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover group-hover/img:scale-[1.05] transition-transform duration-1000"
                         />
                       </div>
-                    )}
-                    {space.afterImage && (
-                      <div className="relative overflow-hidden">
-                        <div className="absolute top-3 left-3 md:top-4 md:left-4 z-10 bg-[#A79277]/90 backdrop-blur-sm px-3 py-1.5 text-[8px] uppercase tracking-[0.5em] font-bold text-white">
-                          After
-                        </div>
-                        <img
-                          src={space.afterImage}
-                          alt={`${space.title} — after`}
-                          className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover group-hover:scale-[1.02] scale-100 transition-transform duration-1000"
-                        />
-                      </div>
-                    )}
-                    {/* Single image if only one is set */}
-                    {!space.beforeImage && !space.afterImage && space.afterImage === null && (
+                    ))}
+                    {space.gallery.length === 0 && (
                       <div className="col-span-full aspect-[16/7] bg-white/5 flex items-center justify-center text-stone-600 italic">
                         No images added yet
                       </div>
@@ -337,7 +321,8 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                       { label: "Location", val: space.location },
                       { label: "Area", val: space.area },
                       { label: "Services", val: space.services },
-                      { label: "Budget", val: space.budgetRange },
+                      { label: "Price / Budget", val: space.budgetRange },
+                      { label: "Availability", val: space.year },
                     ]
                       .filter((s) => s.val)
                       .map((spec) => (
@@ -354,13 +339,37 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                       </div>
                     ))}
 
-                    {space.overview && (
-                      <div className="w-full mt-4 md:mt-6">
-                        <p className="font-display text-lg md:text-xl italic text-stone-400 border-l border-[#A79277]/40 pl-6 md:pl-8 max-w-2xl leading-snug">
-                          &ldquo;{space.overview}&rdquo;
-                        </p>
+                    <div className="w-full flex flex-col gap-6 mt-4 md:mt-6">
+                      {space.overview && (
+                        <div className="border-l border-[#A79277]/40 pl-6 md:pl-8 max-w-4xl">
+                          <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-3">Overview</p>
+                          <p className="font-display text-lg md:text-xl italic text-stone-400 leading-snug">
+                            &ldquo;{space.overview}&rdquo;
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {space.goals && (
+                          <div>
+                            <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-2">Goals</p>
+                            <p className="text-sm text-stone-400 leading-relaxed">{space.goals}</p>
+                          </div>
+                        )}
+                        {space.challenges && (
+                          <div>
+                            <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-2">Notes</p>
+                            <p className="text-sm text-stone-400 leading-relaxed">{space.challenges}</p>
+                          </div>
+                        )}
+                        {space.concept && (
+                          <div>
+                            <p className="text-[8px] uppercase tracking-[0.5em] text-[#A79277] font-bold mb-2">Concept</p>
+                            <p className="text-sm text-stone-400 leading-relaxed">{space.concept}</p>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               ))}

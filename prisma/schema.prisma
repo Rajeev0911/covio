@@ -174,11 +174,11 @@ model Space {
   overview    String?
   goals       String?
   challenges  String?
-  concept     String?
-  budgetRange String?
-  beforeImage String?
-  afterImage  String?
-  customFields Json?     @default("{}")
+    concept     String?
+    budgetRange String?
+    gallery     String[]  @default([])
+    customFields Json?     @default("{}")
+  
   createdAt   DateTime  @default(now())
   portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
 }

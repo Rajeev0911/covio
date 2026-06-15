@@ -76,8 +76,7 @@ export interface Space {
   challenges: string | null;
   concept: string | null;
   budgetRange: string | null;
-  beforeImage: string | null;
-  afterImage: string | null;
+  gallery: string[];
   customFields?: any;
   createdAt: Date;
 }
@@ -93,8 +92,7 @@ export interface SpaceFormData {
   challenges?: string;
   concept?: string;
   budgetRange?: string;
-  beforeImage?: string;
-  afterImage?: string;
+  gallery?: string[];
 }
 
 export interface Lead {

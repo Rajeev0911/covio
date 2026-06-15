@@ -346,55 +346,37 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                 return (
                   <div key={space.id} className="group bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-sm border border-slate-100 hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
                     <div>
-                      {/* Image */}
-                      <div className="aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/10] overflow-hidden relative bg-slate-100">
-                        {currentImg && (
-                          <img
-                            src={currentImg}
-                            className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
-                            alt={space.title}
-                          />
-                        )}
-                        <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
-                          <span className="bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] uppercase tracking-wider font-extrabold text-indigo-600 shadow-sm border border-slate-100">
-                            {bhkVal}
-                          </span>
-                        </div>
-                        <div className="absolute top-4 right-4 z-10">
-                          <span className="bg-[#0F172A] text-white px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-black shadow-sm">
-                            Ready to Move
-                          </span>
-                        </div>
-                        {showToggle && (
-                          <div className="absolute bottom-4 left-4 z-10 bg-slate-950/80 backdrop-blur-md p-1 rounded-xl flex gap-1 border border-white/10 shadow-lg">
-                            <button
-                              onClick={() => toggleImage(space.id, "before")}
-                              className={`px-2.5 py-1.5 rounded-lg text-[8px] uppercase tracking-widest font-black transition-all ${
-                                activeState === "before" ? "bg-white text-slate-950 shadow-sm" : "text-slate-400 hover:text-white"
-                              }`}
-                            >
-                              Before
-                            </button>
-                            <button
-                              onClick={() => toggleImage(space.id, "after")}
-                              className={`px-2.5 py-1.5 rounded-lg text-[8px] uppercase tracking-widest font-black transition-all ${
-                                activeState === "after" ? "bg-white text-slate-950 shadow-sm" : "text-slate-400 hover:text-white"
-                              }`}
-                            >
-                              After
-                            </button>
+                      {/* Gallery */}
+                      <div className={`grid grid-cols-1 ${space.gallery.length === 2 ? 'sm:grid-cols-2' : space.gallery.length >= 3 ? 'sm:grid-cols-3' : ''} gap-px bg-slate-100 overflow-hidden`}>
+                        {space.gallery.map((url, i) => (
+                          <div key={i} className="aspect-[16/10] overflow-hidden relative group/img">
+                            <img
+                              src={url}
+                              className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700"
+                              alt={space.title}
+                            />
+                          </div>
+                        ))}
+                        {space.gallery.length === 0 && (
+                          <div className="aspect-[16/9] flex items-center justify-center text-slate-400 italic bg-slate-50">
+                            No images added yet
                           </div>
                         )}
                       </div>
 
                       {/* Content */}
                       <div className="p-6 md:p-10">
-                        <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-3 md:mb-4">
-                          {space.title}
-                        </h3>
+                        <div className="flex justify-between items-start mb-4">
+                          <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
+                            {space.title}
+                          </h3>
+                          <span className="bg-[#0F172A] text-white px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-black shadow-sm flex-shrink-0">
+                            {bhkVal}
+                          </span>
+                        </div>
 
                         {space.location && (
-                          <div className="flex items-center gap-2 text-slate-400 mb-4 md:mb-6">
+                          <div className="flex items-center gap-2 text-slate-400 mb-6">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                               <circle cx="12" cy="10" r="3" />
@@ -406,6 +388,21 @@ export function FlatTheme({ portfolio }: ThemeProps) {
                         {space.overview && (
                           <p className="text-slate-500 text-sm leading-relaxed mb-6 md:mb-8 font-medium">{space.overview}</p>
                         )}
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                          {space.goals && (
+                            <div className="bg-indigo-50/30 p-4 rounded-xl border border-indigo-100/50">
+                              <p className="text-[8px] uppercase tracking-widest font-black text-indigo-600 mb-2">Key Highlights</p>
+                              <p className="text-xs text-slate-600 leading-relaxed">{space.goals}</p>
+                            </div>
+                          )}
+                          {space.challenges && (
+                            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/50">
+                              <p className="text-[8px] uppercase tracking-widest font-black text-slate-500 mb-2">Important Notes</p>
+                              <p className="text-xs text-slate-600 leading-relaxed">{space.challenges}</p>
+                            </div>
+                          )}
+                        </div>
 
                         {/* Specs bar */}
                         {(areaVal || bhkVal !== "Flat" || bathsVal || parkingVal) && (

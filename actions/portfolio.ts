@@ -241,8 +241,7 @@ export async function createSpace(data: {
   challenges?: string;
   concept?: string;
   budgetRange?: string;
-  beforeImage?: string;
-  afterImage?: string;
+  gallery?: string[];
   customFields?: any;
 }) {
   const session = await getSession();
@@ -271,8 +270,7 @@ export async function updateSpace(
     challenges?: string;
     concept?: string;
     budgetRange?: string;
-    beforeImage?: string;
-    afterImage?: string;
+    gallery?: string[];
     customFields?: any;
   }
 ) {
