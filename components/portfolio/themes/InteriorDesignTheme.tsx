@@ -156,10 +156,10 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
             </div>
             <div className="md:col-span-6 flex md:justify-end">
               <a
-                href="#contact"
+                href="#spaces"
                 className="inline-flex items-center gap-4 text-[10px] uppercase tracking-[0.35em] font-bold text-[#2C2C2C] hover:text-[#A79277] transition-colors group"
               >
-                <span>Explore Work</span>
+                <span>Explore Spaces</span>
                 <svg width="40" height="1" viewBox="0 0 40 1" className="group-hover:w-16 transition-all duration-300">
                   <line x1="0" y1="0.5" x2="40" y2="0.5" stroke="currentColor" strokeWidth="1"/>
                 </svg>
@@ -174,7 +174,7 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
         <div className="flex gap-0 animate-[marquee_20s_linear_infinite]" style={{ width: "max-content" }}>
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="text-[10px] uppercase tracking-[0.5em] font-bold mx-8 md:mx-12 opacity-40">
-              Interior Design &nbsp;·&nbsp; Architecture &nbsp;·&nbsp; Space Planning &nbsp;·&nbsp; {portfolio.studioName}
+              Curated Spaces &nbsp;·&nbsp; Physical Presence &nbsp;·&nbsp; Verified Locations &nbsp;·&nbsp; {portfolio.studioName}
             </span>
           ))}
         </div>
@@ -241,7 +241,7 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
                 </h2>
               </div>
               <p className="max-w-xs text-sm text-stone-400 leading-relaxed font-medium uppercase tracking-widest">
-                A methodical approach to turning your vision into a living masterpiece.
+                A methodical approach to turning your vision into a reality.
               </p>
             </div>
 
@@ -260,20 +260,20 @@ export function InteriorDesignTheme({ portfolio }: ThemeProps) {
         </section>
       )}
 
-      {/* ── Spaces / Works Showcase ── */}
+      {/* ── Spaces Showcase ── */}
       {portfolio.spaces.length > 0 && (
         <section className="bg-[#1C1C1C] text-[#F9F8F6] py-20 md:py-40 px-4 sm:px-6 md:px-16">
           <div className="max-w-[1600px] mx-auto">
             {/* Section header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 pb-10 md:pb-12 border-b border-white/10 gap-6 md:gap-8">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.7em] text-[#A79277] mb-4 block font-bold">Selected Works</span>
+                <span className="text-[10px] uppercase tracking-[0.7em] text-[#A79277] mb-4 block font-bold">Featured Locations</span>
                 <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-bold tracking-tighter leading-[0.85]">
-                  Spaces<span className="text-white/10">.</span>
+                  Our Spaces<span className="text-white/10">.</span>
                 </h2>
               </div>
               <p className="hidden md:block max-w-xs text-sm text-stone-400 leading-relaxed tracking-wide">
-                Every space is a dialogue between space and soul — refined through materials, light, and intention.
+                Every entry is a dialogue between vision and soul — refined through materials, light, and intention.
               </p>
             </div>
 

@@ -105,6 +105,7 @@ model Tenant {
   moveInDate     DateTime?
   moveOutDate    DateTime? // Expected move-out
   status         String    @default("Occupied") // "Occupied" | "Vacating Soon" | "Vacant"
+  rentPaid       Boolean   @default(false)
   createdAt      DateTime  @default(now())
   room           Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
 }

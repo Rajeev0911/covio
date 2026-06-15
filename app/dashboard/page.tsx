@@ -58,7 +58,7 @@ export default async function DashboardPage() {
       ) : (
         <>
           {/* 1. Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
               {
                 label: "Spaces",
@@ -93,16 +93,16 @@ export default async function DashboardPage() {
                 accent: "bg-amber-50 text-amber-600 border-amber-100",
               },
             ].map(({ label, value, sub, icon: Icon, href, accent }) => (
-              <Link key={label} href={href} className="group bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200">
-                <div className="flex items-start justify-between mb-4">
-                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center border ${accent}`}>
-                    <Icon className="w-5 h-5" />
+              <Link key={label} href={href} className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200">
+                <div className="flex items-start justify-between mb-3 sm:mb-4">
+                  <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center border ${accent}`}>
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 transition-colors" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-slate-300 group-hover:text-indigo-600 transition-colors" />
                 </div>
-                <div className="text-3xl font-bold text-slate-900 tracking-tight leading-none mb-2">{value}</div>
-                <p className="text-xs font-semibold text-slate-500 mb-1">{label}</p>
-                <p className="text-xs text-slate-400 font-medium">{sub}</p>
+                <div className="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-none mb-1.5 sm:mb-2">{value}</div>
+                <p className="text-[10px] sm:text-xs font-semibold text-slate-500 mb-0.5 sm:mb-1">{label}</p>
+                <p className="text-[9px] sm:text-xs text-slate-400 font-medium line-clamp-1">{sub}</p>
               </Link>
             ))}
           </div>
@@ -125,9 +125,11 @@ export default async function DashboardPage() {
                     <tr className="border-b border-slate-100 text-xs font-semibold text-slate-400">
                       <th className="py-4 px-4 pl-0">Tenant Name</th>
                       <th className="py-4 px-4">Room</th>
+                      <th className="py-4 px-4">Sharing</th>
                       <th className="py-4 px-4">Phone</th>
-                      <th className="py-4 px-4">Move-in Date</th>
-                      <th className="py-4 px-4 pr-0 text-right">Status</th>
+                      <th className="py-4 px-4">Move-in</th>
+                      <th className="py-4 px-4">Move-out</th>
+                      <th className="py-4 px-4 pr-0 text-right">Rent Paid</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100/50">
@@ -140,15 +142,17 @@ export default async function DashboardPage() {
                           {t.name}
                         </td>
                         <td className="py-4 px-4 font-semibold text-slate-700">Room {t.roomNumber}</td>
+                        <td className="py-4 px-4 text-slate-500 text-xs">{t.roomType}</td>
                         <td className="py-4 px-4 text-slate-500">{t.phone ?? "—"}</td>
                         <td className="py-4 px-4 text-slate-500">{fmtDate(t.moveInDate)}</td>
+                        <td className="py-4 px-4 text-slate-500">{fmtDate(t.moveOutDate)}</td>
                         <td className="py-4 px-4 pr-0 text-right">
                           <span className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full border ${
-                            t.status === "Occupied"
+                            t.rentPaid
                               ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-                              : "bg-amber-50 text-amber-700 border-amber-100"
+                              : "bg-rose-50 text-rose-700 border-rose-100"
                           }`}>
-                            {t.status}
+                            {t.rentPaid ? "Yes" : "No"}
                           </span>
                         </td>
                       </tr>

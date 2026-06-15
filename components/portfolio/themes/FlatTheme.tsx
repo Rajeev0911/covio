@@ -247,7 +247,7 @@ export function FlatTheme({ portfolio }: ThemeProps) {
               {(portfolio.featuredImage || portfolio.sections[0]?.image) ? (
                 <img
                   src={portfolio.featuredImage || portfolio.sections[0].image!}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   alt="Premium Living Space"
                 />
               ) : (

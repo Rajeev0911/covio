@@ -78,7 +78,7 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
 
           <div className="hidden md:flex items-center gap-8">
             <a href="#about" className="text-[12px] font-medium text-[#1D1D1F]/60 hover:text-[#0071E3] transition-colors">About</a>
-            <a href="#spaces" className="text-[12px] font-medium text-[#1D1D1F]/60 hover:text-[#0071E3] transition-colors">Catalog</a>
+            <a href="#spaces" className="text-[12px] font-medium text-[#1D1D1F]/60 hover:text-[#0071E3] transition-colors">Explore</a>
             <a href="#contact" className="bg-[#1D1D1F] text-white px-4 py-1.5 rounded-full text-[12px] font-medium hover:bg-[#424245] transition-all">
               Inquire
             </a>
@@ -109,9 +109,9 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
           </div>
 
           {/* Large-scale Visual Block */}
-          <div className="relative aspect-[21/9] w-full bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.05)] border border-black/5">
+          <div className="relative w-full bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.05)] border border-black/5">
             {portfolio.featuredImage ? (
-              <img src={portfolio.featuredImage} className="w-full h-full object-cover" alt={portfolio.studioName} />
+              <img src={portfolio.featuredImage} className="w-full h-auto object-contain" alt={portfolio.studioName} />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-zinc-100">
                 <span className="text-sm font-medium text-zinc-400">Cinematic View</span>
@@ -175,11 +175,11 @@ export function GeneralTheme({ portfolio }: ThemeProps) {
         <div className="max-w-[1600px] mx-auto">
           <div className="flex justify-between items-end mb-20 border-b border-black/5 pb-12">
             <div>
-              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#0071E3] mb-4 block">Verified Spaces</span>
-              <h2 className="text-4xl md:text-6xl font-bold tracking-tight">The Portfolio.</h2>
+              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#0071E3] mb-4 block">Featured Entries</span>
+              <h2 className="text-4xl md:text-6xl font-bold tracking-tight">Our Spaces.</h2>
             </div>
             <p className="hidden md:block text-[#86868B] font-medium text-lg max-w-sm">
-              Discover exactly what you need in our curated physical catalog.
+              Discover our physical presence and explore our curated environments.
             </p>
           </div>
 

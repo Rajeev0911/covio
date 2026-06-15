@@ -16,7 +16,6 @@ export default async function SpacesPage() {
   }
 
   const category = portfolio.category || "Interior Design";
-  const spaceTitle = category === "PG" ? "My Rooms" : category === "Flat" ? "My Units" : "My Spaces";
 
   return (
     <div className="max-w-4xl">
@@ -25,10 +24,10 @@ export default async function SpacesPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-slate-800 mb-4 sm:mb-6 tracking-tighter leading-none">
-              {spaceTitle}
+              My Spaces
             </h1>
             <p className="text-slate-500 text-sm sm:text-base md:text-lg font-medium tracking-wide">
-              {category === "PG" ? "Manage the rooms and amenities of your PG." : category === "Flat" ? "Manage your available flats and units." : "Manage the spaces shown on your website."}
+              Manage the spaces and entries shown on your public website.
             </p>
           </div>
           <div className="text-left sm:text-right pb-2 shrink-0">

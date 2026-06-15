@@ -63,6 +63,7 @@ export async function createTenant(data: {
   moveInDate?: string;
   moveOutDate?: string;
   status: string;
+  rentPaid?: boolean;
 }) {
   const session = await getSession();
   // verify room belongs to user
@@ -79,6 +80,7 @@ export async function createTenant(data: {
       moveInDate: data.moveInDate ? new Date(data.moveInDate) : null,
       moveOutDate: data.moveOutDate ? new Date(data.moveOutDate) : null,
       status: data.status,
+      rentPaid: data.rentPaid ?? false,
     },
   });
   revalidatePath("/dashboard/property");
@@ -88,7 +90,7 @@ export async function createTenant(data: {
 
 export async function updateTenant(
   id: string,
-  data: { name?: string; phone?: string; moveInDate?: string; moveOutDate?: string; status?: string }
+  data: { name?: string; phone?: string; moveInDate?: string; moveOutDate?: string; status?: string; rentPaid?: boolean }
 ) {
   const session = await getSession();
   await prisma.tenant.updateMany({
@@ -97,6 +99,7 @@ export async function updateTenant(
       ...data,
       moveInDate: data.moveInDate ? new Date(data.moveInDate) : undefined,
       moveOutDate: data.moveOutDate ? new Date(data.moveOutDate) : undefined,
+      rentPaid: data.rentPaid,
     },
   });
   revalidatePath("/dashboard/property");
@@ -131,7 +134,17 @@ export async function getOccupancyStats() {
   let totalBeds = 0;
   let occupiedBeds = 0;
   const upcomingVacancies: { name: string; roomNumber: string; moveOutDate: Date }[] = [];
-  const activeTenants: { id: string; name: string; phone: string | null; roomNumber: string; moveInDate: Date | null; status: string }[] = [];
+  const activeTenants: { 
+    id: string; 
+    name: string; 
+    phone: string | null; 
+    roomNumber: string; 
+    roomType: string;
+    moveInDate: Date | null; 
+    moveOutDate: Date | null;
+    status: string;
+    rentPaid: boolean;
+  }[] = [];
 
   for (const room of portfolio.rooms) {
     totalBeds += room.capacity;
@@ -143,8 +156,11 @@ export async function getOccupancyStats() {
           name: tenant.name,
           phone: tenant.phone,
           roomNumber: room.roomNumber,
+          roomType: room.roomType,
           moveInDate: tenant.moveInDate,
+          moveOutDate: tenant.moveOutDate,
           status: tenant.status,
+          rentPaid: tenant.rentPaid,
         });
       }
       if (tenant.status === "Vacating Soon" && tenant.moveOutDate) {

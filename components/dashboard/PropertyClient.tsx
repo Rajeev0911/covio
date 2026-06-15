@@ -29,6 +29,7 @@ interface Tenant {
   moveInDate: Date | null;
   moveOutDate: Date | null;
   status: string;
+  rentPaid: boolean;
 }
 
 interface Room {
@@ -64,12 +65,12 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
 
   // Add Tenant form state (keyed by roomId)
   const [showAddTenant, setShowAddTenant] = useState<string | null>(null);
-  const [newTenant, setNewTenant] = useState({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied" });
+  const [newTenant, setNewTenant] = useState({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied", rentPaid: false });
   const [savingTenant, setSavingTenant] = useState(false);
 
   // Edit Tenant state
   const [editTenantId, setEditTenantId] = useState<string | null>(null);
-  const [editTenant, setEditTenant] = useState({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied" });
+  const [editTenant, setEditTenant] = useState({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied", rentPaid: false });
 
   const totalBeds = rooms.reduce((s, r) => s + r.capacity, 0);
   const occupiedBeds = rooms.reduce((s, r) => s + r.tenants.filter(t => t.status !== "Vacant").length, 0);
@@ -96,7 +97,7 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
     await createTenant({ roomId, ...newTenant });
     setSavingTenant(false);
     setShowAddTenant(null);
-    setNewTenant({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied" });
+    setNewTenant({ name: "", phone: "", moveInDate: "", moveOutDate: "", status: "Occupied", rentPaid: false });
     window.location.reload();
   }
 
@@ -298,6 +299,16 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
                                   {TENANT_STATUSES.map(s => <option key={s}>{s}</option>)}
                                 </select>
                               </div>
+                              <div className="flex items-center gap-2 pt-4">
+                                <input 
+                                  type="checkbox" 
+                                  id={`edit-rent-${tenant.id}`}
+                                  checked={editTenant.rentPaid} 
+                                  onChange={e => setEditTenant(t => ({ ...t, rentPaid: e.target.checked }))}
+                                  className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                                />
+                                <label htmlFor={`edit-rent-${tenant.id}`} className="text-xs font-bold text-slate-700">Rent Paid</label>
+                              </div>
                             </div>
                             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
                               <button onClick={() => handleSaveEditTenant(tenant.id)}
@@ -351,6 +362,7 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
                                       moveInDate: toInput(tenant.moveInDate),
                                       moveOutDate: toInput(tenant.moveOutDate),
                                       status: tenant.status,
+                                      rentPaid: tenant.rentPaid,
                                     });
                                   }}
                                   className="p-2 text-slate-400 hover:text-slate-700 transition-colors"
@@ -399,11 +411,21 @@ export function PropertyClient({ rooms: initialRooms }: PropertyClientProps) {
                               className="bg-slate-50 p-3 rounded-lg text-sm font-bold border border-slate-200 outline-none focus:border-slate-400" />
                           </div>
                           <div className="flex flex-col gap-1">
-                            <label className="text-[9px] uppercase tracking-widest font-black text-slate-450">Status</label>
+                            <label className="text-[9px] uppercase tracking-widest font-black text-slate-400">Status</label>
                             <select value={newTenant.status} onChange={e => setNewTenant(t => ({ ...t, status: e.target.value }))}
                               className="bg-slate-50 p-3 rounded-lg text-sm font-bold border border-slate-200 outline-none focus:border-slate-400">
                               {TENANT_STATUSES.map(s => <option key={s}>{s}</option>)}
                             </select>
+                          </div>
+                          <div className="flex items-center gap-2 pt-4">
+                            <input 
+                              type="checkbox" 
+                              id={`new-rent-${room.id}`}
+                              checked={newTenant.rentPaid} 
+                              onChange={e => setNewTenant(t => ({ ...t, rentPaid: e.target.checked }))}
+                              className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                            />
+                            <label htmlFor={`new-rent-${room.id}`} className="text-xs font-bold text-slate-700">Rent Paid</label>
                           </div>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">

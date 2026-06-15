@@ -278,13 +278,13 @@ export function PGTheme({ portfolio }: ThemeProps) {
               {(portfolio.featuredImage || portfolio.sections[0]?.image) ? (
                 <img
                   src={portfolio.featuredImage || portfolio.sections[0].image!}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-[1.5s]"
                   alt={`${portfolio.studioName} Community`}
                 />
               ) : (
                 <img
                   src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=1000"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-[1.5s]"
                   alt={`${portfolio.studioName} Space`}
                 />
               )}

@@ -151,7 +151,7 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
           { name: "instagram", placeholder: "link to instagram", label: "Instagram", icon: InstagramIcon },
           { name: "linkedin", placeholder: "link to linkedin", label: "LinkedIn", icon: LinkedinIcon },
           { name: "whatsapp", placeholder: "whatsapp number", label: "WhatsApp", icon: MessageSquare },
-          { name: "locationAddress", placeholder: "e.g. 123 Design St, Mumbai", label: "Studio / PG Address", icon: MapPin },
+          { name: "locationAddress", placeholder: "e.g. 123 Street Name, City", label: "Studio / Space Address", icon: MapPin },
         ].map((f) => {
           const Icon = f.icon;
           return (
@@ -190,8 +190,8 @@ export function ProfileForm({ portfolio }: { portfolio: Portfolio | null }) {
         </div>
 
         {featuredImage ? (
-          <div className="relative group rounded-xl overflow-hidden shadow-sm h-48 border border-neutral-200/50">
-            <img src={featuredImage} alt="Hero preview" className="w-full h-full object-cover" />
+          <div className="relative group rounded-xl overflow-hidden shadow-sm h-48 border border-neutral-200/50 bg-neutral-100">
+            <img src={featuredImage} alt="Hero preview" className="w-full h-full object-contain" />
             <div className="absolute inset-0 bg-neutral-950/20 group-hover:bg-neutral-950/35 transition-all" />
             <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm text-[9px] uppercase tracking-widest font-black text-emerald-700 px-3 py-1.5 rounded-lg border border-emerald-100/30 flex items-center gap-1">
               <Check className="w-3 h-3" /> Hero Image Configured

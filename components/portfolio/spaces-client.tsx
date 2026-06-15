@@ -23,24 +23,24 @@ import {
 const GET_FIELDS = (category: string) => [
   { 
     name: "title", 
-    label: "Title / Name *", 
-    placeholder: "e.g. Deluxe Room, 3BHK Unit, or Space Name", 
+    label: "Space Title *", 
+    placeholder: "e.g. Deluxe Room, 3BHK Unit, or Design Project", 
     required: true 
   },
-  { name: "location", label: "Location", placeholder: "Mumbai, MH", icon: MapPin },
-  { name: "area", label: "Area / Occupancy", placeholder: "e.g. 2,400 sq. ft. or Double Sharing", icon: Maximize },
-  { name: "year", label: "Available From / Year", placeholder: "2025", icon: Calendar },
-  { name: "services", label: "Amenities / Features", placeholder: "WiFi, AC, Gym, or Service Provided", icon: Layers },
-  { name: "budgetRange", label: "Rent / Price / Investment", placeholder: "e.g. ₹15,000 or ₹1.5 Cr", icon: DollarSign },
+  { name: "location", label: "Location", placeholder: "e.g. Mumbai, MH", icon: MapPin },
+  { name: "area", label: "Area / Size", placeholder: "e.g. 2,400 sq. ft. or Double Sharing", icon: Maximize },
+  { name: "year", label: "Year / Availability", placeholder: "e.g. 2025", icon: Calendar },
+  { name: "services", label: "Amenities / Services", placeholder: "e.g. WiFi, AC, or Design Consulting", icon: Layers },
+  { name: "budgetRange", label: "Price / Budget", placeholder: "e.g. ₹15,000 or ₹1.5 Cr", icon: DollarSign },
   { 
     name: "overview", 
-    label: "Description", 
-    placeholder: "Brief description of the space...", 
+    label: "Overview", 
+    placeholder: "Brief description of this space...", 
     multiline: true 
   },
-  { name: "goals", label: "Objectives", placeholder: "Key highlights...", multiline: true },
-  { name: "challenges", label: "Obstacles", placeholder: "What to note...", multiline: true },
-  { name: "concept", label: "Aesthetic Direction", placeholder: "Design notes...", multiline: true },
+  { name: "goals", label: "Goals / Objectives", placeholder: "Key highlights...", multiline: true },
+  { name: "challenges", label: "Notes / Challenges", placeholder: "Important details to note...", multiline: true },
+  { name: "concept", label: "Concept / Direction", placeholder: "Aesthetic or design notes...", multiline: true },
 ];
 
 function SpaceForm({
@@ -311,8 +311,8 @@ function SpaceForm({
       {/* Before / After Images Upload */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
         {[
-          { label: category === "PG" || category === "Flat" ? "Before Image (e.g. Empty Room)" : "Image: Before", state: beforeImage, setter: setBeforeImage, type: "before" as const },
-          { label: category === "PG" || category === "Flat" ? "After Image (e.g. Fully Furnished)" : "Image: After", state: afterImage, setter: setAfterImage, type: "after" as const },
+          { label: "Before / Initial State", state: beforeImage, setter: setBeforeImage, type: "before" as const },
+          { label: "After / Final Result", state: afterImage, setter: setAfterImage, type: "after" as const },
         ].map((img) => (
           <div key={img.label} className="flex flex-col gap-2">
             <label className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-black">{img.label}</label>
@@ -399,7 +399,7 @@ export function SpacesClient({
     await deleteSpace(id);
   }
 
-  const addLabel = category === "PG" ? "Add New Room" : category === "Flat" ? "Add New Unit" : "Add New Space";
+  const addLabel = "Add New Space";
 
   return (
     <div className="flex flex-col gap-10 max-w-4xl pb-12">

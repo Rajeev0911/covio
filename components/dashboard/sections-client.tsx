@@ -32,13 +32,11 @@ type Tab = "sections" | "process" | "faqs" | "testimonials" | "links";
 export function SectionsClient({ portfolio, category = "Interior Design" }: { portfolio: Portfolio; category?: string }) {
   const [activeTab, setActiveTab] = useState<Tab>("sections");
 
-  const processLabel = category === "PG" ? "Booking Process" : category === "Flat" ? "Onboarding" : "Design Process";
-
   const tabs: { id: Tab; label: string }[] = [
     { id: "sections", label: "Custom Sections" },
-    { id: "process", label: processLabel },
+    { id: "process", label: "Workflow / Steps" },
     { id: "faqs", label: "FAQs" },
-    { id: "testimonials", label: category === "PG" || category === "Flat" ? "Resident Reviews" : "Testimonials" },
+    { id: "testimonials", label: "Reviews & Testimonials" },
     { id: "links", label: "Footer Links" },
   ];
 
@@ -104,13 +102,9 @@ function ProcessManager({ steps, category }: { steps: ProcessStep[]; category: s
     setShowForm(true);
   };
 
-  const hint = category === "PG" 
-    ? "Explain the steps to book a room (e.g., Visit, KYC, Deposit, Move-in)." 
-    : category === "Flat" 
-    ? "Explain the purchase/onboarding flow (e.g., Site Visit, Booking, Legal, Handover)."
-    : "Explain a stage in your design workflow (e.g., Discovery, Concept, Execution).";
+  const hint = "Explain a stage in your space acquisition or project workflow (e.g. Visit, Booking, Execution).";
 
-  const titlePlaceholder = category === "PG" ? "e.g. 01. Physical Site Visit" : category === "Flat" ? "e.g. 01. Expression of Interest" : "Step Title (e.g. 01. Initial Consultation)";
+  const titlePlaceholder = "e.g. 01. Initial Consultation / Site Visit";
 
   return (
     <div className="flex flex-col gap-6">
