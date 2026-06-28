@@ -2,7 +2,16 @@
 
 MintSpace is a modern, minimalist portfolio platform designed specifically for interior designers and architects. It allows creators to showcase their "Before & After" transformations, manage space details, and collect leads through a clean, professional interface.
 
-## 🚀 Tech Stack
+## Preview
+
+### Marketplace
+![Marketplace Preview](./public/screenshots/marketplace.png)
+
+### Dashboard
+![Dashboard Preview](./public/screenshots/dashboard.png)
+
+
+## Tech Stack
 
 - **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
@@ -12,7 +21,7 @@ MintSpace is a modern, minimalist portfolio platform designed specifically for i
 - **Image Hosting**: [Cloudinary](https://cloudinary.com/)
 - **Deployment**: [Vercel](https://vercel.com/)
 
-## 🛠️ Features
+## Features
 
 - **Custom Authentication**: Secure email-based OTP login using JWT and HTTP-only cookies.
 - **Portfolio Management**: Create and update a professional profile with a unique slug.
@@ -20,7 +29,7 @@ MintSpace is a modern, minimalist portfolio platform designed specifically for i
 - **Lead Collection**: Integrated contact form for potential clients.
 - **Modern UI**: Aesthetics focused on typography and spacing, using *Cormorant Garamond* and *DM Sans*.
 
-## 🏁 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -51,7 +60,7 @@ MintSpace is a modern, minimalist portfolio platform designed specifically for i
    
    SMTP_HOST="smtp.yourprovider.com"
    SMTP_PORT=587
-   SMTP_USER="covia@avelunestudio.com"
+   SMTP_USER="your_email"
    SMTP_PASSWORD="your_smtp_password"
    
    CLOUDINARY_CLOUD_NAME="your_cloud_name"
@@ -69,7 +78,7 @@ MintSpace is a modern, minimalist portfolio platform designed specifically for i
    npm run dev
    ```
 
-## 📂 Structure
+## Structure
 
 - `/app`: Next.js pages, API routes, and layouts.
 - `/actions`: Server Actions for database operations (Portfolio, Spaces, Leads).
@@ -78,6 +87,6 @@ MintSpace is a modern, minimalist portfolio platform designed specifically for i
 - `/prisma`: Database schema definition.
 - `/proxy.ts`: Route protection and session handling.
 
-## 📄 License
+## License
 
 This application is private and intended for internal use.
